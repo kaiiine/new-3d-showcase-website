@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/site-header";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import ContactBlock from "@/components/ContactBlock";
+import HeroVideo from "@/components/HeroVideo";
 
 const CanvasScene = dynamic(() => import("@/components/CanvaScene"), { ssr: false });
 
@@ -11,21 +12,19 @@ export default function Home() {
   return (
     <main className="relative">
       <SiteHeader />
-      <CanvasScene />
-      
+            
       {/* Contenu défilable par-dessus le Canvas */}
-      <div className="relative z-20 pointer-events-auto">{/* Permettre les clics */}
-        {/* Section Hero */}
-        <section className="min-h-screen flex items-center justify-start px-4 md:px-12">
-          <div className="text-left space-y-6 max-w-3xl">
-            <h1 className="text-6xl md:text-8xl font-bold tracking-tight">
-             <span className="text-primary">EPF</span> Projets
+      <div className="relative h-screen snap-y snap-mandatory overflow-scroll">{/* Permettre les clics */}
+        <HeroVideo>
+          <div className="text-left space-y-6 max-w-3xl justify-start">
+            <h1 className="text-6xl md:text-8xl font-bold tracking-tight animate-fade-in-up text-white/90">
+            <span className="text-primary">EPF</span> Projets
             </h1>
-            <p className="text-2xl md:text-3xl opacity-80 max-w-2xl">
-              Découvrez une junior-entreprise qui vous accompagnera de A à Z sur vos projets
+            <p className="text-2xl md:text-3xl opacity-80 max-w-2xl animate-fade-in-up animation-delay-200 text-white/80">
+              Et si vos idées prenaient enfin vie ? <br /> Avec EPF Projets, donnez forme à vos ambitions grâce à une équipe d’ingénieurs passionnés qui concrétisent vos projets.
             </p>
-            <div className="flex items-center justify-start gap-4 flex-wrap pt-4">
-              <Button size="lg" asChild>
+            <div className="flex items-center justify-start gap-4 flex-wrap pt-4 animate-fade-in-up animation-delay-400">
+              <Button size="lg" asChild className="btn-liquid">
                 <a href="#services">Découvrir</a>
               </Button>
               <Button size="lg" variant="outline" asChild>
@@ -33,10 +32,9 @@ export default function Home() {
               </Button>
             </div>
           </div>
-        </section>
-
+        </HeroVideo>
         {/* Section Services */}
-        <section id="services" className="min-h-screen flex items-center justify-center px-4 py-20">
+        <section id="services" className="snap-center min-h-screen flex items-center justify-center px-4 py-20 bg-[#E91E63] opacity-55">
           <div className="max-w-6xl w-full space-y-12">
             <h2 className="text-4xl md:text-5xl font-bold text-center mb-12">Nos Services</h2>
             <div className="grid md:grid-cols-3 gap-6">
@@ -86,7 +84,7 @@ export default function Home() {
         </section>
 
         {/* Section Processus */}
-        <section className="min-h-screen flex items-center justify-center px-4 py-20">
+        <section className="snap-center min-h-screen flex items-center justify-center px-4 py-20">
           <div className="max-w-4xl w-full">
             <h2 className="text-4xl md:text-5xl font-bold text-center mb-12">Notre Processus</h2>
             <Card className="bg-background/80 backdrop-blur-lg">

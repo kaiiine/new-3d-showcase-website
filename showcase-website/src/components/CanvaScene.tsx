@@ -104,12 +104,14 @@ function LogoOnString() {
 
 export default function CanvasScene() {
   return (
-    <div style={{ width: '100%', height: '100vh', position: 'fixed', top: 0, left: 0, zIndex: 1, pointerEvents: 'none' }}>
+    <div style={{ width: '100%', height: '100vh', position: 'fixed', top: 0, left: 0, zIndex: 5, pointerEvents: 'none' }}>
       <Canvas dpr={[1, 1.75]} camera={{ position: [0, 0, 10], fov: 50 }}>
         {/* Lumières essentielles */}
         <ambientLight intensity={0.5} />
         <directionalLight position={[10, 10, 5]} intensity={1} />
         <pointLight position={[-10, -10, -5]} intensity={0.5} />
+
+        
         
         <LogoOnString />
       </Canvas>

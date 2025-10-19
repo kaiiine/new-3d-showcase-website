@@ -8,9 +8,9 @@ import Link from "next/link";
 export function SiteHeader() {
   return (
     <header className="fixed top-0 inset-x-0 z-50">
-      <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between
-                      backdrop-blur supports-[backdrop-filter]:bg-black/20 rounded-b-2xl">
-        <Link href="#" className="font-semibold tracking-tight">MonLogo</Link>
+      <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between my-3
+                      backdrop-blur supports-[backdrop-filter]:bg-stone-200/30 dark:supports-[backdrop-filter]:bg-stone-500/30 rounded-2xl">
+        <Link href="#" className="font-semibold tracking-tight">EPF Projets</Link>
 
         <nav className="hidden md:flex gap-6 text-sm">
           <a href="#services" className="opacity-80 hover:opacity-100">Services</a>
