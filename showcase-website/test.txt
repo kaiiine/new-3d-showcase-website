@@ -1,0 +1,38 @@
+const expertises = [
+  {
+    icon: Palette,
+    title: "Branding & Design",
+    description: "Identité visuelle, logo, charte graphique pour marquer les esprits",
+    color: "from-[#E91E63] to-[#F6C90E]",
+  },
+  {
+    icon: Box,
+    title: "Vitrine 3D",
+    description: "Modélisation 3D, prototypage virtuel et visualisation immersive",
+    color: "from-[#4F83CC] to-[#E91E63]",
+  },
+  {
+    icon: Code,
+    title: "Développement Web",
+    description: "Sites web modernes, applications sur mesure et expériences digitales",
+    color: "from-[#0A2342] to-[#4F83CC]",
+  },
+  {
+    icon: Rocket,
+    title: "Performance & SEO",
+    description: "Optimisation technique et visibilité pour propulser votre présence en ligne",
+    color: "from-[#F6C90E] to-[#E91E63]",
+  },
+  {
+    icon: Cpu,
+    title: "Design Produit",
+    description: "Conception industrielle, CAO et prototypage pour donner vie à vos idées",
+    color: "from-[#4F83CC] to-[#0A2342]",
+  },
+  {
+    icon: Zap,
+    title: "Innovation Tech",
+    description: "IoT, automatisation et solutions techniques sur mesure",
+    color: "from-[#E91E63] to-[#4F83CC]",
+  },
+]
