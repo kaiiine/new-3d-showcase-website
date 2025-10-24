@@ -77,7 +77,7 @@ export default function Hero() {
   }, [])
 
   return (
-    <section data-snap className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <section data-snap id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
       {/* Dégradé global */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/10" />
 

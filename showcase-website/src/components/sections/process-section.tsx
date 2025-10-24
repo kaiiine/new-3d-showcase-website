@@ -37,7 +37,7 @@ export default function ProcessSection() {
   const isInView = useInView(scrollRef, { once: true, margin: "-100px" })
 
   return (
-    <section data-snap id="expertise" ref={scrollRef} className="relative h-screen overflow-y-auto py-32 bg-black">
+    <section data-snap id="expertise" ref={scrollRef} className="relative h-screen overflow-y-auto py-32">
       {/* Animated background elements */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-20 left-10 w-72 h-72 bg-[#E91E63] rounded-full blur-3xl animate-pulse" />
@@ -55,11 +55,13 @@ export default function ProcessSection() {
           <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white text-balance">
             Notre{" "}
             <span className="bg-gradient-to-r from-[#F6C90E] to-[#E91E63] bg-clip-text text-transparent">
-              processus
+              expertise
             </span>
           </h2>
           <p className="text-xl text-white/80 max-w-2xl mx-auto text-pretty">
-            Une méthodologie éprouvée pour transformer vos idées en réalité
+            Une pluridisciplinarité au service de vos ambitions.
+            <br />
+            Ensemble, transformons vos idées en réalisations concrètes
           </p>
         </motion.div>
 
