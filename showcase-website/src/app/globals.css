@@ -150,7 +150,6 @@ html {
 
 html, body { 
   height: 100%;
-  overflow: hidden; /* Lenis prend la main sur le scroll */
   scroll-behavior: auto
 }
 * { scrollbar-width: thin; scrollbar-color: #3b3b3b transparent; }
@@ -158,7 +157,6 @@ html, body {
 /* Scroll smooth avec transitions CSS */
 @media (prefers-reduced-motion: no-preference) {
   html {
-    overflow: hidden; /* Lenis prend la main sur le scroll */
     scroll-behavior: auto
   }
   

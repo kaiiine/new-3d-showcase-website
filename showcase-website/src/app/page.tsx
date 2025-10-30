@@ -1,5 +1,5 @@
 "use client";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useLenisSnap } from "@/hooks/useLenisSnap";
 import { SiteHeader } from "@/components/site-header";
 import { Footer } from "@/components/footer";
@@ -22,17 +22,16 @@ export default function Home() {
     wheelThreshold: 80,  
     idleDelay: 100,   
   });
-  
  
 
   return (
-    <main className="relative h-screen">
+    <main className="relative h-screen overflow-hidden">
       <Preloader/>
   
       <ScrollProgressBar containerRef={scrollContainerRef} />
       <SiteHeader /> 
       <div ref={scrollContainerRef} className="relative h-screen overflow-hidden lenis lenis-smooth">
-        <div id="lenis-content">
+        <div id="lenis-container">
           <Hero/>
           <AboutSection/>
           <ProcessSection />

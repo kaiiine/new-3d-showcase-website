@@ -4,6 +4,7 @@ import { motion, useInView } from "framer-motion"
 import { useEffect, useRef, useState } from "react"
 import { Search, Lightbulb, Code2, Rocket } from "lucide-react"
 import { useNestedScroll } from "@/hooks/useNestedScroll"
+import Link from "next/link"
 
 const processSteps = [
   {
@@ -11,24 +12,28 @@ const processSteps = [
     title: "Découverte",
     description: "Analyse approfondie de vos besoins et définition des objectifs",
     color: "from-[#4F83CC] to-[#0A2342]",
+    href: "/it",
   },
   {
     icon: Lightbulb,
     title: "Conception",
     description: "Idéation créative et élaboration de solutions sur mesure",
     color: "from-[#E91E63] to-[#F6C90E]",
+    href: "",
   },
   {
     icon: Code2,
     title: "Développement",
     description: "Réalisation technique avec expertise et rigueur",
     color: "from-[#4F83CC] to-[#E91E63]",
+    href: "",
   },
   {
     icon: Rocket,
     title: "Lancement",
     description: "Déploiement et accompagnement pour un succès durable",
     color: "from-[#F6C90E] to-[#4F83CC]",
+    href: "",
   },
 ]
 
@@ -91,6 +96,7 @@ export default function ProcessSection() {
                         </div>
                       </div>
                       <h3 className="text-3xl font-bold text-white">{step.title}</h3>
+                      <Link href={{pathname: step.href}}>{step.title}</Link>
                       <p className="text-white/70 leading-relaxed max-w-md">{step.description}</p>
                     </div>
                   </div>
