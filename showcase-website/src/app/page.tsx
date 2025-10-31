@@ -31,7 +31,7 @@ export default function Home() {
       <ScrollProgressBar containerRef={scrollContainerRef} />
       <SiteHeader /> 
       <div ref={scrollContainerRef} className="relative h-screen overflow-hidden lenis lenis-smooth">
-        <div id="lenis-container">
+        <div id="lenis-content">
           <Hero/>
           <AboutSection/>
           <ProcessSection />
