@@ -3,8 +3,8 @@
 
 @custom-variant dark (&:is(.dark *));
 @font-face {
-  font-family: 'Rubik Fallback';
-  src: local('Arial');
+  font-family: "Rubik Fallback";
+  src: local("Arial");
   ascent-override: 95%;
   descent-override: 25%;
   line-gap-override: 0%;
@@ -12,84 +12,89 @@
 }
 
 :root {
-  /* EPF Projets Brand Colors */
-  --epf-sapphire: #0a2342;
-  --epf-blue: #4f83cc;
-  --epf-pink: #e91e63;
-  --epf-yellow: #f6c90e;
-  --epf-gray: #f5f5f5;
-  --epf-black: #0d0d0d;
+  /* Updated EPF Projets Brand Colors with official DA palette */
+  /* Couleurs Principales */
+  --epf-sapphire: #16698c; /* Bleu Saphire */
+  --epf-pacific: #15accd; /* Bleu Pacifique */
+
+  /* Couleurs Secondaires */
+  --epf-green: #09ad42; /* Green Pantone */
+  --epf-magenta: #cd1e72; /* Magenta */
+  --epf-tumeric: #f0ca28; /* Tumeric (jaune) */
+  --epf-gray-light: #e5e5e5; /* Gris clair */
+  --epf-outer-space: #3e474f; /* Intersidéral */
   --epf-white: #ffffff;
 
-  /* Semantic Design Tokens */
+  /* Semantic Design Tokens updated with official colors */
   --background: oklch(0.99 0 0);
-  --foreground: oklch(0.15 0.02 250);
+  --foreground: oklch(0.25 0.04 220); /* Using outer space tone */
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.15 0.02 250);
+  --card-foreground: oklch(0.25 0.04 220);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0.02 250);
-  --primary: oklch(0.25 0.08 250);
+  --popover-foreground: oklch(0.25 0.04 220);
+  --primary: oklch(0.45 0.08 215); /* Bleu Saphire */
   --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.55 0.12 250);
+  --secondary: oklch(0.62 0.12 205); /* Bleu Pacifique */
   --secondary-foreground: oklch(0.99 0 0);
-  --muted: oklch(0.97 0.005 250);
-  --muted-foreground: oklch(0.5 0.02 250);
-  --accent: oklch(0.65 0.2 340);
+  --muted: oklch(0.92 0.005 220);
+  --muted-foreground: oklch(0.5 0.02 220);
+  --accent: oklch(0.58 0.18 340); /* Magenta */
   --accent-foreground: oklch(0.99 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.9 0.01 250);
-  --input: oklch(0.9 0.01 250);
-  --ring: oklch(0.55 0.12 250);
-  --chart-1: oklch(0.55 0.12 250);
-  --chart-2: oklch(0.65 0.2 340);
-  --chart-3: oklch(0.75 0.15 80);
-  --chart-4: oklch(0.25 0.08 250);
-  --chart-5: oklch(0.97 0.005 250);
+  --border: oklch(0.9 0.01 220);
+  --input: oklch(0.9 0.01 220);
+  --ring: oklch(0.62 0.12 205);
+  --chart-1: oklch(0.45 0.08 215); /* Saphire */
+  --chart-2: oklch(0.62 0.12 205); /* Pacific */
+  --chart-3: oklch(0.55 0.18 145); /* Green */
+  --chart-4: oklch(0.58 0.18 340); /* Magenta */
+  --chart-5: oklch(0.82 0.12 85); /* Tumeric */
   --radius: 1rem;
   --sidebar: oklch(0.99 0 0);
-  --sidebar-foreground: oklch(0.15 0.02 250);
-  --sidebar-primary: oklch(0.25 0.08 250);
+  --sidebar-foreground: oklch(0.25 0.04 220);
+  --sidebar-primary: oklch(0.45 0.08 215);
   --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.97 0.005 250);
-  --sidebar-accent-foreground: oklch(0.15 0.02 250);
-  --sidebar-border: oklch(0.9 0.01 250);
-  --sidebar-ring: oklch(0.55 0.12 250);
+  --sidebar-accent: oklch(0.92 0.005 220);
+  --sidebar-accent-foreground: oklch(0.25 0.04 220);
+  --sidebar-border: oklch(0.9 0.01 220);
+  --sidebar-ring: oklch(0.62 0.12 205);
 }
 
 .dark {
-  --background: oklch(0.1 0.02 250);
-  --foreground: oklch(0.99 0 0);
-  --card: oklch(0.15 0.02 250);
-  --card-foreground: oklch(0.99 0 0);
-  --popover: oklch(0.15 0.02 250);
-  --popover-foreground: oklch(0.99 0 0);
-  --primary: oklch(0.55 0.12 250);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.25 0.08 250);
-  --secondary-foreground: oklch(0.99 0 0);
-  --muted: oklch(0.2 0.02 250);
-  --muted-foreground: oklch(0.65 0.02 250);
-  --accent: oklch(0.65 0.2 340);
-  --accent-foreground: oklch(0.99 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.25 0.02 250);
-  --input: oklch(0.25 0.02 250);
-  --ring: oklch(0.55 0.12 250);
-  --chart-1: oklch(0.55 0.12 250);
-  --chart-2: oklch(0.65 0.2 340);
-  --chart-3: oklch(0.75 0.15 80);
-  --chart-4: oklch(0.99 0 0);
-  --chart-5: oklch(0.2 0.02 250);
-  --sidebar: oklch(0.15 0.02 250);
-  --sidebar-foreground: oklch(0.99 0 0);
-  --sidebar-primary: oklch(0.55 0.12 250);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.2 0.02 250);
-  --sidebar-accent-foreground: oklch(0.99 0 0);
-  --sidebar-border: oklch(0.25 0.02 250);
-  --sidebar-ring: oklch(0.55 0.12 250);
+  /* Enhanced dark mode with deeper blacks and premium feel using official DA colors */
+  --background: oklch(0.08 0.01 220); /* Darker background for premium feel */
+  --foreground: oklch(0.98 0 0); /* Brighter white text */
+  --card: oklch(0.12 0.015 220); /* Slightly lighter than background */
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.1 0.015 220);
+  --popover-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.62 0.12 205); /* Pacific Blue - vibrant in dark */
+  --primary-foreground: oklch(0.08 0.01 220);
+  --secondary: oklch(0.45 0.08 215); /* Saphire */
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.18 0.015 220);
+  --muted-foreground: oklch(0.7 0.01 220);
+  --accent: oklch(0.65 0.2 340); /* Brighter Magenta for dark mode */
+  --accent-foreground: oklch(0.08 0.01 220);
+  --destructive: oklch(0.5 0.2 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.2 0.015 220);
+  --input: oklch(0.2 0.015 220);
+  --ring: oklch(0.62 0.12 205);
+  --chart-1: oklch(0.62 0.12 205); /* Pacific Blue */
+  --chart-2: oklch(0.65 0.2 340); /* Magenta */
+  --chart-3: oklch(0.6 0.2 145); /* Brighter Green */
+  --chart-4: oklch(0.85 0.15 85); /* Brighter Tumeric */
+  --chart-5: oklch(0.45 0.08 215); /* Saphire */
+  --sidebar: oklch(0.1 0.015 220);
+  --sidebar-foreground: oklch(0.98 0 0);
+  --sidebar-primary: oklch(0.62 0.12 205);
+  --sidebar-primary-foreground: oklch(0.08 0.01 220);
+  --sidebar-accent: oklch(0.18 0.015 220);
+  --sidebar-accent-foreground: oklch(0.98 0 0);
+  --sidebar-border: oklch(0.2 0.015 220);
+  --sidebar-ring: oklch(0.62 0.12 205);
 }
 
 @theme inline {
@@ -136,6 +141,8 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    /* Temporarily enable default cursor for debugging */
+    cursor: auto;
   }
   body {
     @apply bg-background text-foreground;
@@ -148,26 +155,30 @@ html {
   scroll-padding-top: 80px; /* Pour compenser le header fixe */
 }
 
-html, body { 
+html,
+body {
   height: 100%;
-  scroll-behavior: auto
+  scroll-behavior: auto;
 }
-* { scrollbar-width: thin; scrollbar-color: #3b3b3b transparent; }
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3b3b3b transparent;
+}
 
 /* Scroll smooth avec transitions CSS */
 @media (prefers-reduced-motion: no-preference) {
   html {
-    scroll-behavior: auto
+    scroll-behavior: auto;
   }
-  
+
   /* Smooth snap avec durée de transition */
   [class*="snap-"] {
     scroll-snap-stop: normal;
   }
 }
 
-main { 
-  position: relative; 
+main {
+  position: relative;
   min-height: 100dvh;
 }
 
@@ -175,14 +186,14 @@ main {
 .r3f-canvas {
   position: fixed;
   inset: 0;
-  z-index: 0;            /* fond */
+  z-index: 0; /* fond */
   /* pas de pointer-events: none; → on garde possible l'interaction 3D si besoin */
 }
 
 /* Couche de contenu qui scrolle par-dessus */
 .r3f-overlay {
   position: relative;
-  z-index: 10;           /* au-dessus de la 3D */
+  z-index: 10; /* au-dessus de la 3D */
 }
 
 /* Sections plein écran “vitrine” */
@@ -196,10 +207,11 @@ main {
 
 /* Look “verre dépoli” pour shadcn Card/blocks au-dessus de la 3D */
 .glass {
-  background: color-mix(in oklch, var(--background) 60%, transparent);
-  backdrop-filter: blur(10px);
-  border: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
+  background: color-mix(in oklch, var(--background) 40%, transparent);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid color-mix(in oklch, var(--border) 50%, transparent);
   border-radius: var(--radius-lg);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
 }
 
 /* Révélations douces (si tu veux du CSS simple sans JS) */
@@ -208,7 +220,10 @@ main {
   translate: 0 24px;
   transition: opacity .6s ease, translate .6s ease;
 }
-.reveal.is-visible { opacity: 1; translate: 0 0; }
+.reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
 
 /* Animations d'entrée modernes */
 @keyframes fade-in-up {
@@ -243,47 +258,50 @@ main {
   transition: color 0.6s ease;
 }
 
+/* Updated button liquid effect with official Magenta */
 .btn-liquid::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: -100%;
   width: 100%;
   height: 100%;
-  background: #E91E63;
+  background: #cd1e72; /* Official Magenta */
   transition: left 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   z-index: -1;
 }
 
-.btn-liquid:hover::before {
-  left: 0;
-}
-
 .btn-liquid:hover {
   color: white;
-  border-color: #E91E63;
+  border-color: #cd1e72; /* Official Magenta */
 }
 
 @keyframes pulse-slow {
-  0%, 100% { opacity: 0.8; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.05); }
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
 }
 .animate-pulse-slow {
   animation: pulse-slow 10s ease-in-out infinite;
 }
 
-
-/* Custom gradient backgrounds */
+/* Updated custom gradient backgrounds with official colors */
 .gradient-blue-green {
-  background: linear-gradient(135deg,oklch(0.62 0.20 250) 0%,oklch(0.80 0.14 150) 100%);
+  background: linear-gradient(135deg, oklch(0.62 0.12 205) 0%, oklch(0.55 0.18 145) 100%);
 }
 
 .gradient-pink-yellow {
-  background: linear-gradient(135deg, oklch(0.65 0.22 340) 0%, oklch(0.85 0.15 90) 100%);
+  background: linear-gradient(135deg, oklch(0.58 0.18 340) 0%, oklch(0.82 0.12 85) 100%);
 }
 
 .gradient-blue-dark {
-  background: linear-gradient(135deg, oklch(0.25 0.08 250) 0%, oklch(0.1 0 0) 100%);
+  background: linear-gradient(135deg, oklch(0.45 0.08 215) 0%, oklch(0.15 0.02 220) 100%);
 }
 
 /* Smooth scroll animations */
@@ -302,3 +320,68 @@ main {
   animation: fadeInUp 0.8s ease-out forwards;
 }
 
+/* Added floating animation for decorative elements */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Added gradient animation for text */
+@keyframes gradient {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Updated gradient animation with official colors */
+.animate-gradient {
+  background: linear-gradient(90deg, #15accd, #cd1e72, #f0ca28, #09ad42, #16698c);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient 8s ease infinite;
+}
+
+/* Add premium glow effects for dark mode */
+.glow-primary {
+  box-shadow: 0 0 20px rgba(21, 172, 205, 0.3), 0 0 40px rgba(21, 172, 205, 0.1);
+}
+
+.glow-accent {
+  box-shadow: 0 0 20px rgba(205, 30, 114, 0.3), 0 0 40px rgba(205, 30, 114, 0.1);
+}
+
+.glow-green {
+  box-shadow: 0 0 20px rgba(9, 173, 66, 0.3), 0 0 40px rgba(9, 173, 66, 0.1);
+}
+
+/* Premium dark gradient backgrounds */
+.gradient-dark-blue {
+  background: linear-gradient(135deg, oklch(0.12 0.015 220) 0%, oklch(0.2 0.08 215) 50%, oklch(0.12 0.015 220) 100%);
+}
+
+.gradient-dark-accent {
+  background: linear-gradient(135deg, oklch(0.12 0.015 220) 0%, oklch(0.25 0.1 340) 50%, oklch(0.12 0.015 220) 100%);
+}
+
+/* Mesh gradient background for hero sections */
+.mesh-gradient {
+  background: radial-gradient(at 0% 0%, oklch(0.2 0.12 205) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, oklch(0.2 0.08 215) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, oklch(0.2 0.18 340) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, oklch(0.2 0.18 145) 0px, transparent 50%), oklch(0.08 0.01 220);
+}

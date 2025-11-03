@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { motion, useInView, useMotionValue, useSpring } from "framer-motion"
+import { Users } from "lucide-react"
 
 interface StatProps {
   value: number
@@ -134,7 +135,7 @@ export default function AboutSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center mb-12 md:mb-16 lg:mb-20"
+          className="text-center mb-12 md:mb-16 space-y-3 md:space-y-4"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -143,7 +144,8 @@ export default function AboutSection() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="inline-block mb-4 md:mb-6"
           >
-            <span className="px-4 md:px-6 py-1.5 md:py-2 rounded-full bg-gradient-to-r from-primary/10 via-accent/10 to-secondary/10 border border-primary/20 text-xs md:text-sm font-semibold text-primary backdrop-blur-sm">
+            <span className="inline-flex items-center gap-2 px-4 md:px-6 py-1.5 md:py-2 rounded-full bg-gradient-to-r from-primary/10 via-accent/10 to-secondary/10 border border-primary/20 text-xs md:text-sm font-semibold text-primary backdrop-blur-sm">
+              <Users className="w-4 h-4 text-primary animate-pulse" />
               À propos de nous
             </span>
           </motion.div>

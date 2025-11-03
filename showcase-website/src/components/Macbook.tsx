@@ -71,21 +71,22 @@ export function MacBook() {
         scrollTrigger: {
             trigger: "#section-3",
             start: "top bottom",
-            end: "bottom top",
+            end: "middle top",
             scrub: true,
         }
         })
         .to(
             groupRef.current.rotation, 
             {
-            y: Math.PI + 1.6,
+            y: Math.PI + 0.9,
             ease: "power1.inOut",   
             }
         )
         .to(
             groupRef.current.position,
             {
-                x: -9,
+                x: -5,
+                y: -1.5,
                 ease: "power1.inOut",
             },
             "<"
@@ -93,9 +94,9 @@ export function MacBook() {
         .to(
             groupRef.current.scale,
             {
-                x: 1.3,
-                y: 1.3,
-                z: 1.3,
+                x: 1.1,
+                y: 1.1,
+                z: 1.1,
                 ease: "power1.inOut"
             },
             "<"

@@ -2,7 +2,7 @@
 
 import { motion, useInView } from "framer-motion"
 import { useEffect, useRef, useState } from "react"
-import { Search, Lightbulb, Code2, Rocket } from "lucide-react"
+import { Search, Lightbulb, Code2, Rocket, Award } from "lucide-react"
 import { useNestedScroll } from "@/hooks/useNestedScroll"
 import Link from "next/link"
 
@@ -12,7 +12,7 @@ const processSteps = [
     title: "Découverte",
     description: "Analyse approfondie de vos besoins et définition des objectifs",
     color: "from-[#4F83CC] to-[#0A2342]",
-    href: "/it",
+    href: "/presta/it",
   },
   {
     icon: Lightbulb,
@@ -57,6 +57,18 @@ export default function ProcessSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-20 space-y-4"
         >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="inline-block mb-4 md:mb-6"
+          >
+            <span className="inline-flex items-center gap-2 px-4 md:px-6 py-1.5 md:py-2 rounded-full bg-[#F6C90E]/10 border border-[#F6C90E]/30 text-xs md:text-sm font-semibold bg-gradient-to-r from-[#F6C90E] to-[#E91E63] bg-clip-text text-transparent backdrop-blur-sm">
+              <Award className="w-4 h-4 text-[#F6C90E] animate-pulse" style={{ color: '#F6C90E' }} />
+              Nos prestations
+            </span>
+          </motion.div>
           <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white text-balance">
             Notre{" "}
             <span className="bg-gradient-to-r from-[#F6C90E] to-[#E91E63] bg-clip-text text-transparent">
@@ -95,8 +107,10 @@ export default function ProcessSection() {
                           <step.icon className="w-8 h-8 text-white" />
                         </div>
                       </div>
-                      <h3 className="text-3xl font-bold text-white">{step.title}</h3>
-                      <Link href={{pathname: step.href}}>{step.title}</Link>
+                      <Link href={{pathname: step.href}} className="text-3xl font-bold text-white relative inline-block group">
+                        {step.title}
+                        <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r from-[#F6C90E] to-[#E91E63] transition-all duration-500 ease-out group-hover:w-full" />
+                      </Link>
                       <p className="text-white/70 leading-relaxed max-w-md">{step.description}</p>
                     </div>
                   </div>

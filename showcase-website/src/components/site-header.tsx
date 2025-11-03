@@ -58,7 +58,6 @@ export function SiteHeader() {
       {
         root: null,
         threshold: 0.6,
-        // décaler si tu as un header haut (~80px) :
         rootMargin: "-80px 0px -20% 0px",
 
       }
@@ -76,10 +75,7 @@ export function SiteHeader() {
       <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between my-3 backdrop-blur supports-[backdrop-filter]:bg-stone-200/30 dark:supports-[backdrop-filter]:bg-stone-500/30 rounded-2xl">
         <div className="flex flex-row justify-center items-center gap-3.5">
           <Image src={"/EPF_Projets_Logo.svg"} alt="EPF Projets" width={50} height={50} className="object-cover transition-transform duration-700 group-hover:scale-110" />
-          <Link href="#" className="font-semibold tracking-tight" onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}>EPF Projets</Link>
+          <Link href="/" className="font-semibold tracking-tight">EPF Projets</Link>
         </div>
         <LayoutGroup>
           <nav className="relative hidden md:flex gap-6 text-sm">
@@ -87,7 +83,7 @@ export function SiteHeader() {
               <motion.button layout key={item.id} data-id={item.id} className={`relative px-4 py-2 opacity-80 hover:opacity-100 transition-opacity cursor-pointer ${active === item.id ? "text-white scale-110" : "text-gray-300 hover:text-white"}`} onClick={() => scrollToSection(item.id)}>
                 
               {active === item.id && (
-                <motion.span layoutId="activeLink" className="absolute inset-0 rounded-xl backdrop-blur-lg bg-white/10 dark:bg-white/5 border border-white/20 shadow-[inset_0_0_20px_rgba(255,255,255,0.25)]" animate={{textShadow: active ? "0 0 15px rgba(255,255,255,0.5)" : "0 0 0px rgba(0,0,0,0)"}} transition={{ type: "spring", stiffness: 220, damping: 26, mass: 0.9}}/>
+                <motion.span layoutId="activeLink" className="absolute inset-0 rounded-xl bg-white/5 dark:bg-white/10 border border-[#15ACCD]/40 dark:border-[#15ACCD]/50" animate={{textShadow: active ? "0 0 15px rgba(255,255,255,0.5)" : "0 0 0px rgba(0,0,0,0)"}} transition={{ type: "spring", stiffness: 220, damping: 26, mass: 0.9}}/>
               )}
         
               <span className="relative z-10">{item.name}</span>

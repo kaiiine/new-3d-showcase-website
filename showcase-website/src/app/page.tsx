@@ -18,11 +18,33 @@ import HeroScrollReveal from "@/components/hero-scroll";
 export default function Home() {
   const scrollContainerRef = useRef<HTMLDivElement>(null)
   useLenisSnap(scrollContainerRef, {
-    duration: 1.1,       
-    wheelThreshold: 80,  
-    idleDelay: 100,   
+    duration: 1.2,       
+    wheelThreshold: 100,  
+    idleDelay: 150,   
   });
- 
+  
+  useEffect(() => {
+    if (sessionStorage.getItem("scrollTo") !== "portfolio") return;
+    sessionStorage.removeItem("scrollTo");
+
+    const go = () => {
+      const el = document.getElementById("portfolio");
+      const lenis: any = (window as any).__lenis; 
+
+      if (lenis && el) {
+        lenis.scrollTo(el, { duration: 1.1, offset: 0 });
+      } else if (el && scrollContainerRef.current) { // Fallback if lenis doesn't exist
+        const container = scrollContainerRef.current;
+        const containerTop = container.getBoundingClientRect().top;
+        const elTop = el.getBoundingClientRect().top;
+        const targetTop = container.scrollTop + (elTop - containerTop);
+        container.scrollTo({ top: targetTop, behavior: "smooth" });
+      }
+    };
+    requestAnimationFrame(() => requestAnimationFrame(go));
+  }, []);
+
+
 
   return (
     <main className="relative h-screen overflow-hidden">

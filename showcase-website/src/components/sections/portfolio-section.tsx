@@ -2,52 +2,16 @@
 
 import { motion, useInView } from "framer-motion"
 import { useRef, useState } from "react"
-import { ExternalLink } from "lucide-react"
+import { ExternalLink, Briefcase } from "lucide-react"
+import { project } from "@/types/PortfolioType"
 import Image from "next/image"
-
-const projects = [
-  {
-    title: "Plateforme E-commerce",
-    category: "Développement Web",
-    image: "/modern-ecommerce-platform.png",
-    gradient: "from-[#4F83CC] to-[#E91E63]",
-  },
-  {
-    title: "Prototype IoT",
-    category: "Innovation Tech",
-    image: "/iot-device-prototype-with-sensors.png",
-    gradient: "from-[#E91E63] to-[#F6C90E]",
-  },
-  {
-    title: "Identité Visuelle",
-    category: "Branding",
-    image: "/modern-brand-identity.png",
-    gradient: "from-[#F6C90E] to-[#4F83CC]",
-  },
-  {
-    title: "Modélisation 3D",
-    category: "Design Produit",
-    image: "/3d-product-design-rendering.png",
-    gradient: "from-[#4F83CC] to-[#0A2342]",
-  },
-  {
-    title: "Application Mobile",
-    category: "Développement",
-    image: "/mobile-app-interface.png",
-    gradient: "from-[#E91E63] to-[#4F83CC]",
-  },
-  {
-    title: "Site Vitrine",
-    category: "Web Design",
-    image: "/elegant-website-showcase.png",
-    gradient: "from-[#F6C90E] to-[#E91E63]",
-  },
-]
+import Link from "next/link"
 
 export default function PortfolioSection() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+  const [firstView, setFirstView] = useState(false)
 
   return (
     <motion.section 
@@ -71,7 +35,7 @@ export default function PortfolioSection() {
             className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-br from-blue-900 via-purple-900 to-pink-900 opacity-90"
             style={{ willChange: "transform" }}
           />
-      <div className="container relative mx-auto px-6 md:px-12 lg:px-24 max-w-7xl">
+      <div className="container relative mx-auto  px-6 md:px-12 lg:px-24 max-w-7xl mt-5">
         {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -79,6 +43,18 @@ export default function PortfolioSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-12 space-y-3"
         >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="inline-block mb-4 md:mb-6"
+          >
+            <span className="inline-flex items-center gap-2 px-4 md:px-6 py-1.5 md:py-2 rounded-full bg-[#4F83CC]/10 border border-[#4F83CC]/30 text-xs md:text-sm font-semibold bg-gradient-to-r from-[#4F83CC] to-[#E91E63] bg-clip-text text-transparent backdrop-blur-sm">
+              <Briefcase className="w-4 h-4 text-[#4F83CC] animate-pulse" style={{ color: '#4F83CC' }} />
+              Nos projets
+            </span>
+          </motion.div>
           <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground text-balance">
             Nos{" "}
             <span className="bg-gradient-to-r from-[#4F83CC] to-[#E91E63] bg-clip-text text-transparent">
@@ -92,7 +68,8 @@ export default function PortfolioSection() {
 
         {/* Portfolio grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto z-0">
-          {projects.map((project, index) => (
+          {project.map((projects, index) => (
+            <Link key={index} href={`/portfolio/${projects.slug}`}>
             <motion.div
               key={index}
               initial={{ opacity: 0, scale: 0.9 }}
@@ -105,8 +82,8 @@ export default function PortfolioSection() {
               {/* Image */}
               <div className="absolute inset-0 z-0">
                 <Image
-                  src={project.image || "/placeholder.svg"}
-                  alt={project.title}
+                  src={projects.image || "/placeholder.svg"}
+                  alt={projects.title}
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-110"
                 />
@@ -114,7 +91,7 @@ export default function PortfolioSection() {
 
               {/* Overlay */}
               <div
-                className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-60 group-hover:opacity-80 transition-opacity duration-500 z-0`}
+                className={`absolute inset-0 bg-gradient-to-br ${projects.gradient} opacity-60 group-hover:opacity-80 transition-opacity duration-500 z-0`}
               />
 
               {/* Content */}
@@ -126,11 +103,11 @@ export default function PortfolioSection() {
                   className="space-y-1"
                 >
                   <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white text-xs font-medium">
-                    {project.category}
+                    {projects.category}
                   </span>
                 </motion.div>
 
-                <h3 className="text-xl md:text-2xl font-bold text-white mt-3">{project.title}</h3>
+                <h3 className="text-xl md:text-2xl font-bold text-white mt-3">{projects.title}</h3>
 
                 <motion.div
                   initial={{ scale: 0 }}
@@ -144,6 +121,7 @@ export default function PortfolioSection() {
                 </motion.div>
               </div>
             </motion.div>
+            </Link>
           ))}
         </div>
       </div>

@@ -130,7 +130,7 @@ export default function Hero() {
 
             <h1 className="text-5xl md:text-7xl font-bold font-[family-name:var(--font-space)] leading-tight text-balance">
               EPF{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-chart-4 to-primary animate-gradient">
+              <span className="animate-gradient">
                 Projets
               </span>
             </h1>
