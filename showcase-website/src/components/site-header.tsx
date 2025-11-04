@@ -1,6 +1,6 @@
 "use client";
 import { ModeToggle } from "@/components/mode-toggle";
-import { motion, useInView } from "framer-motion"
+import { LayoutGroup, motion, useInView } from "framer-motion"
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
@@ -14,44 +14,52 @@ export function SiteHeader() {
     {id: "#expertise", name:"Notre Expertise"},
     {id: "#portfolio", name: "Nos réalisations"},
     {id: "#contact", name: "Contactez-nous"}
-  ]
-  const [active, setActive] = useState("")
+  ];
 
-  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
-    e.preventDefault();
-    const lenisContainer = document.querySelector(".lenis");
+  const observerItems = [
+    {id: "#hero", name: "EPF PRojets"},
+    {id: "#about-us", name: "Faisons Connaissance"},
+    {id: "#expertise", name:"Notre Expertise"},
+    {id: "#portfolio", name: "Nos réalisations"},
+    {id: "#contact", name: "Contactez-nous"}
+  ];
+  const [active, setActive] = useState("");
+
+  const scrollToSection = (targetId: string) => {
     const target = document.querySelector(targetId);
     if (!target) return;
 
-    const lenisScroll = (window as any).lenis;
+    const lenis = (window as any).lenis;
     setActive(targetId);
-    if (lenisScroll && typeof lenisScroll.scrollTo === "function") {
-      lenisScroll.scrollTo(target);
-      console.log(targetId)
-      setActive(targetId);
-      return;
+    if (lenis?.scrollTo) {
+      lenis.scrollTo(target);
+    } else {
+      target.scrollIntoView({ behavior: "smooth" });
     }
-    target.scrollIntoView({ behavior: "smooth" });
-    setActive(targetId);
   };
 
   useEffect(() => {
-    const sections = navItems.map((item) => document.querySelector(item.id));
+    const sections = observerItems.map((item) => document.querySelector(item.id)).filter(Boolean) as HTMLElement[];
     if (!sections.length) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries.find((entry) => entry.isIntersecting);
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if(visible){
+          console.log(visible.target.id)
+        }
+        if(visible && visible.target.id === "hero"){
+          setActive("")
+        }
         if (visible) {
-          const id = "#" + visible.target.id;
-          setActive(id);
-        }else{
-          setActive("#")
+          setActive(`#${visible.target.id}`);
         }
       },
       {
         root: null,
-        threshold: 0.6, 
+        threshold: 0.6,
+        rootMargin: "-80px 0px -20% 0px",
+
       }
     );
 
@@ -67,27 +75,27 @@ export function SiteHeader() {
       <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between my-3 backdrop-blur supports-[backdrop-filter]:bg-stone-200/30 dark:supports-[backdrop-filter]:bg-stone-500/30 rounded-2xl">
         <div className="flex flex-row justify-center items-center gap-3.5">
           <Image src={"/EPF_Projets_Logo.svg"} alt="EPF Projets" width={50} height={50} className="object-cover transition-transform duration-700 group-hover:scale-110" />
-          <Link href="#" className="font-semibold tracking-tight" onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}>EPF Projets</Link>
+          <Link href="/" className="font-semibold tracking-tight">EPF Projets</Link>
         </div>
-
-        <nav className="hidden md:flex gap-6 text-sm">
-          {navItems.map((item) => (
-            <a key={item.id} href={item.id} className={`relative px-4 py-2 opacity-80 hover:opacity-100 transition-opacity cursor-pointer ${active === item.id ? "text-white scale-110" : "text-gray-300 hover:text-white"}`} onClick={(e) => scrollToSection(e, `${item.id}`)}>
+        <LayoutGroup>
+          <nav className="relative hidden md:flex gap-6 text-sm">
+            {navItems.map((item) => (
+              <motion.button layout key={item.id} data-id={item.id} className={`relative px-4 py-2 opacity-80 hover:opacity-100 transition-opacity cursor-pointer ${active === item.id ? "scale-110" : ""}`} onClick={() => scrollToSection(item.id)}>
+                
               {active === item.id && (
-              <motion.span layoutId="activeLink" className="absolute inset-0 rounded-xl backdrop-blur-lg bg-white/10 dark:bg-white/5 border border-white/20 shadow-[inset_0_0_20px_rgba(255,255,255,0.25)]" animate={{textShadow: active ? "0 0 15px rgba(255,255,255,0.5)" : "0 0 0px rgba(0,0,0,0)"}} transition={{ type: "spring", stiffness: 350, damping: 25}}/>
-            )}
-            <span className="relative z-10">{item.name}</span>
-            </a>
-          ))}
-        </nav>
+                <motion.span layoutId="activeLink" className="absolute inset-0 rounded-xl bg-white/5 dark:bg-white/10 border border-[#15ACCD]/40 dark:border-[#15ACCD]/50" animate={{textShadow: active ? "0 0 15px rgba(255,255,255,0.5)" : "0 0 0px rgba(0,0,0,0)"}} transition={{ type: "spring", stiffness: 220, damping: 26, mass: 0.9}}/>
+              )}
+        
+              <span className="relative z-10">{item.name}</span>
+              </motion.button>
+            ))}
+          </nav>
+        </LayoutGroup>
 
         <div className="flex items-center gap-2">
           <ModeToggle />
           <Button asChild className="hidden md:inline-flex">
-            <a href="#contact" onClick={(e) => scrollToSection(e, '#contact')}>
+            <a href="#contact" onClick={(e) => {e.preventDefault(); scrollToSection('#contact')}}>
               Obtenir un devis
             </a>
           </Button>
@@ -99,13 +107,13 @@ export function SiteHeader() {
             </SheetTrigger>
             <SheetContent side="right" className="bg-background/70 backdrop-blur">
               <div className="mt-8 flex flex-col gap-4">
-                <a href="#services" onClick={(e) => scrollToSection(e, '#services')} className="cursor-pointer">
+                <a href="#services" onClick={(e) => {e.preventDefault(); scrollToSection('#services')}} className="cursor-pointer">
                   Faisons Connaissance
                 </a>
-                <a href="#works" onClick={(e) => scrollToSection(e, '#works')} className="cursor-pointer">
+                <a href="#works" onClick={(e) => {e.preventDefault(); scrollToSection('#works')}} className="cursor-pointer">
                   Références
                 </a>
-                <a href="#contact" onClick={(e) => scrollToSection(e, '#contact')} className="cursor-pointer">
+                <a href="#contact" onClick={(e) => {e.preventDefault(); scrollToSection('#contact')}} className="cursor-pointer">
                   Contact
                 </a>
               </div>

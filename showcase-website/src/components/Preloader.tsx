@@ -4,11 +4,19 @@ import { useEffect, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 
 export function Preloader() {
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(false)
   const [progress, setProgress] = useState(0)
   const letters = ["E", "P", "F", " ", "P", "r", "o", "j", "e", "t", "s"]
 
   useEffect(() => {
+    const showPreloader = sessionStorage.getItem('preloader-shown')
+    if (showPreloader) {
+      setIsLoading(false)
+      return
+    }
+    setIsLoading(true)
+    sessionStorage.setItem('preloader-shown', 'true')
+
     const progressInterval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
