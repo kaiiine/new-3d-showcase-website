@@ -42,7 +42,7 @@ export default function ProcessSection() {
   const isInView = useInView(scrollRef, { once: true, margin: "-100px" })
 
   return (
-    <section data-snap id="expertise" ref={scrollRef} className="relative h-screen overflow-y-auto py-32">
+    <section data-snap id="expertise" ref={scrollRef} className="relative md:h-screen min-h-screen overflow-y-auto py-32">
       {/* Animated background elements */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-20 left-10 w-72 h-72 bg-[#E91E63] rounded-full blur-3xl animate-pulse" />

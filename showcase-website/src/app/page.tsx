@@ -47,12 +47,12 @@ export default function Home() {
 
 
   return (
-    <main className="relative h-screen overflow-hidden">
+    <main className="relative h-screen md:overflow-hidden">
       <Preloader/>
   
       <ScrollProgressBar containerRef={scrollContainerRef} />
       <SiteHeader /> 
-      <div ref={scrollContainerRef} className="relative h-screen overflow-hidden lenis lenis-smooth">
+      <div ref={scrollContainerRef} className="relative h-screen md:overflow-hidden lenis lenis-smooth">
         <div id="lenis-content">
           <Hero/>
           <AboutSection/>
