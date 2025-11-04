@@ -2,37 +2,51 @@
 
 import { motion, useInView } from "framer-motion"
 import { useEffect, useRef, useState } from "react"
-import { Search, Lightbulb, Code2, Rocket, Award } from "lucide-react"
+import { Database, Cog, TrendingUp, Languages, Leaf, Smartphone } from "lucide-react"
 import { useNested } from "@/hooks/useNested"
 import Link from "next/link"
 
 const processSteps = [
   {
-    icon: Search,
-    title: "Découverte",
-    description: "Analyse approfondie de vos besoins et définition des objectifs",
-    color: "from-[#4F83CC] to-[#0A2342]",
+    icon: Database,
+    title: "IT & Data",
+    description: "Solutions technologiques et analyse de données pour optimiser votre activité",
+    color: "from-[#4F83CC] to-[#15ACCD]",
     href: "/presta/it",
   },
   {
-    icon: Lightbulb,
-    title: "Conception",
-    description: "Idéation créative et élaboration de solutions sur mesure",
-    color: "from-[#E91E63] to-[#F6C90E]",
+    icon: Cog,
+    title: "Ingénierie des systèmes",
+    description: "Conception et optimisation de systèmes complexes et innovants",
+    color: "from-[#15ACCD] to-[#09AD42]",
     href: "",
   },
   {
-    icon: Code2,
-    title: "Développement",
-    description: "Réalisation technique avec expertise et rigueur",
-    color: "from-[#4F83CC] to-[#E91E63]",
+    icon: TrendingUp,
+    title: "Conseil",
+    description: "Accompagnement stratégique pour développer votre entreprise",
+    color: "from-[#09AD42] to-[#F0CA28]",
     href: "",
   },
   {
-    icon: Rocket,
-    title: "Lancement",
-    description: "Déploiement et accompagnement pour un succès durable",
-    color: "from-[#F6C90E] to-[#4F83CC]",
+    icon: Languages,
+    title: "Traduction technique",
+    description: "Traduction spécialisée de vos documents techniques et scientifiques",
+    color: "from-[#F0CA28] to-[#CD1E72]",
+    href: "",
+  },
+  {
+    icon: Leaf,
+    title: "RSE",
+    description: "Responsabilité Sociétale des Entreprises et développement durable",
+    color: "from-[#09AD42] to-[#16698C]",
+    href: "",
+  },
+  {
+    icon: Smartphone,
+    title: "Digital et culture",
+    description: "Transformation digitale et innovation culturelle",
+    color: "from-[#CD1E72] to-[#4F83CC]",
     href: "",
   },
 ]
@@ -88,26 +102,26 @@ export default function ProcessSection() {
               >
                 {/* Content */}
                 <div className="flex-1 text-center lg:text-left">
-                  <div className={`inline-block p-8 rounded-3xl bg-white/10 backdrop-blur-sm border border-white/20`}>
+                  <div className={`inline-block p-8 rounded-3xl bg-card/50 backdrop-blur-sm border border-border`}>
                     <div className="space-y-4">
                       <div className={`w-16 h-16 mx-auto lg:mx-0 rounded-2xl bg-gradient-to-br ${step.color} p-0.5`}>
-                        <div className="w-full h-full rounded-2xl bg-[#0A2342] flex items-center justify-center">
-                          <step.icon className="w-8 h-8" />
+                        <div className="w-full h-full rounded-2xl bg-background flex items-center justify-center">
+                          <step.icon className="w-8 h-8 text-foreground" />
                         </div>
                       </div>
-                      <Link href={{pathname: step.href}} className="text-3xl font-bold relative inline-block group">
+                      <Link href={{pathname: step.href}} className="text-3xl font-bold relative inline-block group text-foreground">
                         {step.title}
                         <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r from-[#F6C90E] to-[#E91E63] transition-all duration-500 ease-out group-hover:w-full" />
                       </Link>
-                      <p className="leading-relaxed max-w-md">{step.description}</p>
+                      <p className="leading-relaxed max-w-md text-muted-foreground">{step.description}</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Step number */}
                 <div className="relative flex-shrink-0">
-                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-sm border-2 border-white/30 flex items-center justify-center">
-                    <span className="text-3xl font-bold">{index + 1}</span>
+                  <div className="w-20 h-20 rounded-full bg-card backdrop-blur-sm border-2 border-border flex items-center justify-center shadow-lg">
+                    <span className="text-3xl font-bold text-foreground">{index + 1}</span>
                   </div>
                 </div>
 
