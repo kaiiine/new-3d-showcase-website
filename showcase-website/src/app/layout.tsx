@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Rubik, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -18,12 +18,13 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "3D SHOWCASE WEBSITE",
   description: "For EPF Projets",
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-    maximumScale: 5,
-    userScalable: true,
-  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  minimumScale: 1,
 };
 
 export default function RootLayout({
@@ -33,13 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" suppressHydrationWarning>
-      <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-      </head>
-      <body
-        className={`${rubik.variable} ${geistMono.variable} antialiased font-rubik`}
-      >
-        
+      <body className={`${rubik.variable} ${geistMono.variable} antialiased font-rubik`}>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

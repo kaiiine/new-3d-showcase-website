@@ -18,7 +18,7 @@ export default function PortfolioSection() {
       id="portfolio"
       data-snap 
       ref={ref} 
-      className="relative h-screen py-16 md:py-20 bg-background overflow-hidden"
+      className="relative min-h-screen pt-24 md:pt-32 pb-16 md:pb-20 flex items-center bg-background overflow-hidden"
       initial="initial"
       whileInView="show"
       viewport={{once:true, amount:0.35}}
@@ -35,7 +35,7 @@ export default function PortfolioSection() {
             className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-br from-blue-900 via-purple-900 to-pink-900 opacity-90"
             style={{ willChange: "transform" }}
           />
-      <div className="container relative mx-auto  px-6 md:px-12 lg:px-24 max-w-7xl mt-5">
+      <div className="container relative mx-auto px-6 md:px-12 lg:px-24 max-w-7xl w-full">
         {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}

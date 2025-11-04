@@ -73,13 +73,13 @@ export default function ContactSection() {
             className="space-y-12"
           >
             <div className="space-y-4">
-              <h2 className="text-5xl md:text-6xl font-bold text-white text-balance">
+              <h2 className="text-5xl md:text-6xl font-bold text-foreground text-balance">
                 Parlons de votre{" "}
                 <span className="bg-gradient-to-r from-[#F6C90E] to-[#E91E63] bg-clip-text text-transparent">
                   projet
                 </span>
               </h2>
-              <p className="text-xl text-white/80 text-pretty">
+              <p className="text-xl text-muted-foreground text-pretty">
                 Prêt à donner vie à vos idées ? Contactez-nous et discutons de votre projet ensemble.
               </p>
             </div>
@@ -89,14 +89,14 @@ export default function ContactSection() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="flex items-center gap-4 p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20"
+                className="flex items-center gap-4 p-4 rounded-2xl bg-card/50 backdrop-blur-sm border border-border"
               >
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#4F83CC] to-[#E91E63] flex items-center justify-center flex-shrink-0">
                   <Mail className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <p className="text-white/60 text-sm">Email</p>
-                  <p className="text-white font-semibold">contact@epf-projets.fr</p>
+                  <p className="text-muted-foreground text-sm">Email</p>
+                  <p className="text-foreground font-semibold">info@epfprojets.com</p>
                 </div>
               </motion.div>
 
@@ -104,14 +104,14 @@ export default function ContactSection() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.3 }}
-                className="flex items-center gap-4 p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20"
+                className="flex items-center gap-4 p-4 rounded-2xl bg-card/50 backdrop-blur-sm border border-border"
               >
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#E91E63] to-[#F6C90E] flex items-center justify-center flex-shrink-0">
                   <Phone className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <p className="text-white/60 text-sm">Téléphone</p>
-                  <p className="text-white font-semibold">+33 1 23 45 67 89</p>
+                  <p className="text-muted-foreground text-sm">Téléphone</p>
+                  <p className="text-foreground font-semibold">+33 7 82 55 97 23</p>
                 </div>
               </motion.div>
 
@@ -119,14 +119,14 @@ export default function ContactSection() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.4 }}
-                className="flex items-center gap-4 p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20"
+                className="flex items-center gap-4 p-4 rounded-2xl bg-card/50 backdrop-blur-sm border border-border"
               >
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#F6C90E] to-[#4F83CC] flex items-center justify-center flex-shrink-0">
                   <MapPin className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <p className="text-white/60 text-sm">Adresse</p>
-                  <p className="text-white font-semibold">3 bis rue Lakanal, 92330 Sceaux</p>
+                  <p className="text-muted-foreground text-sm">Adresse</p>
+                  <p className="text-foreground font-semibold">55 Av. du Président Wilson, 94230 Cachan</p>
                 </div>
               </motion.div>
             </div>
@@ -139,40 +139,40 @@ export default function ContactSection() {
             transition={{ duration: 0.8 }}
             className="relative"
           >
-            <div className="p-8 md:p-10 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl">
+            <div className="p-8 md:p-10 rounded-3xl bg-card/50 backdrop-blur-md border border-border shadow-2xl">
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-2">
-                  <label htmlFor="name" className="text-white font-medium">
+                  <label htmlFor="name" className="text-foreground font-medium">
                     Nom complet
                   </label>
                   <Input
                     id="name"
                     type="text"
-                    placeholder="Jean Dupont"
+                    placeholder="Votre nom"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-white/40 rounded-xl h-12"
+                    className="bg-background/50 border-border text-foreground placeholder:text-muted-foreground focus:border-primary rounded-xl h-12"
                     required
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="email" className="text-white font-medium">
+                  <label htmlFor="email" className="text-foreground font-medium">
                     Email
                   </label>
                   <Input
                     id="email"
                     type="email"
-                    placeholder="jean.dupont@exemple.fr"
+                    placeholder="prenom.nom@exemple.fr"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-white/40 rounded-xl h-12"
+                    className="bg-background/50 border-border text-foreground placeholder:text-muted-foreground focus:border-primary rounded-xl h-12"
                     required
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="company" className="text-white font-medium">
+                  <label htmlFor="company" className="text-foreground font-medium">
                     Entreprise
                   </label>
                   <Input
@@ -181,12 +181,12 @@ export default function ContactSection() {
                     placeholder="Votre entreprise"
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    className="bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-white/40 rounded-xl h-12"
+                    className="bg-background/50 border-border text-foreground placeholder:text-muted-foreground focus:border-primary rounded-xl h-12"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="message" className="text-white font-medium">
+                  <label htmlFor="message" className="text-foreground font-medium">
                     Message
                   </label>
                   <Textarea
@@ -194,7 +194,7 @@ export default function ContactSection() {
                     placeholder="Parlez-nous de votre projet..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-white/40 rounded-xl min-h-32 resize-none"
+                    className="bg-background/50 border-border text-foreground placeholder:text-muted-foreground focus:border-primary rounded-xl min-h-32 resize-none"
                     required
                   />
                 </div>

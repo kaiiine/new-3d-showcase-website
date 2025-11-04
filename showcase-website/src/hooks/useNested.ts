@@ -1,9 +1,23 @@
-import { useEffect, useRef } from 'react';
+"use client";
 
-export function useNestedScroll() {
+import { useEffect, useRef } from "react";
+
+type Options = {
+  disableOnMobile?: boolean;
+  mobileQuery?: string; // ex: "(pointer: coarse)" ou "(max-width: 768px)"
+};
+
+export function useNested(
+  { disableOnMobile = true, mobileQuery = "(pointer: coarse), (max-width: 768px)" }: Options = {}
+) {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    // ✅ Désactiver complètement sur mobile
+    if (disableOnMobile && window.matchMedia(mobileQuery).matches) return;
+
     const section = sectionRef.current;
     if (!section) return;
 
@@ -15,44 +29,38 @@ export function useNestedScroll() {
       const { scrollTop, scrollHeight, clientHeight } = section;
       const currentTime = Date.now();
       const timeSinceLastScroll = currentTime - lastScrollTime;
-      
+
       const isAtTop = scrollTop <= 2;
       const isAtBottom = scrollHeight - clientHeight - scrollTop <= 2;
 
-      // Si on est aux extrémités
       if ((isAtTop && e.deltaY < 0) || (isAtBottom && e.deltaY > 0)) {
-        // Si ça fait plus de 100ms depuis le dernier scroll, autoriser le passage
         if (timeSinceLastScroll > 100 || allowParentScroll) {
           allowParentScroll = true;
-          // Laisser passer l'événement au parent
           return;
         } else {
-          // Bloquer momentanément pour éviter le passage immédiat
           e.stopPropagation();
           e.preventDefault();
         }
       } else {
-        // On scroll à l'intérieur de la section
         allowParentScroll = false;
         e.stopPropagation();
       }
 
       lastScrollTime = currentTime;
 
-      // Reset du flag après un court délai
       clearTimeout(scrollTimeout);
       scrollTimeout = setTimeout(() => {
         allowParentScroll = false;
       }, 200);
     };
 
-    section.addEventListener('wheel', handleWheel, { passive: false });
+    section.addEventListener("wheel", handleWheel, { passive: false });
 
     return () => {
-      section.removeEventListener('wheel', handleWheel);
+      section.removeEventListener("wheel", handleWheel);
       clearTimeout(scrollTimeout);
     };
-  }, []);
+  }, [disableOnMobile, mobileQuery]);
 
   return sectionRef;
 }
