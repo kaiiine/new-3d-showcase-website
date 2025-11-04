@@ -2,8 +2,9 @@
 
 import { motion, useInView } from "framer-motion"
 import { useEffect, useRef, useState } from "react"
-import { Search, Lightbulb, Code2, Rocket } from "lucide-react"
+import { Search, Lightbulb, Code2, Rocket, Award } from "lucide-react"
 import { useNestedScroll } from "@/hooks/useNestedScroll"
+import Link from "next/link"
 
 const processSteps = [
   {
@@ -11,24 +12,28 @@ const processSteps = [
     title: "Découverte",
     description: "Analyse approfondie de vos besoins et définition des objectifs",
     color: "from-[#4F83CC] to-[#0A2342]",
+    href: "/presta/it",
   },
   {
     icon: Lightbulb,
     title: "Conception",
     description: "Idéation créative et élaboration de solutions sur mesure",
     color: "from-[#E91E63] to-[#F6C90E]",
+    href: "",
   },
   {
     icon: Code2,
     title: "Développement",
     description: "Réalisation technique avec expertise et rigueur",
     color: "from-[#4F83CC] to-[#E91E63]",
+    href: "",
   },
   {
     icon: Rocket,
     title: "Lancement",
     description: "Déploiement et accompagnement pour un succès durable",
     color: "from-[#F6C90E] to-[#4F83CC]",
+    href: "",
   },
 ]
 
@@ -37,7 +42,7 @@ export default function ProcessSection() {
   const isInView = useInView(scrollRef, { once: true, margin: "-100px" })
 
   return (
-    <section data-snap id="expertise" ref={scrollRef} className="relative h-screen overflow-y-auto py-32 bg-black">
+    <section data-snap id="expertise" ref={scrollRef} className="relative h-screen overflow-y-auto py-32">
       {/* Animated background elements */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-20 left-10 w-72 h-72 bg-[#E91E63] rounded-full blur-3xl animate-pulse" />
@@ -52,14 +57,16 @@ export default function ProcessSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-20 space-y-4"
         >
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white text-balance">
+          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-balance">
             Notre{" "}
             <span className="bg-gradient-to-r from-[#F6C90E] to-[#E91E63] bg-clip-text text-transparent">
-              processus
+              expertise
             </span>
           </h2>
-          <p className="text-xl text-white/80 max-w-2xl mx-auto text-pretty">
-            Une méthodologie éprouvée pour transformer vos idées en réalité
+          <p className="text-xl max-w-2xl mx-auto text-pretty">
+            Une pluridisciplinarité au service de vos ambitions.
+            <br />
+            Ensemble, transformons vos idées en réalisations concrètes
           </p>
         </motion.div>
 
@@ -85,11 +92,14 @@ export default function ProcessSection() {
                     <div className="space-y-4">
                       <div className={`w-16 h-16 mx-auto lg:mx-0 rounded-2xl bg-gradient-to-br ${step.color} p-0.5`}>
                         <div className="w-full h-full rounded-2xl bg-[#0A2342] flex items-center justify-center">
-                          <step.icon className="w-8 h-8 text-white" />
+                          <step.icon className="w-8 h-8" />
                         </div>
                       </div>
-                      <h3 className="text-3xl font-bold text-white">{step.title}</h3>
-                      <p className="text-white/70 leading-relaxed max-w-md">{step.description}</p>
+                      <Link href={{pathname: step.href}} className="text-3xl font-bold relative inline-block group">
+                        {step.title}
+                        <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r from-[#F6C90E] to-[#E91E63] transition-all duration-500 ease-out group-hover:w-full" />
+                      </Link>
+                      <p className="leading-relaxed max-w-md">{step.description}</p>
                     </div>
                   </div>
                 </div>
@@ -97,7 +107,7 @@ export default function ProcessSection() {
                 {/* Step number */}
                 <div className="relative flex-shrink-0">
                   <div className="w-20 h-20 rounded-full bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-sm border-2 border-white/30 flex items-center justify-center">
-                    <span className="text-3xl font-bold text-white">{index + 1}</span>
+                    <span className="text-3xl font-bold">{index + 1}</span>
                   </div>
                 </div>
 

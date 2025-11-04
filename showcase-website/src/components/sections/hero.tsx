@@ -77,7 +77,7 @@ export default function Hero() {
   }, [])
 
   return (
-    <section data-snap className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <section data-snap id="hero" className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
       {/* Dégradé global */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/10" />
 
@@ -123,14 +123,9 @@ export default function Hero() {
               transition: "transform 0.1s ease-out",
             }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 backdrop-blur-sm">
-              <Sparkles className="w-4 h-4 text-accent animate-pulse" />
-              <span className="text-sm font-medium text-accent">Junior-Entreprise Epf Projets</span>
-            </div>
-
             <h1 className="text-5xl md:text-7xl font-bold font-[family-name:var(--font-space)] leading-tight text-balance">
               EPF{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-chart-4 to-primary animate-gradient">
+              <span className="animate-gradient">
                 Projets
               </span>
             </h1>
