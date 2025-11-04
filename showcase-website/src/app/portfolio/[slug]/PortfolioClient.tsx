@@ -18,7 +18,7 @@ import { Button } from "@/components/ui/button"
 import { getProjectBySlug } from "@/types/PortfolioType"
 import { notFound } from "next/navigation"
 import { useRef } from "react"
-import { useLenisSnap } from "@/hooks/useLenisSnap"
+import { useLenis } from "@/hooks/useLenis"
 import { useRouter } from "next/navigation"
 
 export default function PortfolioClient({ params }: { params: { slug: string } }) {
@@ -46,8 +46,7 @@ export default function PortfolioClient({ params }: { params: { slug: string } }
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0])
   const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.8])
 
-  // Initialiser Lenis Snap
-  useLenisSnap(scrollContainerRef, {
+  useLenis(scrollContainerRef, {
     duration: 1.2,
     wheelThreshold: 200,
     idleDelay: 250,
