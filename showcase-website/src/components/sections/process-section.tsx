@@ -57,25 +57,13 @@ export default function ProcessSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-20 space-y-4"
         >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="inline-block mb-4 md:mb-6"
-          >
-            <span className="inline-flex items-center gap-2 px-4 md:px-6 py-1.5 md:py-2 rounded-full bg-[#F6C90E]/10 border border-[#F6C90E]/30 text-xs md:text-sm font-semibold bg-gradient-to-r from-[#F6C90E] to-[#E91E63] bg-clip-text text-transparent backdrop-blur-sm">
-              <Award className="w-4 h-4 text-[#F6C90E] animate-pulse" style={{ color: '#F6C90E' }} />
-              Nos prestations
-            </span>
-          </motion.div>
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white text-balance">
+          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-balance">
             Notre{" "}
             <span className="bg-gradient-to-r from-[#F6C90E] to-[#E91E63] bg-clip-text text-transparent">
               expertise
             </span>
           </h2>
-          <p className="text-xl text-white/80 max-w-2xl mx-auto text-pretty">
+          <p className="text-xl max-w-2xl mx-auto text-pretty">
             Une pluridisciplinarité au service de vos ambitions.
             <br />
             Ensemble, transformons vos idées en réalisations concrètes
@@ -104,14 +92,14 @@ export default function ProcessSection() {
                     <div className="space-y-4">
                       <div className={`w-16 h-16 mx-auto lg:mx-0 rounded-2xl bg-gradient-to-br ${step.color} p-0.5`}>
                         <div className="w-full h-full rounded-2xl bg-[#0A2342] flex items-center justify-center">
-                          <step.icon className="w-8 h-8 text-white" />
+                          <step.icon className="w-8 h-8" />
                         </div>
                       </div>
-                      <Link href={{pathname: step.href}} className="text-3xl font-bold text-white relative inline-block group">
+                      <Link href={{pathname: step.href}} className="text-3xl font-bold relative inline-block group">
                         {step.title}
                         <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r from-[#F6C90E] to-[#E91E63] transition-all duration-500 ease-out group-hover:w-full" />
                       </Link>
-                      <p className="text-white/70 leading-relaxed max-w-md">{step.description}</p>
+                      <p className="leading-relaxed max-w-md">{step.description}</p>
                     </div>
                   </div>
                 </div>
@@ -119,7 +107,7 @@ export default function ProcessSection() {
                 {/* Step number */}
                 <div className="relative flex-shrink-0">
                   <div className="w-20 h-20 rounded-full bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-sm border-2 border-white/30 flex items-center justify-center">
-                    <span className="text-3xl font-bold text-white">{index + 1}</span>
+                    <span className="text-3xl font-bold">{index + 1}</span>
                   </div>
                 </div>
 

@@ -80,7 +80,7 @@ export function SiteHeader() {
         <LayoutGroup>
           <nav className="relative hidden md:flex gap-6 text-sm">
             {navItems.map((item) => (
-              <motion.button layout key={item.id} data-id={item.id} className={`relative px-4 py-2 opacity-80 hover:opacity-100 transition-opacity cursor-pointer ${active === item.id ? "text-white scale-110" : "text-gray-300 hover:text-white"}`} onClick={() => scrollToSection(item.id)}>
+              <motion.button layout key={item.id} data-id={item.id} className={`relative px-4 py-2 opacity-80 hover:opacity-100 transition-opacity cursor-pointer ${active === item.id ? "scale-110" : ""}`} onClick={() => scrollToSection(item.id)}>
                 
               {active === item.id && (
                 <motion.span layoutId="activeLink" className="absolute inset-0 rounded-xl bg-white/5 dark:bg-white/10 border border-[#15ACCD]/40 dark:border-[#15ACCD]/50" animate={{textShadow: active ? "0 0 15px rgba(255,255,255,0.5)" : "0 0 0px rgba(0,0,0,0)"}} transition={{ type: "spring", stiffness: 220, damping: 26, mass: 0.9}}/>

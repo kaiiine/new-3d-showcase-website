@@ -43,18 +43,6 @@ export default function PortfolioSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-12 space-y-3"
         >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="inline-block mb-4 md:mb-6"
-          >
-            <span className="inline-flex items-center gap-2 px-4 md:px-6 py-1.5 md:py-2 rounded-full bg-[#4F83CC]/10 border border-[#4F83CC]/30 text-xs md:text-sm font-semibold bg-gradient-to-r from-[#4F83CC] to-[#E91E63] bg-clip-text text-transparent backdrop-blur-sm">
-              <Briefcase className="w-4 h-4 text-[#4F83CC] animate-pulse" style={{ color: '#4F83CC' }} />
-              Nos projets
-            </span>
-          </motion.div>
           <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground text-balance">
             Nos{" "}
             <span className="bg-gradient-to-r from-[#4F83CC] to-[#E91E63] bg-clip-text text-transparent">

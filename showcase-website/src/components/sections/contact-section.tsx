@@ -73,18 +73,6 @@ export default function ContactSection() {
             className="space-y-12"
           >
             <div className="space-y-4">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="inline-block mb-4 md:mb-6"
-              >
-                <span className="inline-flex items-center gap-2 px-4 md:px-6 py-1.5 md:py-2 rounded-full bg-[#F6C90E]/10 border border-[#F6C90E]/30 text-xs md:text-sm font-semibold bg-gradient-to-r from-[#F6C90E] to-[#E91E63] bg-clip-text text-transparent backdrop-blur-sm">
-                  <Mail className="w-4 h-4 text-[#F6C90E] animate-pulse" style={{ color: '#F6C90E' }} />
-                  Contactez-nous
-                </span>
-              </motion.div>
               <h2 className="text-5xl md:text-6xl font-bold text-white text-balance">
                 Parlons de votre{" "}
                 <span className="bg-gradient-to-r from-[#F6C90E] to-[#E91E63] bg-clip-text text-transparent">
