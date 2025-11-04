@@ -96,7 +96,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <p className="text-muted-foreground text-sm">Email</p>
-                  <p className="text-foreground font-semibold">contact@epf-projets.fr</p>
+                  <p className="text-foreground font-semibold">info@epfprojets.com</p>
                 </div>
               </motion.div>
 
@@ -111,7 +111,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <p className="text-muted-foreground text-sm">Téléphone</p>
-                  <p className="text-foreground font-semibold">+33 1 23 45 67 89</p>
+                  <p className="text-foreground font-semibold">+33 7 82 55 97 23</p>
                 </div>
               </motion.div>
 
@@ -126,7 +126,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <p className="text-muted-foreground text-sm">Adresse</p>
-                  <p className="text-foreground font-semibold">3 bis rue Lakanal, 92330 Sceaux</p>
+                  <p className="text-foreground font-semibold">55 Av. du Président Wilson, 94230 Cachan</p>
                 </div>
               </motion.div>
             </div>
@@ -148,7 +148,7 @@ export default function ContactSection() {
                   <Input
                     id="name"
                     type="text"
-                    placeholder="Jean Dupont"
+                    placeholder="Votre nom"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="bg-background/50 border-border text-foreground placeholder:text-muted-foreground focus:border-primary rounded-xl h-12"
@@ -163,7 +163,7 @@ export default function ContactSection() {
                   <Input
                     id="email"
                     type="email"
-                    placeholder="jean.dupont@exemple.fr"
+                    placeholder="prenom.nom@exemple.fr"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="bg-background/50 border-border text-foreground placeholder:text-muted-foreground focus:border-primary rounded-xl h-12"
