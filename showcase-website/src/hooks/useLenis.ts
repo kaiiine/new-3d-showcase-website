@@ -29,7 +29,7 @@ type Options = {
  * - Auto OFF sur mobile par défaut (scroll natif)
  * - Zéro mismatch SSR: aucune lecture de window pendant le render
  */
-export function useLenisSnap(
+export function useLenis(
   wrapperRef: MutableRefObject<HTMLElement | null>,
   {
     duration = 1.0,

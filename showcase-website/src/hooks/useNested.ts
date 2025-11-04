@@ -7,7 +7,7 @@ type Options = {
   mobileQuery?: string; // ex: "(pointer: coarse)" ou "(max-width: 768px)"
 };
 
-export function useNestedScroll(
+export function useNested(
   { disableOnMobile = true, mobileQuery = "(pointer: coarse), (max-width: 768px)" }: Options = {}
 ) {
   const sectionRef = useRef<HTMLDivElement>(null);

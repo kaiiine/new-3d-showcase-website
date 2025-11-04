@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { useLenisSnap } from "@/hooks/useLenisSnap";
+import { useLenis } from "@/hooks/useLenis";
 import { SiteHeader } from "@/components/site-header";
 import { Footer } from "@/components/footer";
 import { Preloader } from "@/components/Preloader";
@@ -17,7 +17,7 @@ import HeroScrollReveal from "@/components/hero-scroll";
 
 export default function Home() {
   const scrollContainerRef = useRef<HTMLDivElement>(null)
-  useLenisSnap(scrollContainerRef, {
+  useLenis(scrollContainerRef, {
     duration: 1.2,       
     wheelThreshold: 100,  
     idleDelay: 150,   

@@ -3,7 +3,7 @@
 import { motion, useInView } from "framer-motion"
 import { useEffect, useRef, useState } from "react"
 import { Search, Lightbulb, Code2, Rocket, Award } from "lucide-react"
-import { useNestedScroll } from "@/hooks/useNestedScroll"
+import { useNested } from "@/hooks/useNested"
 import Link from "next/link"
 
 const processSteps = [
@@ -38,7 +38,7 @@ const processSteps = [
 ]
 
 export default function ProcessSection() {
-  const scrollRef = useNestedScroll()
+  const scrollRef = useNested()
   const isInView = useInView(scrollRef, { once: true, margin: "-100px" })
 
   return (
