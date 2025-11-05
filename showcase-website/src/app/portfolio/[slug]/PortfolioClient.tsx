@@ -60,25 +60,21 @@ export default function PortfolioClient({ params }: { params: { slug: string } }
     <main className="relative h-screen overflow-hidden">
       <div ref={scrollContainerRef} className="relative h-screen overflow-hidden lenis lenis-smooth">
         <div id="lenis-content" className="min-h-screen bg-background">
-      {/* Hero Section with Parallax */}
       <motion.section
         ref={heroRef}
         data-snap
         style={{ opacity, scale }}
         className="relative h-screen flex items-center justify-center overflow-hidden"
       >
-        {/* Background Image */}
         <div className="absolute inset-0 z-0">
           <Image src={project.image || "/placeholder.svg"} alt={project.title} fill className="object-cover" priority />
           <div className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-90`} />
         </div>
 
-        {/* Animated grid overlay */}
         <div className="absolute inset-0 opacity-20">
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff15_1px,transparent_1px),linear-gradient(to_bottom,#ffffff15_1px,transparent_1px)] bg-[size:3rem_3rem]" />
         </div>
 
-        {/* Content */}
         <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -143,7 +139,6 @@ export default function PortfolioClient({ params }: { params: { slug: string } }
         </div>
       </motion.section>
 
-      {/* Technologies & Challenges/Solutions/Results Combined */}
       <section data-snap className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-20 left-10 w-96 h-96 bg-[#E91E63] rounded-full blur-3xl" />
@@ -151,7 +146,6 @@ export default function PortfolioClient({ params }: { params: { slug: string } }
         </div>
 
         <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
-          {/* Technologies Section */}
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -274,7 +268,6 @@ export default function PortfolioClient({ params }: { params: { slug: string } }
         </div>
       </section>
 
-      {/* Gallery & Testimonial Combined */}
       <section data-snap className="relative h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-background via-accent/5 to-background">
         <motion.div
           initial={{ opacity: 0.6 }}

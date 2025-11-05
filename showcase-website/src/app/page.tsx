@@ -10,14 +10,11 @@ import Hero from "@/components/sections/hero";
 import AboutSection from "@/components/sections/about-section";
 import ProcessSection from "@/components/sections/process-section";
 import PortfolioSection from "@/components/sections/portfolio-section";
-import PartnerSection from "@/components/partner";
 import PartnershipSection from "@/components/sections/partnership-section";
 import ClientsSection from "@/components/sections/clients-section";
 import TestimonialsSection from "@/components/sections/testimonials-section";
 import ContactSection from "@/components/sections/contact-section";
 import PremiumMainSection from "@/components/premium-main-section";
-import HeroScrollReveal from "@/components/hero-scroll";
-
 export default function Home() {
   const scrollContainerRef = useRef<HTMLDivElement>(null)
   useLenis(scrollContainerRef, {

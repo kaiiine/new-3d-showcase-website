@@ -45,10 +45,8 @@ function AnimatedCounter({ value, label, suffix = "", decimals = 0, duration = 2
       className="relative group"
     >
       <div className="relative overflow-hidden rounded-2xl md:rounded-3xl bg-gradient-to-br from-primary/5 via-accent/5 to-secondary/5 p-6 md:p-8 backdrop-blur-sm border border-primary/10 hover:border-primary/30 transition-all duration-500">
-        {/* Animated gradient background on hover */}
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-accent/10 to-secondary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-        {/* Floating particles effect */}
         <div className="absolute inset-0 overflow-hidden">
           <motion.div
             className="absolute w-32 h-32 bg-primary/20 rounded-full blur-3xl"
@@ -84,7 +82,6 @@ function AnimatedCounter({ value, label, suffix = "", decimals = 0, duration = 2
           <div className="text-base md:text-lg lg:text-xl text-muted-foreground font-medium">{label}</div>
         </div>
 
-        {/* Corner accent */}
         <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-accent/20 to-transparent rounded-bl-full" />
       </div>
     </motion.div>
