@@ -8,7 +8,6 @@ export default function IT() {
       <SiteHeader />
       <Scene />
 
-      {/* SECTION 1 — HERO (centré) */}
       <section id="section-1" className="h-screen flex items-end justify-center relative">
         <div className="text-center mb-16 z-10 max-w-5xl px-6">
           <h1 className="text-6xl md:text-8xl font-medium mb-6">
@@ -36,7 +35,6 @@ export default function IT() {
         </div>
       </section>
 
-      {/* SECTION 2 — OFFRES (texte à gauche) */}
       <section id="section-2" className="h-screen flex items-center justify-start relative">
         <div className="z-10 mb-24 md:mb-0 px-6 md:px-12 max-w-3xl">
           <p className="text-sm uppercase tracking-widest text-white/50 mb-3">Ce que nous réalisons</p>
@@ -66,7 +64,6 @@ export default function IT() {
         </div>
       </section>
 
-      {/* SECTION 3 — POURQUOI NOUS (texte à droite) */}
       <section id="section-3" className="h-screen flex items-center justify-end relative">
         <div className="z-10 mb-24 md:mb-0 px-6 md:px-12 max-w-4xl text-right">
           <p className="text-sm uppercase tracking-widest text-white/50 mb-3">Ce qui nous distingue</p>
@@ -87,7 +84,6 @@ export default function IT() {
         </div>
       </section>
 
-      {/* SECTION 4 — MÉTHODE + PROOFS + CTA (centré) */}
       <section id="section-4" className="min-h-screen flex items-center justify-center relative">
         <div className="z-10 px-6 w-full max-w-6xl">
           <div className="mx-auto text-center max-w-3xl">

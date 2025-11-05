@@ -22,11 +22,11 @@ export default function ContactSection() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     console.log("[v0] Form submitted:", formData)
-    // Handle form submission
+    // lier l'api pour envoyer le form
   }
 
   return (
-    <section data-snap id="contact" ref={ref} className="relative py-32 overflow-hidden">
+    <section data-snap id="contact" ref={ref} className="relative py-32 pb-0 overflow-hidden">
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#4F83CC15_1px,transparent_1px),linear-gradient(to_bottom,#4F83CC15_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
       </div>
@@ -57,15 +57,13 @@ export default function ContactSection() {
           />
         </div>
         
-      {/* Animated background */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#E91E63] rounded-full blur-3xl animate-pulse" />
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#F6C90E] rounded-full blur-3xl animate-pulse delay-1000" />
       </div>
 
-      <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
+      <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24 pb-24">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
-          {/* Left side - Contact info */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -132,7 +130,6 @@ export default function ContactSection() {
             </div>
           </motion.div>
 
-          {/* Right side - Contact form */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}

@@ -42,7 +42,6 @@ export default function FlipCalendarTitle({
             className="inline-block"
             style={{ transformOrigin: "top center" }}
           >
-            {/* Plaquette style “page de calendrier” minimaliste */}
             <span
               className="
                 inline-flex items-center justify-center

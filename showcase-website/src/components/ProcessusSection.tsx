@@ -48,7 +48,6 @@ export default function ProcessusSection() {
       
       <Card className="bg-background/80 backdrop-blur-lg">
         <CardContent className="p-8">
-          {/* Barre de progression */}
           <div className="relative mb-12">
             <div className="h-2 bg-muted/30 rounded-full overflow-hidden">
               <motion.div 
@@ -64,11 +63,9 @@ export default function ProcessusSection() {
                 x: "-50%"
               }}
             >
-              {/* Pourcentage qui suit la barre */}
             </motion.div>
           </div>
-
-          {/* Étapes */}
+          
           <div className="space-y-8">
             {steps.map((step, index) => (
               <motion.div 

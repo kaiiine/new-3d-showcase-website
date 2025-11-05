@@ -5,15 +5,15 @@ import { SiteHeader } from "@/components/site-header";
 import { Footer } from "@/components/footer";
 import { Preloader } from "@/components/Preloader";
 import { ScrollProgressBar } from "@/components/scroll-ptrogress-bar";
-import MainSection from "@/components/main-section";
-import Hero from "@/components/sections/hero";
+import { LenisInstance } from "@/types/lenis";
+import Main from "@/components/sections/main-section";
 import AboutSection from "@/components/sections/about-section";
-import ProcessSection from "@/components/sections/process-section";
+import ProcessSection from "@/components/sections/expertise-section";
 import PortfolioSection from "@/components/sections/portfolio-section";
-import PartnerSection from "@/components/partner";
+import PartnershipSection from "@/components/sections/partnership-section";
 import ContactSection from "@/components/sections/contact-section";
-import PremiumMainSection from "@/components/premium-main-section";
-import HeroScrollReveal from "@/components/hero-scroll";
+import TestimonialsWithClientsSection from "@/components/sections/client-section";
+
 
 export default function Home() {
   const scrollContainerRef = useRef<HTMLDivElement>(null)
@@ -29,7 +29,7 @@ export default function Home() {
 
     const go = () => {
       const el = document.getElementById("portfolio");
-      const lenis: any = (window as any).__lenis; 
+      const lenis = (window as Window & { __lenis?: LenisInstance }).__lenis; 
 
       if (lenis && el) {
         lenis.scrollTo(el, { duration: 1.1, offset: 0 });
@@ -54,10 +54,12 @@ export default function Home() {
       <SiteHeader /> 
       <div ref={scrollContainerRef} className="relative h-screen md:overflow-hidden lenis lenis-smooth">
         <div id="lenis-content">
-          <Hero/>
+          <Main/>
           <AboutSection/>
           <ProcessSection />
           <PortfolioSection/>
+          <PartnershipSection/>
+          <TestimonialsWithClientsSection />
           <ContactSection/>
           
           <Footer/>

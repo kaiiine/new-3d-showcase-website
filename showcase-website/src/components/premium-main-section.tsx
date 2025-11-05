@@ -26,8 +26,8 @@ function Logo3D() {
 
   // Amélioration du matériau
   useEffect(() => {
-  scene.traverse((child: any) => {
-    if (child.isMesh && child.material?.isMeshStandardMaterial) {
+    scene.traverse((child: THREE.Object3D) => {
+    if (child instanceof THREE.Mesh && child.material instanceof THREE.MeshStandardMaterial) {
       child.castShadow = true
       child.receiveShadow = true
       child.material = child.material.clone()       // ← clone pour ne pas casser les maps
@@ -73,14 +73,12 @@ function Scene() {
         shadow-bias={-0.0001}
       />
       <pointLight position={[-6, 4, 4]} intensity={0.5} color="#ffffff" />
-      <Environment preset="city" environmentIntensity={0.6} />   {/* + reflets propres */}
+      <Environment preset="city" environmentIntensity={0.6} /> 
 
-      {/* évite le refit pendant les petits changements de layout */}
       <Bounds margin={1.2} observe={false}>
         <Logo3D />
       </Bounds>
 
-      {/* désactive le zoom à la molette */}
       <OrbitControls makeDefault enableDamping dampingFactor={0.08} enableZoom={false} enablePan={false} />
     </>
   )
@@ -102,12 +100,11 @@ export default function PremiumMainSection() {
 
   return (
     <section data-snap className="relative min-h-screen w-full bg-black overflow-hidden">
-      {/* Fond */}
+
       <div className="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-black" />
 
       <div className="relative z-10 min-h-screen flex items-center">
         <div className="container mx-auto px-6 lg:px-12 w-full">
-          {/* ⬇️ layout = magie : le repositionnement du logo est animé */}
           <motion.div
             layout
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
@@ -117,7 +114,6 @@ export default function PremiumMainSection() {
                 : "grid grid-cols-1 place-items-center"
             }
           >
-            {/* Logo container (centre → colonne de droite) */}
             <motion.div
               layout
               className={
@@ -142,7 +138,6 @@ export default function PremiumMainSection() {
               </Canvas>
             </motion.div>
 
-            {/* Bloc texte (apparaît en douceur quand showText = true) */}
             <motion.div
               layout
               initial={{ opacity: 0, y: 20 }}
@@ -194,8 +189,6 @@ export default function PremiumMainSection() {
           </motion.div>
         </div>
       </div>
-
-      {/* Vignette */}
       <div className="absolute inset-0 bg-gradient-radial from-transparent via-transparent to-black/60 pointer-events-none" />
     </section>
   )

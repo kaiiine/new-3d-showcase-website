@@ -1,7 +1,6 @@
 "use client"
 
 import { motion, useInView } from "framer-motion"
-import { useEffect, useRef, useState } from "react"
 import { Database, Cog, TrendingUp, Languages, Leaf, Smartphone } from "lucide-react"
 import { useNested } from "@/hooks/useNested"
 import Link from "next/link"
@@ -12,7 +11,7 @@ const processSteps = [
     title: "IT & Data",
     description: "Solutions technologiques et analyse de données pour optimiser votre activité",
     color: "from-[#4F83CC] to-[#15ACCD]",
-    href: "/presta/it",
+    href: "",
   },
   {
     icon: Cog,
@@ -57,14 +56,12 @@ export default function ProcessSection() {
 
   return (
     <section data-snap id="expertise" ref={scrollRef} className="relative md:h-screen min-h-screen overflow-y-auto py-32">
-      {/* Animated background elements */}
+
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-20 left-10 w-72 h-72 bg-[#E91E63] rounded-full blur-3xl animate-pulse" />
         <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#F6C90E] rounded-full blur-3xl animate-pulse delay-1000" />
       </div>
-      { /* #004A7F */}
       <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
-        {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -84,9 +81,8 @@ export default function ProcessSection() {
           </p>
         </motion.div>
 
-        {/* Timeline */}
+
         <div className="relative">
-          {/* Connecting line */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1 h-full bg-gradient-to-b from-[#4F83CC] via-[#E91E63] to-[#F6C90E] hidden lg:block" />
 
           <div className="space-y-24">
@@ -100,7 +96,6 @@ export default function ProcessSection() {
                   index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"
                 }`}
               >
-                {/* Content */}
                 <div className="flex-1 text-center lg:text-left">
                   <div className={`inline-block p-8 rounded-3xl bg-card/50 backdrop-blur-sm border border-border`}>
                     <div className="space-y-4">
@@ -118,14 +113,12 @@ export default function ProcessSection() {
                   </div>
                 </div>
 
-                {/* Step number */}
                 <div className="relative flex-shrink-0">
                   <div className="w-20 h-20 rounded-full bg-card backdrop-blur-sm border-2 border-border flex items-center justify-center shadow-lg">
                     <span className="text-3xl font-bold text-foreground">{index + 1}</span>
                   </div>
                 </div>
 
-                {/* Spacer for alternating layout */}
                 <div className="flex-1 hidden lg:block" />
               </motion.div>
             ))}
