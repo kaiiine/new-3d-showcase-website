@@ -2,7 +2,6 @@
 
 import { motion, useInView } from "framer-motion"
 import { useRef } from "react"
-import { useNested } from "@/hooks/useNested"
 import { Handshake, Target, Lightbulb, TrendingUp } from "lucide-react"
 import Image from "next/image"
 
@@ -30,11 +29,11 @@ const benefits = [
 ]
 
 export default function PartnershipSection() {
-  const scrollRef = useNested()
-  const isInView = useInView(scrollRef, { once: true, margin: "-100px" })
+  const sectionRef = useRef<HTMLDivElement>(null)
+  const isInView = useInView(sectionRef, { once: true, margin: "-100px" })
 
   return (
-    <section data-snap id="partnership" ref={scrollRef} className="relative md:h-screen overflow-hidden flex items-center" >
+    <section data-snap id="partnership" ref={sectionRef} className="relative md:h-screen overflow-hidden flex items-center" >
       <div className="absolute inset-0 bg-gradient-to-br from-background via-primary/5 to-background">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#4F83CC08_1px,transparent_1px),linear-gradient(to_bottom,#4F83CC08_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
       </div>
@@ -112,7 +111,7 @@ export default function PartnershipSection() {
                 >
                   <div className="relative w-40 h-40 md:w-48 md:h-48 rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-border transition-all duration-500 group-hover:shadow-[0_0_30px_rgba(21,172,205,0.3)]">
                     <Image
-                      src="/edljc.png"
+                      src="/logoPartner/edljc.png"
                       alt="EDLJC Logo"
                       fill
                       className="object-contain p-2"

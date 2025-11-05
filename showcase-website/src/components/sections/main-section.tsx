@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react"
 import { Canvas } from "@react-three/fiber"
 import { useGLTF, Environment, Float, Center, OrbitControls, PerspectiveCamera } from "@react-three/drei"
 import * as THREE from "three"
+import { motion } from "framer-motion"
 
 /* -------------------------------------------------------------------------- */
 /*                               Logo 3D EPF                                  */
@@ -116,12 +117,19 @@ export default function Hero() {
               transition: "transform 0.1s ease-out",
             }}
           >
-            <h1 className="text-5xl md:text-7xl font-bold font-[family-name:var(--font-space)] leading-tight text-balance">
-              EPF{" "}
-              <span className="animate-gradient">
-                Projets
-              </span>
-            </h1>
+            <motion.h1
+                initial={false}
+                transition={{ duration: 0.9, delay: 0.05, ease: "easeOut" }}
+                className="text-4xl md:text-5xl lg:text-8xl xl:text-9xl font-bold tracking-tight"
+              >
+                <span>
+                  EPF
+                </span>
+                <br />
+                <span>
+                  Projets
+                </span>
+              </motion.h1>
 
             <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed text-pretty">
               Transformez vos idées en réalité avec une expertise qui allie créativité, innovation et excellence
@@ -150,7 +158,7 @@ export default function Hero() {
               </div>
               <div className="w-px h-12 bg-border" />
               <div className="group cursor-pointer">
-                <div className="text-3xl font-bold text-chart-3 group-hover:scale-110 transition-transform">18+</div>
+                <div className="text-3xl font-bold text-chart-1 group-hover:scale-110 transition-transform">18+</div>
                 <div className="text-sm text-muted-foreground">Années d'expérience</div>
               </div>
             </div>
