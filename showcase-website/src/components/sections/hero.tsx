@@ -51,9 +51,6 @@ function Logo3D() {
 
 useGLTF.preload("/models/epf-projets-logo.glb")
 
-/* -------------------------------------------------------------------------- */
-/*                                   Hero                                     */
-/* -------------------------------------------------------------------------- */
 export default function Hero() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
   const [scrollY, setScrollY] = useState(0)
@@ -78,10 +75,9 @@ export default function Hero() {
 
   return (
     <section data-snap id="hero" className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* Dégradé global */}
+
       <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/10" />
 
-      {/* Grille de fond */}
       <div
         className="absolute inset-0 opacity-20"
         style={{
@@ -92,7 +88,6 @@ export default function Hero() {
         }}
       />
 
-      {/* Cercles flous décoratifs */}
       <div
         className="absolute top-1/4 left-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-float"
         style={{ transform: `translate(${mousePosition.x * 30}px, ${mousePosition.y * 30}px)` }}
@@ -112,10 +107,8 @@ export default function Hero() {
         }}
       />
 
-      {/* Contenu principal */}
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Texte à gauche */}
           <div
             className="space-y-8"
             style={{
@@ -163,10 +156,8 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Logo 3D à droite */}
           <div className="relative hidden lg:block">
             <div className="relative w-full aspect-square">
-              {/* Halo lumineux */}
               <div className="absolute inset-0 bg-gradient-radial from-accent/30 via-primary/20 to-transparent blur-3xl animate-pulse" />
               <Canvas
                 shadows

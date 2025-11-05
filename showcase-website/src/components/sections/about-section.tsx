@@ -94,12 +94,11 @@ function AnimatedCounter({ value, label, suffix = "", decimals = 0, duration = 2
 export default function AboutSection() {
   return (
     <section id="about-us" data-snap className="relative md:min-h-screen pt-24 md:pt-32 pb-16 md:pb-20 lg:pb-24 flex items-center overflow-hidden bg-gradient-to-br from-background via-background to-primary/5">
-      {/* Animated grid background - more visible */}
+
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#4F83CC15_1px,transparent_1px),linear-gradient(to_bottom,#4F83CC15_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
       </div>
 
-      {/* Floating gradient orbs */}
       <div className="absolute inset-0">
         <motion.div
           className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#4F83CC]/10 rounded-full blur-3xl"
@@ -129,7 +128,6 @@ export default function AboutSection() {
       </div>
 
       <div className="container relative z-10 mx-auto px-4 md:px-6 lg:px-8">
-        {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -160,14 +158,12 @@ export default function AboutSection() {
           </motion.div>
         </motion.div>
 
-        {/* Stats grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto mb-12 md:mb-16 lg:mb-20">
           <AnimatedCounter value={9.7} label="Note moyenne attribuée par nos clients" suffix="/10" decimals={1} />
           <AnimatedCounter value={300} label="Projets réalisés avec succès" suffix="+" />
           <AnimatedCounter value={1000} label="Intervenants potentiels qualifiés" suffix="+" />
         </div>
 
-        {/* Additional stats */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -204,7 +200,6 @@ export default function AboutSection() {
           </div>
         </motion.div>
 
-        {/* Decorative elements */}
         <motion.div
           className="absolute top-20 right-10 w-2 h-2 bg-accent rounded-full"
           animate={{

@@ -39,18 +39,15 @@ export default function ClientsSection() {
       ref={scrollRef}
       className="relative md:h-screen pt-24 md:pt-32 pb-16 md:pb-20 overflow-hidden bg-background"
     >
-      {/* Elegant gradient background */}
       <div className="absolute inset-0 bg-gradient-to-b from-background via-secondary/5 to-background">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent" />
       </div>
 
-      {/* Animated grid */}
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#4F83CC06_1px,transparent_1px),linear-gradient(to_bottom,#4F83CC06_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_50%,#000_50%,transparent_100%)]" />
       </div>
 
       <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
-        {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -69,10 +66,8 @@ export default function ClientsSection() {
           </p>
         </motion.div>
 
-        {/* Circular Logo Display */}
         <div className="relative max-w-4xl mx-auto mb-12 md:mb-16 mt-8 md:-mt-14">
           <div className="relative w-full aspect-square max-w-[500px] md:max-w-[600px] mx-auto">
-            {/* Centre avec stats */}
             <motion.div
               initial={{ scale: 0, opacity: 0 }}
               animate={isInView ? { scale: 1, opacity: 1 } : {}}
@@ -80,7 +75,6 @@ export default function ClientsSection() {
               className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20"
             >
               <div className="relative">
-                {/* Glow effect */}
                 <div className="absolute inset-0 bg-gradient-to-r from-[#09AD42] via-[#15ACCD] to-[#CD1E72] rounded-full blur-2xl opacity-20" />
                 
                 <div className="relative bg-card/90 backdrop-blur-xl border-2 border-border rounded-full p-6 md:p-8 shadow-2xl">
@@ -107,7 +101,6 @@ export default function ClientsSection() {
               </div>
             </motion.div>
 
-            {/* Container rotatif pour les logos */}
             <motion.div
               className="absolute inset-0"
               animate={{ rotate: 360 }}
@@ -141,7 +134,6 @@ export default function ClientsSection() {
                     }}
                     className="group -translate-x-1/2 -translate-y-1/2"
                   >
-                    {/* Counter-rotation pour garder les logos droits */}
                     <motion.div
                       animate={{ rotate: -360 }}
                       transition={{
@@ -163,7 +155,6 @@ export default function ClientsSection() {
                           className="w-full h-full object-contain"
                         />
                         
-                        {/* Tooltip au hover */}
                         <div className="absolute left-1/2 -translate-x-1/2 -bottom-8 group-hover:bottom-full group-hover:mb-2 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none z-50">
                           <div className="bg-card/95 backdrop-blur-sm border border-border rounded-lg px-3 py-1 text-xs font-medium text-foreground whitespace-nowrap shadow-xl">
                             {client.name}

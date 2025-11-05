@@ -87,7 +87,6 @@ export default function PartnershipSection() {
           </p>
         </motion.div>
 
-        {/* Main partnership card - Compact */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -95,14 +94,12 @@ export default function PartnershipSection() {
           className="max-w-5xl mx-auto mb-8 flex-1 flex items-center"
         >
           <div className="relative group w-full">
-            {/* Glow effect */}            <div className="absolute -inset-0.5 bg-gradient-to-r from-[#15ACCD] via-[#CD1E72] to-[#F0CA28] rounded-3xl blur opacity-20 group-hover:opacity-40 transition duration-1000" />
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-[#15ACCD] via-[#CD1E72] to-[#F0CA28] rounded-3xl blur opacity-20 group-hover:opacity-40 transition duration-1000" />
             
             <div className="relative bg-card/80 backdrop-blur-xl border border-border rounded-3xl p-8 md:p-12 overflow-hidden">
-              {/* Background pattern */}
               <div className="absolute inset-0 bg-[linear-gradient(to_right,#4F83CC05_1px,transparent_1px),linear-gradient(to_bottom,#4F83CC05_1px,transparent_1px)] bg-[size:2rem_2rem]" />
               
               <div className="relative z-10 flex flex-col md:flex-row items-center gap-8">
-                {/* Logo avec lien */}
                 <motion.a
                   href="https://www.ecoledulouvrejuniorconseil.com/"
                   target="_blank"
@@ -121,7 +118,6 @@ export default function PartnershipSection() {
                       className="object-contain p-2"
                     />
                     
-                    {/* Hover overlay avec texte */}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#15ACCD]/95 to-[#CD1E72]/95 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                       <div className="text-center text-white p-4">
                         <div className="text-sm font-semibold mb-2">Visiter le site</div>
@@ -133,7 +129,6 @@ export default function PartnershipSection() {
                   </div>
                 </motion.a>
 
-                {/* Content */}
                 <div className="flex-1 text-center md:text-left space-y-4">
                   <motion.div
                     initial={{ opacity: 0, x: 20 }}
@@ -171,7 +166,6 @@ export default function PartnershipSection() {
           </div>
         </motion.div>
 
-        {/* Benefits grid - Compact & Horizontal */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
@@ -187,7 +181,6 @@ export default function PartnershipSection() {
               className="group"
             >
               <div className="relative h-full p-4 md:p-6 rounded-xl bg-card/50 backdrop-blur-sm border border-border hover:border-[#15ACCD]/30 transition-all duration-500 overflow-hidden">
-                {/* Hover gradient */}
                 <div className="absolute inset-0 bg-gradient-to-br from-[#15ACCD]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 
                 <div className="relative z-10 space-y-2 text-center">

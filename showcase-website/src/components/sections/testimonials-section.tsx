@@ -80,12 +80,11 @@ export default function TestimonialsSection() {
       ref={scrollRef}
       className="relative md:h-screen overflow-hidden flex items-center"
     >
-      {/* Premium gradient background */}
+
       <div className="absolute inset-0 bg-gradient-to-br from-background via-accent/5 to-background">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />
       </div>
 
-      {/* Floating gradient orbs */}
       <motion.div
         className="absolute top-1/4 left-10 w-72 h-72 bg-[#CD1E72]/10 rounded-full blur-3xl"
         animate={{
@@ -119,7 +118,6 @@ export default function TestimonialsSection() {
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
-        {/* Section header - Compact */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -138,7 +136,6 @@ export default function TestimonialsSection() {
           </p>
         </motion.div>
 
-        {/* Main testimonial carousel - Compact */}
         <div className="max-w-4xl mx-auto flex-1 flex items-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -146,14 +143,11 @@ export default function TestimonialsSection() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="relative w-full"
           >
-            {/* Glow effect */}
             <div className="absolute -inset-1 bg-gradient-to-r from-[#CD1E72] via-[#15ACCD] to-[#F0CA28] rounded-3xl blur-xl opacity-20" />
 
             <div className="relative bg-card/80 backdrop-blur-xl border border-border rounded-3xl p-6 md:p-10 overflow-hidden">
-              {/* Background pattern */}
               <div className="absolute inset-0 bg-[linear-gradient(to_right,#4F83CC03_1px,transparent_1px),linear-gradient(to_bottom,#4F83CC03_1px,transparent_1px)] bg-[size:2rem_2rem]" />
 
-              {/* Quote icon */}
               <motion.div
                 initial={{ scale: 0, rotate: -180 }}
                 animate={isInView ? { scale: 1, rotate: 0 } : {}}
@@ -164,7 +158,6 @@ export default function TestimonialsSection() {
               </motion.div>
 
               <div className="relative z-10">
-                {/* Testimonial content */}
                 <motion.div
                   key={currentIndex}
                   initial={{ opacity: 0, y: 20 }}
@@ -174,15 +167,12 @@ export default function TestimonialsSection() {
                   className="space-y-6"
                 >
 
-                  {/* Testimonial text */}
                   <p className="text-base mt-8 md:text-lg text-center text-foreground/90 leading-relaxed font-light max-w-2xl mx-auto">
                     "{testimonials[currentIndex].text}"
                   </p>
 
-                  {/* Author info */}
                   <div className="flex flex-col items-center gap-3 pt-4">
                     <div className="relative">
-                      {/* Avatar glow */}
                       <div className="absolute -inset-1 bg-gradient-to-r from-[#CD1E72] to-[#15ACCD] rounded-full blur opacity-50" />
                       
                       <div className="relative w-16 h-16 rounded-full bg-white p-2 ring-2 ring-border overflow-hidden">
@@ -210,7 +200,6 @@ export default function TestimonialsSection() {
                 </motion.div>
               </div>
 
-              {/* Navigation buttons */}
               <div className="relative z-10 flex justify-center items-center gap-4 mt-6">
                 <motion.button
                   whileHover={{ scale: 1.1 }}
@@ -221,7 +210,6 @@ export default function TestimonialsSection() {
                   <ChevronLeft className="w-5 h-5 text-[#CD1E72] group-hover:scale-110 transition-transform" />
                 </motion.button>
 
-                {/* Dots indicator */}
                 <div className="flex gap-2">
                   {testimonials.map((_, index) => (
                     <button
@@ -253,7 +241,6 @@ export default function TestimonialsSection() {
           </motion.div>
         </div>
 
-        {/* Bottom stats - Compact */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
