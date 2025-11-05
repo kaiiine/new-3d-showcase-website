@@ -2,7 +2,7 @@
 
 import { motion, useInView } from "framer-motion"
 import { useRef, useState } from "react"
-import { ExternalLink, Briefcase } from "lucide-react"
+import { ExternalLink } from "lucide-react"
 import { project } from "@/types/PortfolioType"
 import Image from "next/image"
 import Link from "next/link"
@@ -11,19 +11,18 @@ export default function PortfolioSection() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
-  const [firstView, setFirstView] = useState(false)
 
   return (
     <motion.section 
       id="portfolio"
       data-snap 
       ref={ref} 
-      className="relative min-h-screen pt-24 md:pt-32 pb-16 md:pb-20 flex items-center bg-background overflow-hidden"
+      className="relative md:min-h-screen pt-24 md:pt-32 pb-16 md:pb-20 flex items-center bg-background overflow-hidden"
       initial="initial"
       whileInView="show"
       viewport={{once:true, amount:0.35}}
     >
-      {/* --- Rideau qui s’ouvre vers le haut --- */}
+
           <motion.div
             variants={{
               initial: { y: "0%" },
@@ -36,7 +35,6 @@ export default function PortfolioSection() {
             style={{ willChange: "transform" }}
           />
       <div className="container relative mx-auto px-6 md:px-12 lg:px-24 max-w-7xl w-full">
-        {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -54,7 +52,6 @@ export default function PortfolioSection() {
           </p>
         </motion.div>
 
-        {/* Portfolio grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto z-0">
           {project.map((projects, index) => (
             <Link key={index} href={`/portfolio/${projects.slug}`}>
@@ -67,7 +64,6 @@ export default function PortfolioSection() {
               onHoverEnd={() => setHoveredIndex(null)}
               className="group relative aspect-[5/4] rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-500"
             >
-              {/* Image */}
               <div className="absolute inset-0 z-0">
                 <Image
                   src={projects.image || "/placeholder.svg"}
@@ -77,12 +73,10 @@ export default function PortfolioSection() {
                 />
               </div>
 
-              {/* Overlay */}
               <div
                 className={`absolute inset-0 bg-gradient-to-br ${projects.gradient} opacity-60 group-hover:opacity-80 transition-opacity duration-500 z-0`}
               />
 
-              {/* Content */}
               <div className="absolute inset-0 p-6 flex flex-col justify-end z-0">
                 <motion.div
                   initial={{ y: 20, opacity: 0 }}

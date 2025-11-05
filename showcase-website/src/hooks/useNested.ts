@@ -1,66 +1,57 @@
-"use client";
+"use client"
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react"
 
 type Options = {
-  disableOnMobile?: boolean;
-  mobileQuery?: string; // ex: "(pointer: coarse)" ou "(max-width: 768px)"
-};
+  disableOnMobile?: boolean
+  mobileQuery?: string
+}
 
-export function useNested(
-  { disableOnMobile = true, mobileQuery = "(pointer: coarse), (max-width: 768px)" }: Options = {}
-) {
-  const sectionRef = useRef<HTMLDivElement>(null);
+export function useNested({
+  disableOnMobile = true,
+  mobileQuery = "(pointer: coarse), (max-width: 768px)",
+}: Options = {}) {
+  const sectionRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined") return
+    if (disableOnMobile && window.matchMedia(mobileQuery).matches) return
 
-    // ✅ Désactiver complètement sur mobile
-    if (disableOnMobile && window.matchMedia(mobileQuery).matches) return;
+    const section = sectionRef.current
+    if (!section) return
 
-    const section = sectionRef.current;
-    if (!section) return;
-
-    let scrollTimeout: NodeJS.Timeout;
-    let allowParentScroll = false;
-    let lastScrollTime = 0;
+    const state = { allowParent: false, lastScrollTime: 0, timeout: null as NodeJS.Timeout | null }
 
     const handleWheel = (e: WheelEvent) => {
-      const { scrollTop, scrollHeight, clientHeight } = section;
-      const currentTime = Date.now();
-      const timeSinceLastScroll = currentTime - lastScrollTime;
+      const { scrollTop, scrollHeight, clientHeight } = section
+      const now = Date.now()
 
-      const isAtTop = scrollTop <= 2;
-      const isAtBottom = scrollHeight - clientHeight - scrollTop <= 2;
+      const isAtEdge =
+        (scrollTop <= 2 && e.deltaY < 0) || (scrollHeight - clientHeight - scrollTop <= 2 && e.deltaY > 0)
 
-      if ((isAtTop && e.deltaY < 0) || (isAtBottom && e.deltaY > 0)) {
-        if (timeSinceLastScroll > 100 || allowParentScroll) {
-          allowParentScroll = true;
-          return;
-        } else {
-          e.stopPropagation();
-          e.preventDefault();
+      if (isAtEdge) {
+        if (now - state.lastScrollTime > 100 || state.allowParent) {
+          state.allowParent = true
+          return
         }
-      } else {
-        allowParentScroll = false;
-        e.stopPropagation();
+        e.preventDefault()
       }
 
-      lastScrollTime = currentTime;
+      e.stopPropagation()
+      state.lastScrollTime = now
+      state.allowParent = false
 
-      clearTimeout(scrollTimeout);
-      scrollTimeout = setTimeout(() => {
-        allowParentScroll = false;
-      }, 200);
-    };
+      if (state.timeout) clearTimeout(state.timeout)
+      state.timeout = setTimeout(() => (state.allowParent = false), 200)
+    }
 
-    section.addEventListener("wheel", handleWheel, { passive: false });
+    section.addEventListener("wheel", handleWheel, { passive: false })
 
     return () => {
-      section.removeEventListener("wheel", handleWheel);
-      clearTimeout(scrollTimeout);
-    };
-  }, [disableOnMobile, mobileQuery]);
+      section.removeEventListener("wheel", handleWheel)
+      if (state.timeout) clearTimeout(state.timeout)
+    }
+  }, [disableOnMobile, mobileQuery])
 
-  return sectionRef;
+  return sectionRef
 }

@@ -1,11 +1,12 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Sparkles } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { Canvas } from "@react-three/fiber"
 import { useGLTF, Environment, Float, Center, OrbitControls, PerspectiveCamera } from "@react-three/drei"
 import * as THREE from "three"
+import { motion } from "framer-motion"
 
 /* -------------------------------------------------------------------------- */
 /*                               Logo 3D EPF                                  */
@@ -27,8 +28,8 @@ function Logo3D() {
 
   // Ajuste matériaux sans écraser les couleurs du modèle
   useEffect(() => {
-    scene.traverse((child: any) => {
-      if (child.isMesh && child.material?.isMeshStandardMaterial) {
+    scene.traverse((child: THREE.Object3D) => {
+      if (child instanceof THREE.Mesh && child.material instanceof THREE.MeshStandardMaterial) {
         child.castShadow = true
         child.receiveShadow = true
         child.material = child.material.clone()
@@ -51,10 +52,7 @@ function Logo3D() {
 
 useGLTF.preload("/models/epf-projets-logo.glb")
 
-/* -------------------------------------------------------------------------- */
-/*                                   Hero                                     */
-/* -------------------------------------------------------------------------- */
-export default function Hero() {
+export default function Main() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
   const [scrollY, setScrollY] = useState(0)
 
@@ -78,10 +76,9 @@ export default function Hero() {
 
   return (
     <section data-snap id="hero" className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* Dégradé global */}
+
       <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/10" />
 
-      {/* Grille de fond */}
       <div
         className="absolute inset-0 opacity-20"
         style={{
@@ -92,7 +89,6 @@ export default function Hero() {
         }}
       />
 
-      {/* Cercles flous décoratifs */}
       <div
         className="absolute top-1/4 left-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-float"
         style={{ transform: `translate(${mousePosition.x * 30}px, ${mousePosition.y * 30}px)` }}
@@ -112,10 +108,8 @@ export default function Hero() {
         }}
       />
 
-      {/* Contenu principal */}
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Texte à gauche */}
           <div
             className="space-y-8"
             style={{
@@ -123,12 +117,19 @@ export default function Hero() {
               transition: "transform 0.1s ease-out",
             }}
           >
-            <h1 className="text-5xl md:text-7xl font-bold font-[family-name:var(--font-space)] leading-tight text-balance">
-              EPF{" "}
-              <span className="animate-gradient">
-                Projets
-              </span>
-            </h1>
+            <motion.h1
+                initial={false}
+                transition={{ duration: 0.9, delay: 0.05, ease: "easeOut" }}
+                className="text-4xl md:text-5xl lg:text-8xl xl:text-9xl font-bold tracking-tight"
+              >
+                <span>
+                  EPF
+                </span>
+                <br />
+                <span>
+                  Projets
+                </span>
+              </motion.h1>
 
             <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed text-pretty">
               Transformez vos idées en réalité avec une expertise qui allie créativité, innovation et excellence
@@ -157,16 +158,14 @@ export default function Hero() {
               </div>
               <div className="w-px h-12 bg-border" />
               <div className="group cursor-pointer">
-                <div className="text-3xl font-bold text-chart-3 group-hover:scale-110 transition-transform">18+</div>
-                <div className="text-sm text-muted-foreground">Années d'expérience</div>
+                <div className="text-3xl font-bold text-chart-1 group-hover:scale-110 transition-transform">18+</div>
+                <div className="text-sm text-muted-foreground">Années d&apos;expérience</div>
               </div>
             </div>
           </div>
 
-          {/* Logo 3D à droite */}
           <div className="relative hidden lg:block">
             <div className="relative w-full aspect-square">
-              {/* Halo lumineux */}
               <div className="absolute inset-0 bg-gradient-radial from-accent/30 via-primary/20 to-transparent blur-3xl animate-pulse" />
               <Canvas
                 shadows
