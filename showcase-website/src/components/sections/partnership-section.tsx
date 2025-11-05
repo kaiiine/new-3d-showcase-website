@@ -34,8 +34,8 @@ export default function PartnershipSection() {
 
   return (
     <section data-snap id="partnership" ref={sectionRef} className="relative md:h-screen overflow-hidden flex items-center" >
-      <div className="absolute inset-0 bg-gradient-to-br from-background via-primary/5 to-background">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#4F83CC08_1px,transparent_1px),linear-gradient(to_bottom,#4F83CC08_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+      <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#4F83CC15_1px,transparent_1px),linear-gradient(to_bottom,#4F83CC15_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
       </div>
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
@@ -82,7 +82,7 @@ export default function PartnershipSection() {
           </h2>
           
           <p className="text-base md:text-lg max-w-2xl mx-auto text-muted-foreground">
-            Une alliance fondée sur l'excellence et l'innovation
+            Une alliance fondée sur l&apos;excellence et l&apos;innovation
           </p>
         </motion.div>
 
@@ -138,7 +138,7 @@ export default function PartnershipSection() {
                       EDLJC
                     </h3>
                     <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                      Leader dans son domaine, EDLJC partage notre vision de l'excellence et de l'innovation. 
+                      Leader dans son domaine, EDLJC partage notre vision de l&apos;excellence et de l&apos;innovation. 
                       Ensemble, nous développons des solutions qui redéfinissent les standards.
                     </p>
                   </motion.div>

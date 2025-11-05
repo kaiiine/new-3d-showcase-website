@@ -1,7 +1,6 @@
 "use client"
 
 import { motion, useInView } from "framer-motion"
-import { useEffect, useRef, useState } from "react"
 import { Database, Cog, TrendingUp, Languages, Leaf, Smartphone } from "lucide-react"
 import { useNested } from "@/hooks/useNested"
 import Link from "next/link"
@@ -12,7 +11,7 @@ const processSteps = [
     title: "IT & Data",
     description: "Solutions technologiques et analyse de données pour optimiser votre activité",
     color: "from-[#4F83CC] to-[#15ACCD]",
-    href: "/presta/it",
+    href: "",
   },
   {
     icon: Cog,

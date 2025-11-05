@@ -1,7 +1,6 @@
 "use client"
 import { Canvas } from "@react-three/fiber"
 import { MacBook } from "@/components/Macbook"
-import { OrbitControls } from "@react-three/drei"
 
 export function Scene() {
     return(

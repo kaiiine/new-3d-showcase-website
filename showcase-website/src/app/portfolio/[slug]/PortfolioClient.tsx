@@ -48,8 +48,8 @@ export default function PortfolioClient({ params }: { params: { slug: string } }
 
   useLenis(scrollContainerRef, {
     duration: 1.2,
-    wheelThreshold: 200,
-    idleDelay: 250,
+    wheelThreshold: 100,
+    idleDelay: 150,
   })
 
   if (!project) {
@@ -328,7 +328,7 @@ export default function PortfolioClient({ params }: { params: { slug: string } }
               </div>
 
               <p className="text-xl md:text-2xl font-medium mb-6 text-balance leading-relaxed">
-                "{project.testimonial.quote}"
+                &quot;{project.testimonial.quote}&quot;
               </p>
 
               <div>
@@ -353,7 +353,7 @@ export default function PortfolioClient({ params }: { params: { slug: string } }
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-balance">Prêt à lancer votre projet ?</h2>
             <p className="text-xl mb-8 text-white/90 max-w-2xl mx-auto text-pretty">
-              Discutons de vos ambitions et créons ensemble quelque chose d'exceptionnel
+              Discutons de vos ambitions et créons ensemble quelque chose d&apos;exceptionnel
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/#contact">

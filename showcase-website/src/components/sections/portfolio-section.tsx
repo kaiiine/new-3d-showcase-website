@@ -2,7 +2,7 @@
 
 import { motion, useInView } from "framer-motion"
 import { useRef, useState } from "react"
-import { ExternalLink, Briefcase } from "lucide-react"
+import { ExternalLink } from "lucide-react"
 import { project } from "@/types/PortfolioType"
 import Image from "next/image"
 import Link from "next/link"
@@ -11,7 +11,6 @@ export default function PortfolioSection() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
-  const [firstView, setFirstView] = useState(false)
 
   return (
     <motion.section 

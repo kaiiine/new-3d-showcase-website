@@ -214,8 +214,8 @@ export default function TestimonialsWithClientsSection() {
                     transition={{ duration: 0.5 }}
                     className="space-y-4 md:space-y-6"
                   >
-                    <p className="text-sm md:text-base mt-6 text-center text-foreground/90 leading-relaxed font-light">
-                      "{testimonials[currentIndex].text}"
+                    <p className="text-sm md:text-base mt-10 text-center text-foreground/90 leading-relaxed font-light">
+                      &quot;{testimonials[currentIndex].text}&quot;
                     </p>
 
                     <div className="flex flex-col items-center gap-3 pt-4">

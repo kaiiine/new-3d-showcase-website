@@ -26,8 +26,8 @@ function Logo3D() {
 
   // Amélioration du matériau
   useEffect(() => {
-  scene.traverse((child: any) => {
-    if (child.isMesh && child.material?.isMeshStandardMaterial) {
+    scene.traverse((child: THREE.Object3D) => {
+    if (child instanceof THREE.Mesh && child.material instanceof THREE.MeshStandardMaterial) {
       child.castShadow = true
       child.receiveShadow = true
       child.material = child.material.clone()       // ← clone pour ne pas casser les maps

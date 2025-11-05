@@ -1,12 +1,13 @@
 "use client";
 import { ModeToggle } from "@/components/mode-toggle";
-import { LayoutGroup, motion, useInView, AnimatePresence } from "framer-motion"
+import { LayoutGroup, motion } from "framer-motion"
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, X, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
+import type { LenisInstance } from "@/types/lenis";
 
 export function SiteHeader() {
   const navItems = [
@@ -18,7 +19,7 @@ export function SiteHeader() {
     {id: "#contact", name: "Contactez-nous"}
   ];
 
-  const observerItems = [
+  const observerItems = useMemo(() => [
     {id: "#hero", name: "EPF PRojets"},
     {id: "#about-us", name: "Faisons Connaissance"},
     {id: "#expertise", name:"Notre Expertise"},
@@ -26,7 +27,8 @@ export function SiteHeader() {
     {id: "#partnership", name: "Notre partenaire"},
     {id: "#client", name: "Ils nous font confiance"},
     {id: "#contact", name: "Contactez-nous"}
-  ];
+  ], []);
+  
   const [active, setActive] = useState("");
   const [isOpen, setIsOpen] = useState(false);
 
@@ -34,11 +36,11 @@ export function SiteHeader() {
     const target = document.querySelector(targetId);
     if (!target) return;
 
-    const lenis = (window as any).lenis;
+    const lenis = (window as Window & { __lenis?: LenisInstance }).__lenis;
     setActive(targetId);
     setIsOpen(false); 
     if (lenis?.scrollTo) {
-      lenis.scrollTo(target);
+      lenis.scrollTo(target as HTMLElement);
     } else {
       target.scrollIntoView({ behavior: "smooth" });
     }
@@ -74,7 +76,7 @@ export function SiteHeader() {
     return () => {
       sections.forEach((sec) => sec && observer.unobserve(sec));
     };
-  }, []);
+  }, [observerItems]);
 
   return (
     <header className="fixed top-3 inset-x-0 z-50">

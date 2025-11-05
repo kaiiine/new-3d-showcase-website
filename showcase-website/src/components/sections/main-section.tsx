@@ -1,7 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Sparkles } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { Canvas } from "@react-three/fiber"
 import { useGLTF, Environment, Float, Center, OrbitControls, PerspectiveCamera } from "@react-three/drei"
@@ -28,8 +28,8 @@ function Logo3D() {
 
   // Ajuste matériaux sans écraser les couleurs du modèle
   useEffect(() => {
-    scene.traverse((child: any) => {
-      if (child.isMesh && child.material?.isMeshStandardMaterial) {
+    scene.traverse((child: THREE.Object3D) => {
+      if (child instanceof THREE.Mesh && child.material instanceof THREE.MeshStandardMaterial) {
         child.castShadow = true
         child.receiveShadow = true
         child.material = child.material.clone()
@@ -52,7 +52,7 @@ function Logo3D() {
 
 useGLTF.preload("/models/epf-projets-logo.glb")
 
-export default function Hero() {
+export default function Main() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
   const [scrollY, setScrollY] = useState(0)
 
@@ -159,7 +159,7 @@ export default function Hero() {
               <div className="w-px h-12 bg-border" />
               <div className="group cursor-pointer">
                 <div className="text-3xl font-bold text-chart-1 group-hover:scale-110 transition-transform">18+</div>
-                <div className="text-sm text-muted-foreground">Années d'expérience</div>
+                <div className="text-sm text-muted-foreground">Années d&apos;expérience</div>
               </div>
             </div>
           </div>

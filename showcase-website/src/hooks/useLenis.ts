@@ -51,7 +51,7 @@ export function useLenis(
 
     const lenis = new Lenis({ wrapper, content, duration, smoothWheel: true, wheelMultiplier: 1 })
     lenisRef.current = lenis
-    ;(window as any).__lenis = lenis
+    ;(window as Window & { __lenis?: Lenis }).__lenis = lenis
 
     sectionsRef.current = Array.from(content.querySelectorAll<HTMLElement>("[data-snap]"))
 
@@ -74,7 +74,10 @@ export function useLenis(
 
       const idx = Math.max(0, Math.min(sectionsRef.current.length - 1, targetIdx))
       
-      lenis.scrollTo(sectionsRef.current[idx], {
+      const lenisInstance = lenisRef.current
+      if (!lenisInstance) return
+
+      lenisInstance.scrollTo(sectionsRef.current[idx], {
         duration,
         offset: -headerOffset,
         easing: (t: number) => 1 - Math.pow(1 - t, 3),
@@ -132,7 +135,6 @@ export function useLenis(
       rafId = requestAnimationFrame(raf)
     }
     rafId = requestAnimationFrame(raf)
-    let lastScrollPos = lenis.scroll
     let scrollStopTimer: number | null = null
     
     lenis.on("scroll", () => {
@@ -140,9 +142,12 @@ export function useLenis(
         if (scrollStopTimer) clearTimeout(scrollStopTimer)
         
         scrollStopTimer = window.setTimeout(() => {
-          const closestIdx = findClosestSection(lenis.scroll)
+          const lenisInstance = lenisRef.current
+          if (!lenisInstance) return
+          
+          const closestIdx = findClosestSection(lenisInstance.scroll)
           const section = sectionsRef.current[closestIdx]
-          const distance = Math.abs(section.offsetTop - lenis.scroll)
+          const distance = Math.abs(section.offsetTop - lenisInstance.scroll)
           if (distance > 50) {
             snapTo(closestIdx)
           }
@@ -151,12 +156,15 @@ export function useLenis(
     })
 
     return () => {
+      const currentState = stateRef.current
       wrapper.removeEventListener("wheel", onWheel)
       cancelAnimationFrame(rafId)
-      if (stateRef.current.idleTimer) cancelAnimationFrame(stateRef.current.idleTimer)
+      if (currentState.idleTimer) cancelAnimationFrame(currentState.idleTimer)
       if (scrollStopTimer) clearTimeout(scrollStopTimer)
       lenis.destroy()
-      if ((window as any).__lenis === lenis) delete (window as any).__lenis
+      if ((window as Window & { __lenis?: Lenis }).__lenis === lenis) {
+        delete (window as Window & { __lenis?: Lenis }).__lenis
+      }
       lenisRef.current = null
     }
   }, [wrapperRef, duration, wheelThreshold, idleDelay, headerOffset, cooldownMs, disableOnMobile, mobileQuery])

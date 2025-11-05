@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react"
 import { motion, useInView, useMotionValue, useSpring } from "framer-motion"
-import { Users } from "lucide-react"
 
 interface StatProps {
   value: number
@@ -12,7 +11,7 @@ interface StatProps {
   duration?: number
 }
 
-function AnimatedCounter({ value, label, suffix = "", decimals = 0, duration = 2 }: StatProps) {
+function AnimatedCounter({ value, label, suffix = "", decimals = 0}: StatProps) {
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
   const motionValue = useMotionValue(0)
@@ -144,12 +143,12 @@ export default function AboutSection() {
             className="max-w-4xl mx-auto px-4"
           >
             <p className="text-base md:text-lg lg:text-xl text-muted-foreground leading-relaxed mb-4 md:mb-6">
-              Nous sommes <span className="font-bold text-primary">EPF Projets</span>, la Junior-Entreprise de l'EPF
-              École d'Ingénieur.e.s à Cachan.
+              Nous sommes <span className="font-bold text-primary">EPF Projets</span>, la Junior-Entreprise de l&apos;EPF
+              École d&apos;Ingénieur.e.s à Cachan.
             </p>
             <p className="text-sm md:text-base lg:text-lg text-muted-foreground/80 leading-relaxed">
               Depuis <span className="font-semibold text-foreground">2006</span>, nous réalisons des missions dans
-              divers domaines. Le conseil d'administration, composé d'élèves en master, œuvre avec les membres pour
+              divers domaines. Le conseil d&apos;administration, composé d&apos;élèves en master, œuvre avec les membres pour
               votre satisfaction.
             </p>
           </motion.div>
@@ -172,7 +171,7 @@ export default function AboutSection() {
             <div className="text-3xl md:text-4xl font-bold text-primary mb-2 group-hover:scale-110 transition-transform duration-300">
               18+
             </div>
-            <div className="text-xs md:text-sm text-muted-foreground">Années d'expérience</div>
+            <div className="text-xs md:text-sm text-muted-foreground">Années d&apos;expérience</div>
           </div>
 
           <div className="text-center p-4 md:p-6 rounded-2xl bg-gradient-to-br from-accent/5 to-transparent border border-accent/10 hover:border-accent/30 transition-all duration-300 group">
@@ -186,7 +185,7 @@ export default function AboutSection() {
             <div className="text-2xl md:text-3xl lg:text-4xl font-bold text-[#4CAF50] mb-2 group-hover:scale-110 transition-transform duration-300">
               15+
             </div>
-            <div className="text-xs md:text-sm text-muted-foreground">Domaines d'expertise</div>
+            <div className="text-xs md:text-sm text-muted-foreground">Domaines d&apos;expertise</div>
           </div>
 
           <div className="text-center p-4 md:p-6 rounded-2xl bg-gradient-to-br from-primary/5 to-transparent border border-primary/10 hover:border-primary/30 transition-all duration-300 group">
