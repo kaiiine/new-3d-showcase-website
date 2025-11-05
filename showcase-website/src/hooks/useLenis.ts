@@ -6,65 +6,42 @@ import Lenis from "@studio-freight/lenis"
 
 type Options = {
   duration?: number
-  wheelThreshold?: number   // px cumulés minimum du geste
-  idleDelay?: number        // ms sans wheel pour conclure le geste
-  headerOffset?: number     // si header sticky
-  cooldownMs?: number       // anti double-snap
-
-  /**
-   * Désactiver automatiquement Lenis sur mobile (par défaut: true)
-   * Si tu veux forcer l’activation partout: disableOnMobile: false
-   */
+  wheelThreshold?: number
+  idleDelay?: number
+  headerOffset?: number
+  cooldownMs?: number
   disableOnMobile?: boolean
-
-  /**
-   * Media query utilisée pour détecter le “mobile”
-   * Par défaut: "(pointer: coarse), (max-width: 768px)"
-   */
   mobileQuery?: string
 }
 
-/**
- * Hook Lenis + snap par section (éléments portant [data-snap]).
- * - Auto OFF sur mobile par défaut (scroll natif)
- * - Zéro mismatch SSR: aucune lecture de window pendant le render
- */
 export function useLenis(
   wrapperRef: MutableRefObject<HTMLElement | null>,
   {
-    duration = 1.0,
-    wheelThreshold = 80,
-    idleDelay = 120,
+    duration = 1.4,
+    wheelThreshold = 40,
+    idleDelay = 200,
     headerOffset = 0,
-    cooldownMs = 260,
+    cooldownMs = 500,
     disableOnMobile = true,
     mobileQuery = "(pointer: coarse), (max-width: 768px)",
   }: Options = {}
 ) {
   const lenisRef = useRef<Lenis | null>(null)
   const sectionsRef = useRef<HTMLElement[]>([])
-
-  const activeIndexRef = useRef(0)            // index “officiel”, mis à jour hors geste/snap
-  const snappingRef = useRef(false)           // on est en scrollTo
-  const gestureRef = useRef(false)            // un geste est en cours
-  const gestureStartIndexRef = useRef(0)      // index gelé au début du geste
-  const startScrollRef = useRef(0)            // scroll au début du geste
-  const idleTimerRef = useRef<number | null>(null)
-  const lastSnapTimeRef = useRef(0)
+  const stateRef = useRef({
+    snapping: false,
+    gesturing: false,
+    gestureStartIndex: 0,
+    wheelDelta: 0,
+    lastWheelTime: 0,
+    lastSnapTime: 0,
+    idleTimer: null as number | null,
+  })
 
   useEffect(() => {
-    // SSR safe
     if (typeof window === "undefined") return
 
-    // Auto OFF sur mobile
-    if (disableOnMobile) {
-      try {
-        const mq = window.matchMedia(mobileQuery)
-        if (mq.matches) return // ← on ne monte pas Lenis : scroll natif
-      } catch {
-        // en cas d’environnement exotique: on continue et on monte Lenis
-      }
-    }
+    if (disableOnMobile && window.matchMedia(mobileQuery).matches) return
 
     const wrapper = wrapperRef.current
     if (!wrapper) return
@@ -72,125 +49,117 @@ export function useLenis(
     const content = wrapper.querySelector<HTMLElement>("#lenis-content")
     if (!content) return
 
-    // 1) Init Lenis
-    const lenis = new Lenis({
-      wrapper,
-      content,
-      duration,
-      smoothWheel: true,
-      wheelMultiplier: 1,
-    })
+    const lenis = new Lenis({ wrapper, content, duration, smoothWheel: true, wheelMultiplier: 1 })
     lenisRef.current = lenis
-    ;(window as any).__lenis = lenis // pratique pour debug / scrollTo externe
+    ;(window as any).__lenis = lenis
 
-    // 2) Sections à snapper
-    const sections = Array.from(content.querySelectorAll<HTMLElement>("[data-snap]"))
-    sectionsRef.current = sections
+    sectionsRef.current = Array.from(content.querySelectorAll<HTMLElement>("[data-snap]"))
 
-    // 3) Mise à jour de l'index actif (seulement hors snap ET hors geste)
-    const setActiveFromScroll = () => {
-      if (snappingRef.current || gestureRef.current) return
-      const y = lenis.scroll
-      let bestIdx = 0
-      let bestDist = Infinity
-      for (let i = 0; i < sections.length; i++) {
-        const d = Math.abs(sections[i].offsetTop - y)
-        if (d < bestDist) { bestDist = d; bestIdx = i }
-      }
-      activeIndexRef.current = bestIdx
+    const findClosestSection = (scrollY: number) => {
+      return sectionsRef.current.reduce(
+        (closest, section, idx) => {
+          const dist = Math.abs(section.offsetTop - scrollY)
+          return dist < closest.dist ? { idx, dist } : closest
+        },
+        { idx: 0, dist: Infinity }
+      ).idx
     }
-    setActiveFromScroll()
-    lenis.on("scroll", setActiveFromScroll)
 
-    // 4) Snap contrôlé (±1 depuis l’index gelé)
-    const snapToIndex = (targetIdx: number) => {
+    const snapTo = (targetIdx: number) => {
       const now = performance.now()
-      if (now - lastSnapTimeRef.current < cooldownMs) return
-      lastSnapTimeRef.current = now
+      if (now - stateRef.current.lastSnapTime < cooldownMs) return
+      
+      stateRef.current.lastSnapTime = now
+      stateRef.current.snapping = true
 
-      const list = sectionsRef.current
-      if (!list.length) return
-
-      const clamped = Math.max(0, Math.min(list.length - 1, targetIdx))
-
-      snappingRef.current = true
-      activeIndexRef.current = clamped
-
-      lenis.scrollTo(list[clamped], {
+      const idx = Math.max(0, Math.min(sectionsRef.current.length - 1, targetIdx))
+      
+      lenis.scrollTo(sectionsRef.current[idx], {
         duration,
         offset: -headerOffset,
-        easing: (t: number) => 1 - Math.pow(1 - t, 3), // easeOutCubic
+        easing: (t: number) => 1 - Math.pow(1 - t, 3),
+        lock: true,
+        force: true,
       })
 
-      window.setTimeout(() => {
-        snappingRef.current = false
-        gestureRef.current = false
-      }, duration * 1000 + 100)
+      setTimeout(() => {
+        stateRef.current.snapping = false
+        stateRef.current.gesturing = false
+        stateRef.current.wheelDelta = 0
+      }, duration * 1000 + 200)
     }
 
-    // 5) Wheel → une décision par geste
-    const onWheel = () => {
-      if (snappingRef.current || !sectionsRef.current.length) return
+    const onWheel = (e: WheelEvent) => {
+      if (stateRef.current.snapping || !sectionsRef.current.length) return
 
-      // Début de geste : on “gèle” l’index de départ et la position
-      if (!gestureRef.current) {
-        gestureRef.current = true
-        gestureStartIndexRef.current = activeIndexRef.current
-        startScrollRef.current = lenis.scroll
+      const state = stateRef.current
+      state.lastWheelTime = performance.now()
+
+      if (!state.gesturing) {
+        state.gesturing = true
+        state.gestureStartIndex = findClosestSection(lenis.scroll)
+        state.wheelDelta = 0
       }
 
-      // Relance/repousse la détection de fin de geste
-      if (idleTimerRef.current) cancelAnimationFrame(idleTimerRef.current)
-      const start = performance.now()
-      const loop = (t: number) => {
-        if (t - start >= idleDelay) {
-          const delta = lenis.scroll - startScrollRef.current
-          if (Math.abs(delta) >= wheelThreshold) {
-            const dir = Math.sign(delta) // +1 vers le bas, -1 vers le haut
-            const next = gestureStartIndexRef.current + dir
-            snapToIndex(next)           // ← toujours ±1 section
-          } else {
-            // pas assez de déplacement → on annule proprement le geste
-            gestureRef.current = false
-          }
+      state.wheelDelta += e.deltaY
+
+      if (state.idleTimer) cancelAnimationFrame(state.idleTimer)
+
+      const checkIdle = () => {
+        const timeSinceWheel = performance.now() - state.lastWheelTime
+        
+        if (timeSinceWheel >= idleDelay) {
+          const direction = Math.sign(state.wheelDelta)
+          const shouldSnap = Math.abs(state.wheelDelta) >= wheelThreshold
+          const targetIdx = shouldSnap 
+            ? state.gestureStartIndex + direction 
+            : findClosestSection(lenis.scroll)
+
+          snapTo(targetIdx)
         } else {
-          idleTimerRef.current = requestAnimationFrame(loop)
+          state.idleTimer = requestAnimationFrame(checkIdle)
         }
       }
-      idleTimerRef.current = requestAnimationFrame(loop)
+
+      state.idleTimer = requestAnimationFrame(checkIdle)
     }
 
-    // IMPORTANT : écouter le wrapper (pas window)
     wrapper.addEventListener("wheel", onWheel, { passive: true })
 
-    // 6) RAF Lenis
     let rafId = 0
     const raf = (time: number) => {
       lenis.raf(time)
       rafId = requestAnimationFrame(raf)
     }
     rafId = requestAnimationFrame(raf)
+    let lastScrollPos = lenis.scroll
+    let scrollStopTimer: number | null = null
+    
+    lenis.on("scroll", () => {
+      if (!stateRef.current.snapping && !stateRef.current.gesturing) {
+        if (scrollStopTimer) clearTimeout(scrollStopTimer)
+        
+        scrollStopTimer = window.setTimeout(() => {
+          const closestIdx = findClosestSection(lenis.scroll)
+          const section = sectionsRef.current[closestIdx]
+          const distance = Math.abs(section.offsetTop - lenis.scroll)
+          if (distance > 50) {
+            snapTo(closestIdx)
+          }
+        }, 100)
+      }
+    })
 
     return () => {
       wrapper.removeEventListener("wheel", onWheel)
       cancelAnimationFrame(rafId)
-      if (idleTimerRef.current) cancelAnimationFrame(idleTimerRef.current)
+      if (stateRef.current.idleTimer) cancelAnimationFrame(stateRef.current.idleTimer)
+      if (scrollStopTimer) clearTimeout(scrollStopTimer)
       lenis.destroy()
-      if ((window as any).__lenis === lenis) {
-        delete (window as any).__lenis
-      }
+      if ((window as any).__lenis === lenis) delete (window as any).__lenis
       lenisRef.current = null
     }
-  }, [
-    wrapperRef,
-    duration,
-    wheelThreshold,
-    idleDelay,
-    headerOffset,
-    cooldownMs,
-    disableOnMobile,
-    mobileQuery,
-  ])
+  }, [wrapperRef, duration, wheelThreshold, idleDelay, headerOffset, cooldownMs, disableOnMobile, mobileQuery])
 
   return lenisRef
 }

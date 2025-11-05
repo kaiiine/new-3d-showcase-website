@@ -18,7 +18,7 @@ export default function PortfolioSection() {
       id="portfolio"
       data-snap 
       ref={ref} 
-      className="relative min-h-screen pt-24 md:pt-32 pb-16 md:pb-20 flex items-center bg-background overflow-hidden"
+      className="relative md:min-h-screen pt-24 md:pt-32 pb-16 md:pb-20 flex items-center bg-background overflow-hidden"
       initial="initial"
       whileInView="show"
       viewport={{once:true, amount:0.35}}
