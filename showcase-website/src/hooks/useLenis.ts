@@ -49,7 +49,15 @@ export function useLenis(
     const content = wrapper.querySelector<HTMLElement>("#lenis-content")
     if (!content) return
 
-    const lenis = new Lenis({ wrapper, content, duration, smoothWheel: true, wheelMultiplier: 1 })
+    const lenis = new Lenis({ 
+      wrapper, 
+      content, 
+      duration, 
+      smoothWheel: true, 
+      wheelMultiplier: 0.8,
+      touchMultiplier: 1.5,
+      infinite: false,
+    })
     lenisRef.current = lenis
     ;(window as Window & { __lenis?: Lenis }).__lenis = lenis
 
@@ -156,10 +164,11 @@ export function useLenis(
     })
 
     return () => {
-      const currentState = stateRef.current
+      const idleTimer = stateRef.current.idleTimer
+      
       wrapper.removeEventListener("wheel", onWheel)
       cancelAnimationFrame(rafId)
-      if (currentState.idleTimer) cancelAnimationFrame(currentState.idleTimer)
+      if (idleTimer) cancelAnimationFrame(idleTimer)
       if (scrollStopTimer) clearTimeout(scrollStopTimer)
       lenis.destroy()
       if ((window as Window & { __lenis?: Lenis }).__lenis === lenis) {

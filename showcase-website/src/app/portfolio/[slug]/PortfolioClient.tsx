@@ -57,14 +57,14 @@ export default function PortfolioClient({ params }: { params: { slug: string } }
   }
 
   return (
-    <main className="relative h-screen overflow-hidden">
-      <div ref={scrollContainerRef} className="relative h-screen overflow-hidden lenis lenis-smooth">
+    <main className="relative h-screen md:overflow-hidden">
+      <div ref={scrollContainerRef} className="relative h-screen md:overflow-hidden lenis lenis-smooth">
         <div id="lenis-content" className="min-h-screen bg-background">
       <motion.section
         ref={heroRef}
         data-snap
         style={{ opacity, scale }}
-        className="relative h-screen flex items-center justify-center overflow-hidden"
+        className="relative h-screen flex items-center justify-center md:overflow-hidden"
       >
         <div className="absolute inset-0 z-0">
           <Image src={project.image || "/placeholder.svg"} alt={project.title} fill className="object-cover" priority />
@@ -139,7 +139,7 @@ export default function PortfolioClient({ params }: { params: { slug: string } }
         </div>
       </motion.section>
 
-      <section data-snap className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section data-snap className="relative h-screen flex items-center justify-center md:overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-20 left-10 w-96 h-96 bg-[#E91E63] rounded-full blur-3xl" />
           <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#F6C90E] rounded-full blur-3xl" />
@@ -268,7 +268,7 @@ export default function PortfolioClient({ params }: { params: { slug: string } }
         </div>
       </section>
 
-      <section data-snap className="relative h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-background via-accent/5 to-background">
+      <section data-snap className="relative h-screen flex items-center justify-center md:overflow-hidden bg-gradient-to-br from-background via-accent/5 to-background">
         <motion.div
           initial={{ opacity: 0.6 }}
           whileInView={{ 
@@ -300,7 +300,7 @@ export default function PortfolioClient({ params }: { params: { slug: string } }
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 whileHover={{ scale: 1.02 }}
-                className="relative aspect-video rounded-2xl overflow-hidden shadow-2xl group cursor-pointer"
+                className="relative aspect-video rounded-2xl md:overflow-hidden shadow-2xl group cursor-pointer"
               >
                 <Image
                   src={image || "/placeholder.svg"}
@@ -340,7 +340,7 @@ export default function PortfolioClient({ params }: { params: { slug: string } }
         </div>
       </section>
 
-      <section data-snap className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section data-snap className="relative h-screen flex items-center justify-center md:overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#4F83CC] via-[#E91E63] to-[#F6C90E] opacity-90" />
 
         <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">

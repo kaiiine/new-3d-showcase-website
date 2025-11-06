@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLenis } from "@/hooks/useLenis";
 import { SiteHeader } from "@/components/site-header";
 import { Footer } from "@/components/footer";
@@ -17,10 +17,22 @@ import TestimonialsWithClientsSection from "@/components/sections/client-section
 
 export default function Home() {
   const scrollContainerRef = useRef<HTMLDivElement>(null)
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.matchMedia("(max-width: 768px) or (pointer: coarse)").matches)
+    }
+    checkMobile()
+    window.addEventListener("resize", checkMobile)
+    return () => window.removeEventListener("resize", checkMobile)
+  }, [])
+
   useLenis(scrollContainerRef, {
-    duration: 1.2,       
+    duration: isMobile ? 0.8 : 1.2,       
     wheelThreshold: 100,  
-    idleDelay: 150,   
+    idleDelay: 150,
+    disableOnMobile: true, 
   });
   
   useEffect(() => {
@@ -52,9 +64,13 @@ export default function Home() {
   
       <ScrollProgressBar containerRef={scrollContainerRef} />
       <SiteHeader /> 
-      <div ref={scrollContainerRef} className="relative h-screen md:overflow-hidden lenis lenis-smooth">
+      <div 
+        ref={scrollContainerRef} 
+        className={`relative h-screen md:overflow-hidden ${!isMobile ? 'lenis lenis-smooth' : ''}`}
+        style={isMobile ? { overflow: 'auto' } : undefined}
+      >
         <div id="lenis-content">
-          <Main/>
+          <Main isMobile={isMobile} />
           <AboutSection/>
           <ProcessSection />
           <PortfolioSection/>

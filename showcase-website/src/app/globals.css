@@ -160,6 +160,31 @@ body {
   height: 100%;
   scroll-behavior: auto;
 }
+
+/* On optimise les perf mobiles */
+@media (max-width: 768px) {
+  * {
+    animation-duration: 0.3s !important;
+    transition-duration: 0.2s !important;
+  }
+}
+.lenis,
+.lenis-smooth {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+@media (pointer: coarse) {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+  }
+  
+}
+
 * {
   scrollbar-width: thin;
   scrollbar-color: #3b3b3b transparent;
