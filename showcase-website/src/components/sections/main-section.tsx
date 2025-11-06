@@ -55,8 +55,15 @@ useGLTF.preload("/models/epf-projets-logo.glb")
 export default function Main() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
   const [scrollY, setScrollY] = useState(0)
+  const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768) 
+    }
+    checkMobile()
+    window.addEventListener("resize", checkMobile)
+
     const handleMouseMove = (e: MouseEvent) => {
       setMousePosition({
         x: (e.clientX / window.innerWidth - 0.5) * 2,
@@ -69,6 +76,7 @@ export default function Main() {
     window.addEventListener("mousemove", handleMouseMove)
     window.addEventListener("scroll", handleScroll)
     return () => {
+      window.removeEventListener("resize", checkMobile)
       window.removeEventListener("mousemove", handleMouseMove)
       window.removeEventListener("scroll", handleScroll)
     }
@@ -164,38 +172,40 @@ export default function Main() {
             </div>
           </div>
 
-          <div className="relative hidden lg:block">
-            <div className="relative w-full aspect-square">
-              <div className="absolute inset-0 bg-gradient-radial from-accent/30 via-primary/20 to-transparent blur-3xl animate-pulse" />
-              <Canvas
-                shadows
-                className="!absolute !inset-0"
-                gl={{
-                  antialias: true,
-                  alpha: true,
-                  outputColorSpace: THREE.SRGBColorSpace,
-                  toneMapping: THREE.ACESFilmicToneMapping,
-                  toneMappingExposure: 1.1,
-                }}
-              >
-                <PerspectiveCamera makeDefault fov={45} position={[0, 0, 8]} />
-                <ambientLight intensity={0.3} />
-                <spotLight
-                  position={[0, 6, 6]}
-                  angle={0.4}
-                  penumbra={0.6}
-                  intensity={2}
-                  castShadow
-                  color="#ffffff"
-                  shadow-mapSize-width={2048}
-                  shadow-mapSize-height={2048}
-                />
-                <Environment preset="city" environmentIntensity={0.6} />
-                <Logo3D />
-                <OrbitControls enableZoom={false} enablePan={false} enableDamping dampingFactor={0.1} />
-              </Canvas>
+          {!isMobile && (
+            <div className="relative">
+              <div className="relative w-full aspect-square">
+                <div className="absolute inset-0 bg-gradient-radial from-accent/30 via-primary/20 to-transparent blur-3xl animate-pulse" />
+                <Canvas
+                  shadows
+                  className="!absolute !inset-0"
+                  gl={{
+                    antialias: true,
+                    alpha: true,
+                    outputColorSpace: THREE.SRGBColorSpace,
+                    toneMapping: THREE.ACESFilmicToneMapping,
+                    toneMappingExposure: 1.1,
+                  }}
+                >
+                  <PerspectiveCamera makeDefault fov={45} position={[0, 0, 8]} />
+                  <ambientLight intensity={0.3} />
+                  <spotLight
+                    position={[0, 6, 6]}
+                    angle={0.4}
+                    penumbra={0.6}
+                    intensity={2}
+                    castShadow
+                    color="#ffffff"
+                    shadow-mapSize-width={2048}
+                    shadow-mapSize-height={2048}
+                  />
+                  <Environment preset="city" environmentIntensity={0.6} />
+                  <Logo3D />
+                  <OrbitControls enableZoom={false} enablePan={false} enableDamping dampingFactor={0.1} />
+                </Canvas>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </section>
