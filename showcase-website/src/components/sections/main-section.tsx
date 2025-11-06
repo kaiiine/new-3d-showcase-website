@@ -96,7 +96,7 @@ export default function Main({ isMobile }: { isMobile?: boolean }) {
           backgroundImage: `linear-gradient(to right, hsl(var(--accent) / 0.1) 1px, transparent 1px),
                            linear-gradient(to bottom, hsl(var(--accent) / 0.1) 1px, transparent 1px)`,
           backgroundSize: "80px 80px",
-          transform: `translateY(${scrollY * 0.3}px)`,
+          transform: isMobileDevice ? undefined : `translateY(${scrollY * 0.3}px)`,
         }}
       />
 
@@ -127,7 +127,7 @@ export default function Main({ isMobile }: { isMobile?: boolean }) {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div
             className="space-y-8"
-            style={{
+            style={isMobileDevice ? undefined : {
               transform: `translateX(${scrollY * -0.1}px)`,
               transition: "transform 0.1s ease-out",
             }}
@@ -180,25 +180,25 @@ export default function Main({ isMobile }: { isMobile?: boolean }) {
           </div>
 
           <div className="relative hidden lg:block">
-            <div className="relative w-full aspect-square">
-              <div className="absolute inset-0 bg-gradient-radial from-accent/30 via-primary/20 to-transparent blur-3xl animate-pulse" />
-              <Canvas
-                shadows={!isMobileDevice}
-                className="!absolute !inset-0"
-                dpr={isMobileDevice ? [1, 1] : [1, 2]}
-                performance={{ min: 0.5 }}
-                gl={{
-                  antialias: !isMobileDevice,
-                  alpha: true,
-                  powerPreference: "high-performance",
-                  outputColorSpace: THREE.SRGBColorSpace,
-                  toneMapping: THREE.ACESFilmicToneMapping,
-                  toneMappingExposure: 1.1,
-                }}
-              >
-                <PerspectiveCamera makeDefault fov={45} position={[0, 0, 8]} />
-                <ambientLight intensity={0.3} />
-                {!isMobileDevice ? (
+            {!isMobileDevice && (
+              <div className="relative w-full aspect-square">
+                <div className="absolute inset-0 bg-gradient-radial from-accent/30 via-primary/20 to-transparent blur-3xl animate-pulse" />
+                <Canvas
+                  shadows
+                  className="!absolute !inset-0"
+                  dpr={[1, 2]}
+                  performance={{ min: 0.5 }}
+                  gl={{
+                    antialias: true,
+                    alpha: true,
+                    powerPreference: "high-performance",
+                    outputColorSpace: THREE.SRGBColorSpace,
+                    toneMapping: THREE.ACESFilmicToneMapping,
+                    toneMappingExposure: 1.1,
+                  }}
+                >
+                  <PerspectiveCamera makeDefault fov={45} position={[0, 0, 8]} />
+                  <ambientLight intensity={0.3} />
                   <spotLight
                     position={[0, 6, 6]}
                     angle={0.4}
@@ -209,16 +209,12 @@ export default function Main({ isMobile }: { isMobile?: boolean }) {
                     shadow-mapSize-width={2048}
                     shadow-mapSize-height={2048}
                   />
-                ) : (
-                  <directionalLight position={[0, 6, 6]} intensity={1.5} />
-                )}
-                <Environment preset="city" environmentIntensity={0.6} />
-                <Logo3D isMobile={isMobileDevice} />
-                {!isMobileDevice && (
+                  <Environment preset="city" environmentIntensity={0.6} />
+                  <Logo3D isMobile={false} />
                   <OrbitControls enableZoom={false} enablePan={false} enableDamping dampingFactor={0.1} />
-                )}
-              </Canvas>
-            </div>
+                </Canvas>
+              </div>
+            )}
           </div>
         </div>
       </div>
