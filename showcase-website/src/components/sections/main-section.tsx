@@ -64,23 +64,29 @@ export default function Main() {
     checkMobile()
     window.addEventListener("resize", checkMobile)
 
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({
-        x: (e.clientX / window.innerWidth - 0.5) * 2,
-        y: (e.clientY / window.innerHeight - 0.5) * 2,
-      })
+    if (!isMobile) {
+      const handleMouseMove = (e: MouseEvent) => {
+        setMousePosition({
+          x: (e.clientX / window.innerWidth - 0.5) * 2,
+          y: (e.clientY / window.innerHeight - 0.5) * 2,
+        })
+      }
+      const handleScroll = () => {
+        setScrollY(window.scrollY)
+      }
+      window.addEventListener("mousemove", handleMouseMove)
+      window.addEventListener("scroll", handleScroll)
+      return () => {
+        window.removeEventListener("resize", checkMobile)
+        window.removeEventListener("mousemove", handleMouseMove)
+        window.removeEventListener("scroll", handleScroll)
+      }
     }
-    const handleScroll = () => {
-      setScrollY(window.scrollY)
-    }
-    window.addEventListener("mousemove", handleMouseMove)
-    window.addEventListener("scroll", handleScroll)
+    
     return () => {
       window.removeEventListener("resize", checkMobile)
-      window.removeEventListener("mousemove", handleMouseMove)
-      window.removeEventListener("scroll", handleScroll)
     }
-  }, [])
+  }, [isMobile])
 
   return (
     <section data-snap id="hero" className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
@@ -93,36 +99,40 @@ export default function Main() {
           backgroundImage: `linear-gradient(to right, hsl(var(--accent) / 0.1) 1px, transparent 1px),
                            linear-gradient(to bottom, hsl(var(--accent) / 0.1) 1px, transparent 1px)`,
           backgroundSize: "80px 80px",
-          transform: `translateY(${scrollY * 0.3}px)`,
+          transform: isMobile ? 'none' : `translateY(${scrollY * 0.3}px)`,
         }}
       />
 
-      <div
-        className="absolute top-1/4 left-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-float"
-        style={{ transform: `translate(${mousePosition.x * 30}px, ${mousePosition.y * 30}px)` }}
-      />
-      <div
-        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-float"
-        style={{
-          animationDelay: "2s",
-          transform: `translate(${mousePosition.x * -20}px, ${mousePosition.y * -20}px)`,
-        }}
-      />
-      <div
-        className="absolute top-1/2 left-1/2 w-64 h-64 bg-chart-1/15 rounded-full blur-3xl animate-float"
-        style={{
-          animationDelay: "4s",
-          transform: `translate(${mousePosition.x * 40}px, ${mousePosition.y * 40}px)`,
-        }}
-      />
+      {!isMobile && (
+        <>
+          <div
+            className="absolute top-1/4 left-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-float"
+            style={{ transform: `translate(${mousePosition.x * 30}px, ${mousePosition.y * 30}px)` }}
+          />
+          <div
+            className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-float"
+            style={{
+              animationDelay: "2s",
+              transform: `translate(${mousePosition.x * -20}px, ${mousePosition.y * -20}px)`,
+            }}
+          />
+          <div
+            className="absolute top-1/2 left-1/2 w-64 h-64 bg-chart-1/15 rounded-full blur-3xl animate-float"
+            style={{
+              animationDelay: "4s",
+              transform: `translate(${mousePosition.x * 40}px, ${mousePosition.y * 40}px)`,
+            }}
+          />
+        </>
+      )}
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div
             className="space-y-8"
             style={{
-              transform: `translateX(${scrollY * -0.1}px)`,
-              transition: "transform 0.1s ease-out",
+              transform: isMobile ? 'none' : `translateX(${scrollY * -0.1}px)`,
+              transition: isMobile ? 'none' : "transform 0.1s ease-out",
             }}
           >
             <motion.h1

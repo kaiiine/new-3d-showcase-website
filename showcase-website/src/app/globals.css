@@ -171,13 +171,25 @@ body {
     animation-duration: 0.3s !important;
     transition-duration: 0.2s !important;
   }
-}
-.lenis,
-.lenis-smooth {
-  will-change: transform;
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  perspective: 1000px;
+
+  .animate-float,
+  .animate-pulse,
+  .animate-pulse-slow {
+    animation: none !important;
+  }
+
+  [class*="blur-"] {
+    backdrop-filter: none !important;
+    filter: none !important;
+  }
+
+  .lenis,
+  .lenis-smooth {
+    will-change: auto !important;
+    transform: none !important;
+    backface-visibility: visible !important;
+    perspective: none !important;
+  }
 }
 
 
