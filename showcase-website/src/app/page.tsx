@@ -4,7 +4,7 @@ import { useLenis } from "@/hooks/useLenis";
 import { SiteHeader } from "@/components/site-header";
 import { Footer } from "@/components/footer";
 import { Preloader } from "@/components/Preloader";
-import { ScrollProgressBar } from "@/components/scroll-ptrogress-bar";
+import { ScrollProgressBar } from "@/components/scroll-progress-bar";
 import { LenisInstance } from "@/types/lenis";
 import Main from "@/components/sections/main-section";
 import AboutSection from "@/components/sections/about-section";
@@ -20,7 +20,8 @@ export default function Home() {
   useLenis(scrollContainerRef, {
     duration: 1.2,       
     wheelThreshold: 100,  
-    idleDelay: 150,   
+    idleDelay: 150,
+    disableOnMobile: true, 
   });
   
   useEffect(() => {
@@ -51,9 +52,9 @@ export default function Home() {
       <Preloader/>
   
       <ScrollProgressBar containerRef={scrollContainerRef} />
-      <SiteHeader /> 
       <div ref={scrollContainerRef} className="relative h-screen md:overflow-hidden lenis lenis-smooth">
         <div id="lenis-content">
+          <SiteHeader /> 
           <Main/>
           <AboutSection/>
           <ProcessSection />

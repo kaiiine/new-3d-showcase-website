@@ -168,19 +168,26 @@ body {
 
 @media (max-width: 768px) {
   * {
-    animation-duration: 0.3s !important;
-    transition-duration: 0.2s !important;
+    animation: none !important;
+    transition: none !important;
   }
-
   .animate-float,
   .animate-pulse,
-  .animate-pulse-slow {
+  .animate-pulse-slow,
+  [class*="animate-"] {
     animation: none !important;
   }
 
-  [class*="blur-"] {
-    backdrop-filter: none !important;
-    filter: none !important;
+  [class*="backdrop-blur"] {
+    backdrop-filter: blur(4px) !important;
+  }
+
+  .blur-3xl {
+    filter: blur(24px) !important;
+  }
+
+  .blur-2xl {
+    filter: blur(16px) !important;
   }
 
   .lenis,
@@ -190,16 +197,47 @@ body {
     backface-visibility: visible !important;
     perspective: none !important;
   }
+
+  .mesh-gradient,
+  [class*="gradient-"] {
+    background-attachment: scroll !important;
+  }
+
+  .shadow-lg,
+  .shadow-xl,
+  .shadow-2xl {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  }
+
+  .animate-gradient {
+    animation: none !important;
+    background: linear-gradient(90deg, #15accd, #cd1e72);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  * {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  *:hover {
+    transition: none !important;
+  }
 }
 
 
-/* Scroll smooth avec transitions CSS */
+@media (prefers-reduced-motion: no-preference) {
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: auto;
   }
 
-  /* Smooth snap avec durée de transition */
   [class*="snap-"] {
     scroll-snap-stop: normal;
   }
@@ -210,21 +248,16 @@ main {
   min-height: 100dvh;
 }
 
-/* Canvas en fond (géré par R3F) */
 .r3f-canvas {
   position: fixed;
   inset: 0;
-  z-index: 0; /* fond */
-  /* pas de pointer-events: none; → on garde possible l'interaction 3D si besoin */
+  z-index: 0;
 }
 
-/* Couche de contenu qui scrolle par-dessus */
 .r3f-overlay {
   position: relative;
-  z-index: 10; /* au-dessus de la 3D */
+  z-index: 10; 
 }
-
-/* Sections plein écran “vitrine” */
 .section-full {
   min-height: 100dvh;
   display: grid;
@@ -232,8 +265,6 @@ main {
   padding-inline: 6vw;
   text-align: center;
 }
-
-/* Look “verre dépoli” pour shadcn Card/blocks au-dessus de la 3D */
 .glass {
   background: color-mix(in oklch, var(--background) 40%, transparent);
   backdrop-filter: blur(20px) saturate(180%);
@@ -242,7 +273,12 @@ main {
   box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
 }
 
-/* Révélations douces (si tu veux du CSS simple sans JS) */
+@media (max-width: 768px) {
+  .glass {
+    backdrop-filter: blur(10px) saturate(150%);
+  }
+}
+
 .reveal {
   opacity: 0;
   translate: 0 24px;
@@ -253,7 +289,6 @@ main {
   translate: 0 0;
 }
 
-/* Animations d'entrée modernes */
 @keyframes fade-in-up {
   from {
     opacity: 0;
@@ -278,7 +313,6 @@ main {
   animation-delay: 0.4s;
 }
 
-/* Effet liquide pour les boutons */
 .btn-liquid {
   position: relative;
   overflow: hidden;
@@ -286,7 +320,6 @@ main {
   transition: color 0.6s ease;
 }
 
-/* Updated button liquid effect with official Magenta */
 .btn-liquid::before {
   content: "";
   position: absolute;
@@ -294,14 +327,14 @@ main {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: #cd1e72; /* Official Magenta */
+  background: #cd1e72;
   transition: left 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   z-index: -1;
 }
 
 .btn-liquid:hover {
   color: white;
-  border-color: #cd1e72; /* Official Magenta */
+  border-color: #cd1e72; 
 }
 
 @keyframes pulse-slow {
@@ -319,7 +352,6 @@ main {
   animation: pulse-slow 10s ease-in-out infinite;
 }
 
-/* Updated custom gradient backgrounds with official colors */
 .gradient-blue-green {
   background: linear-gradient(135deg, oklch(0.62 0.12 205) 0%, oklch(0.55 0.18 145) 100%);
 }
@@ -332,7 +364,6 @@ main {
   background: linear-gradient(135deg, oklch(0.45 0.08 215) 0%, oklch(0.15 0.02 220) 100%);
 }
 
-/* Smooth scroll animations */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -348,7 +379,6 @@ main {
   animation: fadeInUp 0.8s ease-out forwards;
 }
 
-/* Added floating animation for decorative elements */
 @keyframes float {
   0%,
   100% {
@@ -363,7 +393,6 @@ main {
   animation: float 6s ease-in-out infinite;
 }
 
-/* Added gradient animation for text */
 @keyframes gradient {
   0%,
   100% {
@@ -374,7 +403,6 @@ main {
   }
 }
 
-/* Updated gradient animation with official colors */
 .animate-gradient {
   background: linear-gradient(90deg, #15accd, #cd1e72, #f0ca28, #09ad42, #16698c);
   background-size: 400% 400%;
@@ -384,7 +412,6 @@ main {
   animation: gradient 8s ease infinite;
 }
 
-/* Add premium glow effects for dark mode */
 .glow-primary {
   box-shadow: 0 0 20px rgba(21, 172, 205, 0.3), 0 0 40px rgba(21, 172, 205, 0.1);
 }

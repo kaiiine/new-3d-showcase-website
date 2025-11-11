@@ -79,8 +79,8 @@ export function SiteHeader() {
   }, [observerItems]);
 
   return (
-    <header className="fixed top-3 inset-x-0 z-50">
-      <div className="mx-auto md:max-w-[1400px] max-h-17 px-4 py-3 flex items-center justify-between my-3 backdrop-blur-md supports-[backdrop-filter]:bg-white/70 dark:supports-[backdrop-filter]:bg-stone-500/30 rounded-2xl border border-slate-200/60 dark:border-white/10 shadow-lg shadow-slate-200/50 dark:shadow-none">
+    <header className="sticky top-3 inset-x-0 z-[100]">
+      <div className="mx-auto md:max-w-10/12 max-h-17 px-4 py-3 flex items-center justify-between my-3 backdrop-blur-md supports-[backdrop-filter]:bg-white/70 dark:supports-[backdrop-filter]:bg-stone-500/30 rounded-2xl border border-slate-200/60 dark:border-white/10 shadow-lg shadow-slate-200/50 dark:shadow-none">
         <div className="flex flex-row justify-center items-center gap-3.5">
           <Image src={"/EPF_Projets_Logo.svg"} alt="EPF Projets" width={50} height={50} className="object-cover transition-transform duration-700 group-hover:scale-110" />
           <Link href="/" className="font-semibold tracking-tight">EPF Projets</Link>

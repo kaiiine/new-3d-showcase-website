@@ -7,48 +7,7 @@ import { Canvas } from "@react-three/fiber"
 import { useGLTF, Environment, Float, Center, OrbitControls, PerspectiveCamera } from "@react-three/drei"
 import * as THREE from "three"
 import { motion } from "framer-motion"
-
-/* -------------------------------------------------------------------------- */
-/*                               Logo 3D EPF                                  */
-/* -------------------------------------------------------------------------- */
-function Logo3D() {
-  const { scene } = useGLTF("/models/epf-projets-logo.glb")
-  const groupRef = useRef<THREE.Group>(null)
-
-  // Rotation douce du logo
-  useEffect(() => {
-    let raf: number
-    const animate = () => {
-      if (groupRef.current) groupRef.current.rotation.y += 0.003
-      raf = requestAnimationFrame(animate)
-    }
-    animate()
-    return () => cancelAnimationFrame(raf)
-  }, [])
-
-  // Ajuste matériaux sans écraser les couleurs du modèle
-  useEffect(() => {
-    scene.traverse((child: THREE.Object3D) => {
-      if (child instanceof THREE.Mesh && child.material instanceof THREE.MeshStandardMaterial) {
-        child.castShadow = true
-        child.receiveShadow = true
-        child.material = child.material.clone()
-        child.material.metalness = child.material.metalness ?? 0.6
-        child.material.roughness = child.material.roughness ?? 0.35
-      }
-    })
-  }, [scene])
-
-  return (
-    <group ref={groupRef} scale={[0.7, 0.7, 0.7]}>
-      <Float speed={1.3} rotationIntensity={0.3} floatIntensity={0.4}>
-        <Center>
-          <primitive object={scene} rotation={[-Math.PI / 2, 0, 0]} />
-        </Center>
-      </Float>
-    </group>
-  )
-}
+import { Logo3D } from "@/components/Logo3D"
 
 useGLTF.preload("/models/epf-projets-logo.glb")
 
@@ -87,6 +46,12 @@ export default function Main() {
       window.removeEventListener("resize", checkMobile)
     }
   }, [isMobile])
+  
+  useEffect(() => {
+    if (!isMobile) {
+      useGLTF.preload("/models/epf-projets-logo.glb")
+    }
+  }, [isMobile])
 
   return (
     <section data-snap id="hero" className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
@@ -103,27 +68,25 @@ export default function Main() {
         }}
       />
 
+      <div
+        className="absolute top-1/4 left-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl md:animate-float"
+        style={!isMobile ? { transform: `translate(${mousePosition.x * 30}px, ${mousePosition.y * 30}px)` } : undefined}
+      />
+      <div
+        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl md:animate-float"
+        style={!isMobile ? {
+          animationDelay: "2s",
+          transform: `translate(${mousePosition.x * -20}px, ${mousePosition.y * -20}px)`,
+        } : { animationDelay: "2s" }}
+      />
       {!isMobile && (
-        <>
-          <div
-            className="absolute top-1/4 left-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-float"
-            style={{ transform: `translate(${mousePosition.x * 30}px, ${mousePosition.y * 30}px)` }}
-          />
-          <div
-            className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-float"
-            style={{
-              animationDelay: "2s",
-              transform: `translate(${mousePosition.x * -20}px, ${mousePosition.y * -20}px)`,
-            }}
-          />
-          <div
-            className="absolute top-1/2 left-1/2 w-64 h-64 bg-chart-1/15 rounded-full blur-3xl animate-float"
-            style={{
-              animationDelay: "4s",
-              transform: `translate(${mousePosition.x * 40}px, ${mousePosition.y * 40}px)`,
-            }}
-          />
-        </>
+        <div
+          className="absolute top-1/2 left-1/2 w-64 h-64 bg-chart-1/15 rounded-full blur-3xl animate-float"
+          style={{
+            animationDelay: "4s",
+            transform: `translate(${mousePosition.x * 40}px, ${mousePosition.y * 40}px)`,
+          }}
+        />
       )}
 
       <div className="container mx-auto px-6 relative z-10">
@@ -138,7 +101,7 @@ export default function Main() {
             <motion.h1
                 initial={false}
                 transition={{ duration: 0.9, delay: 0.05, ease: "easeOut" }}
-                className="text-4xl md:text-5xl lg:text-8xl xl:text-9xl font-bold tracking-tight"
+                className="text-8xl md:text-5xl lg:text-8xl xl:text-9xl font-bold tracking-tight"
               >
                 <span>
                   EPF

@@ -1,5 +1,5 @@
 "use client"
-
+import { useRef } from "react"
 import { motion, useInView } from "framer-motion"
 import { Database, Cog, TrendingUp, Languages, Leaf, Smartphone } from "lucide-react"
 import { useNested } from "@/hooks/useNested"
@@ -58,8 +58,8 @@ export default function ProcessSection() {
     <section data-snap id="expertise" ref={scrollRef} className="relative md:h-screen min-h-screen overflow-y-auto py-32">
 
       <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-[#E91E63] rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#F6C90E] rounded-full blur-3xl animate-pulse delay-1000" />
+        <div className="absolute top-20 left-10 w-72 h-72 bg-[#E91E63] rounded-full blur-3xl md:animate-pulse" />
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#F6C90E] rounded-full blur-3xl md:animate-pulse delay-1000" />
       </div>
       <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
         <motion.div
@@ -86,42 +86,62 @@ export default function ProcessSection() {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1 h-full bg-gradient-to-b from-[#4F83CC] via-[#E91E63] to-[#F6C90E] hidden lg:block" />
 
           <div className="space-y-24">
-            {processSteps.map((step, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                animate={isInView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.8, delay: index * 0.2 }}
-                className={`flex flex-col lg:flex-row items-center gap-8 ${
-                  index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"
-                }`}
-              >
-                <div className="flex-1 text-center lg:text-left">
-                  <div className={`inline-block p-8 rounded-3xl bg-card/50 backdrop-blur-sm border border-border`}>
-                    <div className="space-y-4">
-                      <div className={`w-16 h-16 mx-auto lg:mx-0 rounded-2xl bg-gradient-to-br ${step.color} p-0.5`}>
-                        <div className="w-full h-full rounded-2xl bg-background flex items-center justify-center">
-                          <step.icon className="w-8 h-8 text-foreground" />
+            {processSteps.map((step, index) => {
+              const StepCard = ({ className = "" }: { className?: string }) => {
+                const cardRef = useRef<HTMLDivElement>(null)
+                const cardInView = useInView(cardRef, { once: true, margin: "-100px" })
+                
+                return (
+                  <motion.div
+                    ref={cardRef}
+                    initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+                    animate={cardInView ? { opacity: 1, x: 0 } : {}}
+                    transition={{ duration: 0.8 }}
+                    className={className}
+                  >
+                    <div className={`inline-block p-8 rounded-3xl bg-card/50 backdrop-blur-sm border border-border`}>
+                      <div className="space-y-4">
+                        <div className={`w-16 h-16 mx-auto lg:mx-0 rounded-2xl bg-gradient-to-br ${step.color} p-0.5`}>
+                          <div className="w-full h-full rounded-2xl bg-background flex items-center justify-center">
+                            <step.icon className="w-8 h-8 text-foreground" />
+                          </div>
                         </div>
+                        <Link href={{pathname: step.href}} className="text-3xl font-bold relative inline-block group text-foreground">
+                          {step.title}
+                          <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r from-[#F6C90E] to-[#E91E63] transition-all duration-500 ease-out group-hover:w-full" />
+                        </Link>
+                        <p className="leading-relaxed max-w-md text-muted-foreground">{step.description}</p>
                       </div>
-                      <Link href={{pathname: step.href}} className="text-3xl font-bold relative inline-block group text-foreground">
-                        {step.title}
-                        <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r from-[#F6C90E] to-[#E91E63] transition-all duration-500 ease-out group-hover:w-full" />
-                      </Link>
-                      <p className="leading-relaxed max-w-md text-muted-foreground">{step.description}</p>
+                    </div>
+                  </motion.div>
+                )
+              }
+
+              return (
+                <div
+                  key={index}
+                  className={`flex flex-col lg:flex-row items-center gap-8 ${
+                    index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"
+                  }`}
+                >
+                  <div className="relative flex-shrink-0 lg:hidden">
+                    <div className="w-20 h-20 rounded-full bg-card backdrop-blur-sm border-2 border-border flex items-center justify-center shadow-lg">
+                      <span className="text-3xl font-bold text-foreground">{index + 1}</span>
                     </div>
                   </div>
-                </div>
 
-                <div className="relative flex-shrink-0">
-                  <div className="w-20 h-20 rounded-full bg-card backdrop-blur-sm border-2 border-border flex items-center justify-center shadow-lg">
-                    <span className="text-3xl font-bold text-foreground">{index + 1}</span>
+                  <StepCard className="flex-1 text-center lg:text-left" />
+
+                  <div className="relative flex-shrink-0 hidden lg:block">
+                    <div className="w-20 h-20 rounded-full bg-card backdrop-blur-sm border-2 border-border flex items-center justify-center shadow-lg">
+                      <span className="text-3xl font-bold text-foreground">{index + 1}</span>
+                    </div>
                   </div>
-                </div>
 
-                <div className="flex-1 hidden lg:block" />
-              </motion.div>
-            ))}
+                  <div className="flex-1 hidden lg:block" />
+                </div>
+              )
+            })}
           </div>
         </div>
       </div>
