@@ -178,17 +178,6 @@ body {
     animation: none !important;
   }
 
-  [class*="backdrop-blur"] {
-    backdrop-filter: blur(4px) !important;
-  }
-
-  .blur-3xl {
-    filter: blur(24px) !important;
-  }
-
-  .blur-2xl {
-    filter: blur(16px) !important;
-  }
 
   .lenis,
   .lenis-smooth {
@@ -201,12 +190,6 @@ body {
   .mesh-gradient,
   [class*="gradient-"] {
     background-attachment: scroll !important;
-  }
-
-  .shadow-lg,
-  .shadow-xl,
-  .shadow-2xl {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
   }
 
   .animate-gradient {

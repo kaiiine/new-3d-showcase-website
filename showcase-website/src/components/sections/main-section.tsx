@@ -59,7 +59,7 @@ export default function Main() {
       />
 
       <div
-        className="absolute top-1/4 left-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl md:animate-float"
+        className="absolute top-1/4 left-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl lg:animate-float"
         style={!isMobile ? { transform: `translate(${mousePosition.x * 30}px, ${mousePosition.y * 30}px)` } : undefined}
       />
       <div

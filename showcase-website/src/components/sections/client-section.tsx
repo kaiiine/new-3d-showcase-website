@@ -106,7 +106,7 @@ export default function TestimonialsWithClientsSection() {
       data-snap
       id="client"
       ref={sectionRef}
-      className="relative min-h-screen overflow-hidden flex items-center justify-center py-24 md:py-32"
+      className="relative min-h-screen overflow-hidden flex items-center justify-center py-24 lg:py-32"
     >
       <div className="absolute inset-0 bg-gradient-to-br from-background via-accent/5 to-background">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />

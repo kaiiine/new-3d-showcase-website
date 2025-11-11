@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 
-export function useMobile(breakpoint: number = 768) {
+export function useMobile(breakpoint: number = 1024) {
   const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {
