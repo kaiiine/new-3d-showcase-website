@@ -7,72 +7,51 @@ import { Canvas } from "@react-three/fiber"
 import { useGLTF, Environment, Float, Center, OrbitControls, PerspectiveCamera } from "@react-three/drei"
 import * as THREE from "three"
 import { motion } from "framer-motion"
-
-/* -------------------------------------------------------------------------- */
-/*                               Logo 3D EPF                                  */
-/* -------------------------------------------------------------------------- */
-function Logo3D() {
-  const { scene } = useGLTF("/models/epf-projets-logo.glb")
-  const groupRef = useRef<THREE.Group>(null)
-
-  // Rotation douce du logo
-  useEffect(() => {
-    let raf: number
-    const animate = () => {
-      if (groupRef.current) groupRef.current.rotation.y += 0.003
-      raf = requestAnimationFrame(animate)
-    }
-    animate()
-    return () => cancelAnimationFrame(raf)
-  }, [])
-
-  // Ajuste matériaux sans écraser les couleurs du modèle
-  useEffect(() => {
-    scene.traverse((child: THREE.Object3D) => {
-      if (child instanceof THREE.Mesh && child.material instanceof THREE.MeshStandardMaterial) {
-        child.castShadow = true
-        child.receiveShadow = true
-        child.material = child.material.clone()
-        child.material.metalness = child.material.metalness ?? 0.6
-        child.material.roughness = child.material.roughness ?? 0.35
-      }
-    })
-  }, [scene])
-
-  return (
-    <group ref={groupRef} scale={[0.7, 0.7, 0.7]}>
-      <Float speed={1.3} rotationIntensity={0.3} floatIntensity={0.4}>
-        <Center>
-          <primitive object={scene} rotation={[-Math.PI / 2, 0, 0]} />
-        </Center>
-      </Float>
-    </group>
-  )
-}
+import { Logo3D } from "@/components/Logo3D"
 
 useGLTF.preload("/models/epf-projets-logo.glb")
 
 export default function Main() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
   const [scrollY, setScrollY] = useState(0)
+  const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({
-        x: (e.clientX / window.innerWidth - 0.5) * 2,
-        y: (e.clientY / window.innerHeight - 0.5) * 2,
-      })
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768) 
     }
-    const handleScroll = () => {
-      setScrollY(window.scrollY)
+    checkMobile()
+    window.addEventListener("resize", checkMobile)
+
+    if (!isMobile) {
+      const handleMouseMove = (e: MouseEvent) => {
+        setMousePosition({
+          x: (e.clientX / window.innerWidth - 0.5) * 2,
+          y: (e.clientY / window.innerHeight - 0.5) * 2,
+        })
+      }
+      const handleScroll = () => {
+        setScrollY(window.scrollY)
+      }
+      window.addEventListener("mousemove", handleMouseMove)
+      window.addEventListener("scroll", handleScroll)
+      return () => {
+        window.removeEventListener("resize", checkMobile)
+        window.removeEventListener("mousemove", handleMouseMove)
+        window.removeEventListener("scroll", handleScroll)
+      }
     }
-    window.addEventListener("mousemove", handleMouseMove)
-    window.addEventListener("scroll", handleScroll)
+    
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove)
-      window.removeEventListener("scroll", handleScroll)
+      window.removeEventListener("resize", checkMobile)
     }
-  }, [])
+  }, [isMobile])
+  
+  useEffect(() => {
+    if (!isMobile) {
+      useGLTF.preload("/models/epf-projets-logo.glb")
+    }
+  }, [isMobile])
 
   return (
     <section data-snap id="hero" className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
@@ -85,42 +64,44 @@ export default function Main() {
           backgroundImage: `linear-gradient(to right, hsl(var(--accent) / 0.1) 1px, transparent 1px),
                            linear-gradient(to bottom, hsl(var(--accent) / 0.1) 1px, transparent 1px)`,
           backgroundSize: "80px 80px",
-          transform: `translateY(${scrollY * 0.3}px)`,
+          transform: isMobile ? 'none' : `translateY(${scrollY * 0.3}px)`,
         }}
       />
 
       <div
-        className="absolute top-1/4 left-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-float"
-        style={{ transform: `translate(${mousePosition.x * 30}px, ${mousePosition.y * 30}px)` }}
+        className="absolute top-1/4 left-1/4 w-96 h-96 bg-accent/20 rounded-full blur-3xl md:animate-float"
+        style={!isMobile ? { transform: `translate(${mousePosition.x * 30}px, ${mousePosition.y * 30}px)` } : undefined}
       />
       <div
-        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-float"
-        style={{
+        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl md:animate-float"
+        style={!isMobile ? {
           animationDelay: "2s",
           transform: `translate(${mousePosition.x * -20}px, ${mousePosition.y * -20}px)`,
-        }}
+        } : { animationDelay: "2s" }}
       />
-      <div
-        className="absolute top-1/2 left-1/2 w-64 h-64 bg-chart-1/15 rounded-full blur-3xl animate-float"
-        style={{
-          animationDelay: "4s",
-          transform: `translate(${mousePosition.x * 40}px, ${mousePosition.y * 40}px)`,
-        }}
-      />
+      {!isMobile && (
+        <div
+          className="absolute top-1/2 left-1/2 w-64 h-64 bg-chart-1/15 rounded-full blur-3xl animate-float"
+          style={{
+            animationDelay: "4s",
+            transform: `translate(${mousePosition.x * 40}px, ${mousePosition.y * 40}px)`,
+          }}
+        />
+      )}
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div
             className="space-y-8"
             style={{
-              transform: `translateX(${scrollY * -0.1}px)`,
-              transition: "transform 0.1s ease-out",
+              transform: isMobile ? 'none' : `translateX(${scrollY * -0.1}px)`,
+              transition: isMobile ? 'none' : "transform 0.1s ease-out",
             }}
           >
             <motion.h1
                 initial={false}
                 transition={{ duration: 0.9, delay: 0.05, ease: "easeOut" }}
-                className="text-4xl md:text-5xl lg:text-8xl xl:text-9xl font-bold tracking-tight"
+                className="text-8xl md:text-5xl lg:text-8xl xl:text-9xl font-bold tracking-tight"
               >
                 <span>
                   EPF
@@ -164,38 +145,40 @@ export default function Main() {
             </div>
           </div>
 
-          <div className="relative hidden lg:block">
-            <div className="relative w-full aspect-square">
-              <div className="absolute inset-0 bg-gradient-radial from-accent/30 via-primary/20 to-transparent blur-3xl animate-pulse" />
-              <Canvas
-                shadows
-                className="!absolute !inset-0"
-                gl={{
-                  antialias: true,
-                  alpha: true,
-                  outputColorSpace: THREE.SRGBColorSpace,
-                  toneMapping: THREE.ACESFilmicToneMapping,
-                  toneMappingExposure: 1.1,
-                }}
-              >
-                <PerspectiveCamera makeDefault fov={45} position={[0, 0, 8]} />
-                <ambientLight intensity={0.3} />
-                <spotLight
-                  position={[0, 6, 6]}
-                  angle={0.4}
-                  penumbra={0.6}
-                  intensity={2}
-                  castShadow
-                  color="#ffffff"
-                  shadow-mapSize-width={2048}
-                  shadow-mapSize-height={2048}
-                />
-                <Environment preset="city" environmentIntensity={0.6} />
-                <Logo3D />
-                <OrbitControls enableZoom={false} enablePan={false} enableDamping dampingFactor={0.1} />
-              </Canvas>
+          {!isMobile && (
+            <div className="relative">
+              <div className="relative w-full aspect-square">
+                <div className="absolute inset-0 bg-gradient-radial from-accent/30 via-primary/20 to-transparent blur-3xl animate-pulse" />
+                <Canvas
+                  shadows
+                  className="!absolute !inset-0"
+                  gl={{
+                    antialias: true,
+                    alpha: true,
+                    outputColorSpace: THREE.SRGBColorSpace,
+                    toneMapping: THREE.ACESFilmicToneMapping,
+                    toneMappingExposure: 1.1,
+                  }}
+                >
+                  <PerspectiveCamera makeDefault fov={45} position={[0, 0, 8]} />
+                  <ambientLight intensity={0.3} />
+                  <spotLight
+                    position={[0, 6, 6]}
+                    angle={0.4}
+                    penumbra={0.6}
+                    intensity={2}
+                    castShadow
+                    color="#ffffff"
+                    shadow-mapSize-width={2048}
+                    shadow-mapSize-height={2048}
+                  />
+                  <Environment preset="city" environmentIntensity={0.6} />
+                  <Logo3D />
+                  <OrbitControls enableZoom={false} enablePan={false} enableDamping dampingFactor={0.1} />
+                </Canvas>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </section>

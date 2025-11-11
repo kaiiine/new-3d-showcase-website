@@ -6,7 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "devv": "next dev --turbopack -H 192.168.1.158 -p 3000" 
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
