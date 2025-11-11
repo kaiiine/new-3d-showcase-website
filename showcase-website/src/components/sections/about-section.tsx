@@ -5,7 +5,7 @@ import { AnimatedCounter} from "@/components/animatedCounter"
 
 export default function AboutSection() {
   return (
-    <section id="about-us" data-snap className="relative md:min-h-screen pt-24 md:pt-32 pb-16 md:pb-20 lg:pb-24 flex items-center overflow-hidden bg-gradient-to-br from-background via-background to-primary/5">
+    <section id="about-us" data-snap className="relative lg:min-h-screen pt-24 lg:pt-32 pb-16 md:pb-20 lg:pb-24 flex items-center overflow-hidden bg-gradient-to-br from-background via-background to-primary/5">
 
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#4F83CC15_1px,transparent_1px),linear-gradient(to_bottom,#4F83CC15_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
