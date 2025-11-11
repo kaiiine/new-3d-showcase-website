@@ -31,11 +31,15 @@ export function SiteHeader() {
   
   const [active, setActive] = useState("");
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolling, setIsScrolling] = useState(false);
 
   const scrollToSection = (targetId: string) => {
     const target = document.querySelector(targetId);
     if (!target) return;
+
+    setIsScrolling(true);
     setActive(targetId);
+    
     const lenis = (window as Window & { __lenis?: LenisInstance }).__lenis;
     setIsOpen(false);
     setTimeout(() => {
@@ -64,6 +68,10 @@ export function SiteHeader() {
           target.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       }
+      
+      setTimeout(() => {
+        setIsScrolling(false);
+      }, 1500);
     }, 250);
   };
 
@@ -73,6 +81,9 @@ export function SiteHeader() {
 
     const observer = new IntersectionObserver(
       (entries) => {
+
+        if (isScrolling) return;
+        
         const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if(visible){
           console.log(visible.target.id)
@@ -97,7 +108,7 @@ export function SiteHeader() {
     return () => {
       sections.forEach((sec) => sec && observer.unobserve(sec));
     };
-  }, [observerItems]);
+  }, [observerItems, isScrolling]);
 
   return (
     <header className="sticky top-3 md:fixed md:top-0 inset-x-0 z-50">

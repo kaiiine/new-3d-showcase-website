@@ -16,8 +16,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "3D SHOWCASE WEBSITE",
-  description: "For EPF Projets",
+  title: "EPF Projets - Innovation & Excellence",
+  description: "Junior-Entreprise spécialisée dans le développement web, mobile et l'innovation technologique. Experts en création de solutions digitales sur mesure.",
+  icons: {
+    icon: [
+      {
+        url: "/EPF_Projets_Logo.svg",
+        type: "image/svg+xml",
+      }
+    ],
+    shortcut: "/EPF_Projets_Logo.svg",
+    apple: "/EPF_Projets_Logo.svg",
+  },
 };
 
 export const viewport: Viewport = {
