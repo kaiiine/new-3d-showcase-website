@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "userPrompt",
+      "type": "promptString",
+      "description": "Prompt pour ton agent"
+    }
+  ],
+  "tasks": [
+    {
+      "label": "ai-agent",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "-lc",
+        "${env:HOME}/.local/bin/cli-agent --once \"${input:userPrompt}\" --thread-id 33"
+        
+      ],
+      "options": {
+        "env": {
+          "CLI_AGENT_FILE": "${file}",
+          "CLI_AGENT_DIR": "${fileDirname}",
+          "CLI_AGENT_WS": "${workspaceFolder}"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": false
+      },
+      "problemMatcher": []
+    }
+  ]
+}
