@@ -17,6 +17,13 @@ export default function Main() {
   const [scrollY, setScrollY] = useState(0)
   const isMobile = useMobile()
 
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId)
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
+
   useEffect(() => {
     if (!isMobile) {
       const handleMouseMove = (e: MouseEvent) => {
@@ -140,11 +147,20 @@ export default function Main() {
               transition={{ duration: 0.8, delay: 0.6 }}
               className="flex flex-col w-full max-w-sm gap-3 px-4"
             >
-              <Button size="lg" className="rounded-full bg-accent hover:bg-accent/90 text-base px-6 group w-full">
+              <Button 
+                size="lg" 
+                className="rounded-full bg-accent hover:bg-accent/90 text-base px-6 group w-full"
+                onClick={() => scrollToSection('expertise')}
+              >
                 Découvrir nos services
                 <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </Button>
-              <Button size="lg" variant="outline" className="rounded-full text-base px-6 bg-transparent backdrop-blur-sm w-full">
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="rounded-full text-base px-6 bg-transparent backdrop-blur-sm w-full"
+                onClick={() => scrollToSection('portfolio')}
+              >
                 Voir nos réalisations
               </Button>
             </motion.div>
@@ -200,11 +216,20 @@ export default function Main() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="rounded-full bg-accent hover:bg-accent/90 text-lg px-8 group">
+                <Button 
+                  size="lg" 
+                  className="rounded-full bg-accent hover:bg-accent/90 text-lg px-8 group"
+                  onClick={() => scrollToSection('expertise')}
+                >
                   Découvrir nos services
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
-                <Button size="lg" variant="outline" className="rounded-full text-lg px-8 bg-transparent backdrop-blur-sm">
+                <Button 
+                  size="lg" 
+                  variant="outline" 
+                  className="rounded-full text-lg px-8 bg-transparent backdrop-blur-sm border-border hover:bg-accent/10 hover:border-accent hover:text-accent transition-all"
+                  onClick={() => scrollToSection('portfolio')}
+                >
                   Voir nos réalisations
                 </Button>
               </div>
