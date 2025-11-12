@@ -1,50 +1,44 @@
 "use client"
 import { useRef } from "react"
 import { motion, useInView } from "framer-motion"
-import { Database, Cog, TrendingUp, Languages, Leaf, Smartphone } from "lucide-react"
+import { Database, Cog, TrendingUp, Leaf, Smartphone } from "lucide-react"
 import { useNested } from "@/hooks/useNested"
 import Link from "next/link"
+import { Span } from "next/dist/trace"
 
 const processSteps = [
   {
     icon: Database,
     title: "IT & Data",
-    description: "Solutions technologiques et analyse de données pour optimiser votre activité",
+    description: "Forte de son expérience, EPF Projets vous accompagne dans votre transformation digitale afin de vous aider à créer de la valeur par la réalisation de sites, d'applications et de bases de données.",
     color: "from-[#4F83CC] to-[#15ACCD]",
     href: "",
   },
   {
     icon: Cog,
-    title: "Ingénierie des systèmes",
-    description: "Conception et optimisation de systèmes complexes et innovants",
+    title: "Ingénierie & Systèmes",
+    description: "Nous vous proposons des études sur mesure, adaptées à votre besoin, qu'il s'agisse d'analyse fonctionnelle, de modélisation, de dimensionnement ou encore d'impression 3D.",
     color: "from-[#15ACCD] to-[#09AD42]",
     href: "",
   },
   {
     icon: TrendingUp,
-    title: "Conseil",
-    description: "Accompagnement stratégique pour développer votre entreprise",
+    title: "Conseil & Entrepreneuriat",
+    description: "Grâce à une analyse de vos processus afin d'identifier les pistes d'amélioration, nous vous accompagnons dans vos études de marché, études de faisabilité, business plans, enquêtes de satisfaction ou encore par des visites mystères.",
     color: "from-[#09AD42] to-[#F0CA28]",
     href: "",
   },
   {
-    icon: Languages,
-    title: "Traduction technique",
-    description: "Traduction spécialisée de vos documents techniques et scientifiques",
-    color: "from-[#F0CA28] to-[#CD1E72]",
-    href: "",
-  },
-  {
     icon: Leaf,
-    title: "RSE",
-    description: "Responsabilité Sociétale des Entreprises et développement durable",
+    title: "Ingénierie & RSE",
+    description: "L'ingénierie éco-responsable vous permet de développer votre entreprise en adéquation avec des enjeux sociaux et environnementaux. Nous réalisons des calculs thermiques, aménagements de site mais aussi de l'accompagnement dans votre stratégie RSE.",
     color: "from-[#09AD42] to-[#16698C]",
     href: "",
   },
   {
     icon: Smartphone,
-    title: "Digital et culture",
-    description: "Transformation digitale et innovation culturelle",
+    title: "Digitalisation de la culture",
+    description: "Par ce partenariat de qualité alliant culture et numérique, EPF Projets et l'École du Louvre Junior Conseil s'allient pour vous proposer des plateformes d'archivage, des applications d'aide à la visite, des QR codes et des sites pour le mécénat.",
     color: "from-[#CD1E72] to-[#4F83CC]",
     href: "",
   },
@@ -110,7 +104,25 @@ export default function ProcessSection() {
                           {step.title}
                           <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r from-[#F6C90E] to-[#E91E63] transition-all duration-500 ease-out group-hover:w-full" />
                         </Link>
-                        <p className="leading-relaxed max-w-md text-muted-foreground">{step.description}</p>
+                        <p className="leading-relaxed max-w-md text-muted-foreground">
+                          {step.description}
+                          {index === 4 && (
+                            <>
+                              <span className="block w-32 h-[3px] bg-gradient-to-r from-[#CD1E72] via-[#4F83CC]/70 to-transparent my-5 rounded-full" />
+                              <span className="block text-sm italic">
+                                En partenariat avec{" "}
+                                <a 
+                                  href="https://www.ecoledulouvre.fr/junior-conseil" 
+                                  target="_blank" 
+                                  rel="noopener noreferrer"
+                                  className="font-semibold not-italic bg-gradient-to-r from-[#CD1E72] to-[#4F83CC] bg-clip-text text-transparent hover:opacity-70 transition-opacity underline decoration-[#4F83CC]/30 underline-offset-4"
+                                >
+                                  l'École du Louvre Junior Conseil
+                                </a>
+                              </span>
+                            </>
+                          )}
+                        </p>
                       </div>
                     </div>
                   </motion.div>
