@@ -64,7 +64,7 @@ export default function ContactSection() {
         setNotification(prev => ({ ...prev, show: false }))
       }, 5000)
 
-    } catch (error) {
+    } catch {
       setNotification({
         show: true,
         type: 'error',

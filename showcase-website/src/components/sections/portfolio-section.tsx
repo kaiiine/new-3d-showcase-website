@@ -1,7 +1,7 @@
 "use client"
 
 import { motion, useInView } from "framer-motion"
-import { useEffect, useRef, useState } from "react"
+import { useRef, useState } from "react"
 import { useMobile } from "@/hooks/useMobile"
 import { ExternalLink } from "lucide-react"
 import { project } from "@/types/PortfolioType"
