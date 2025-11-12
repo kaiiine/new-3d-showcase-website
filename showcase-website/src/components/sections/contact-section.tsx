@@ -3,26 +3,21 @@
 import type React from "react"
 
 import { motion, useInView } from "framer-motion"
-import { useRef, useState, useEffect } from "react"
+import { useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Mail, Phone, MapPin, Send } from "lucide-react"
+import { Mail, Phone, MapPin, Send, Download } from "lucide-react"
 
 export default function ContactSection() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
-  const [isMobile, setIsMobile] = useState(false)
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     company: "",
     message: "",
   })
-
-  useEffect(() => {
-    setIsMobile(window.innerWidth < 768)
-  }, [])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -31,52 +26,43 @@ export default function ContactSection() {
   }
 
   return (
-    <section data-snap id="contact" ref={ref} className="relative py-32 pb-0 overflow-hidden">
+    <section data-snap id="contact" ref={ref} className="relative py-20 pb-0 overflow-hidden">
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#4F83CC15_1px,transparent_1px),linear-gradient(to_bottom,#4F83CC15_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
       </div>
-      {!isMobile ? (
-        <>
-          <div className="absolute inset-0 overflow-hidden">
-            <motion.div
-              className="absolute w-32 h-32 bg-primary/20 rounded-full blur-3xl"
-              animate={{
-                x: [0, 30, 0],
-                y: [0, -30, 0],
-              }}
-              transition={{
-                duration: 8,
-                repeat: Number.POSITIVE_INFINITY,
-                ease: "easeInOut",
-              }}
-            />
-            <motion.div
-              className="absolute right-0 bottom-0 w-24 h-24 bg-accent/20 rounded-full blur-3xl"
-              animate={{
-                x: [0, -20, 0],
-                y: [0, 20, 0],
-              }}
-              transition={{
-                duration: 6,
-                repeat: Number.POSITIVE_INFINITY,
-                ease: "easeInOut",
-              }}
-            />
-          </div>
-          
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#E91E63] rounded-full blur-3xl animate-pulse" />
-            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#F6C90E] rounded-full blur-3xl animate-pulse delay-1000" />
-          </div>
-        </>
-      ) : (
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#E91E63] rounded-full blur-3xl" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#F6C90E] rounded-full blur-3xl" />
+      <div className="absolute inset-0 overflow-hidden">
+          <motion.div
+            className="absolute w-32 h-32 bg-primary/20 rounded-full blur-3xl"
+            animate={{
+              x: [0, 30, 0],
+              y: [0, -30, 0],
+            }}
+            transition={{
+              duration: 8,
+              repeat: Number.POSITIVE_INFINITY,
+              ease: "easeInOut",
+            }}
+          />
+          <motion.div
+            className="absolute right-0 bottom-0 w-24 h-24 bg-accent/20 rounded-full blur-3xl"
+            animate={{
+              x: [0, -20, 0],
+              y: [0, 20, 0],
+            }}
+            transition={{
+              duration: 6,
+              repeat: Number.POSITIVE_INFINITY,
+              ease: "easeInOut",
+            }}
+          />
         </div>
-      )}
+        
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#E91E63] rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#F6C90E] rounded-full blur-3xl animate-pulse delay-1000" />
+      </div>
 
-      <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24 pb-24">
+      <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24 pb-10">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -123,7 +109,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <p className="text-muted-foreground text-sm">Téléphone</p>
-                  <p className="text-foreground font-semibold">+33 7 82 55 97 23</p>
+                  <p className="text-foreground font-semibold">+886 9 12 04 50 76</p>
                 </div>
               </motion.div>
 
@@ -141,6 +127,32 @@ export default function ContactSection() {
                   <p className="text-foreground font-semibold">55 Av. du Président Wilson, 94230 Cachan</p>
                 </div>
               </motion.div>
+
+              <motion.a
+                href="/plaquette/plaquette2023.pdf"
+                download="EPF_Projets_Plaquette.pdf"
+                initial={{ opacity: 0, y: 20 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.6, delay: 0.5 }}
+                className="group flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-br from-card/60 to-card/40 backdrop-blur-sm border border-border hover:border-primary/50 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-primary/10 cursor-pointer relative overflow-hidden"
+              >
+                {/* Effet de brillance au survol */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out" />
+                
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#4F83CC] via-[#E91E63] to-[#F6C90E] flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300 relative">
+                  <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-[#4F83CC] via-[#E91E63] to-[#F6C90E] opacity-0 group-hover:opacity-100 blur-md transition-opacity duration-300" />
+                  <Download className="w-6 h-6 text-white relative z-10 group-hover:animate-bounce" />
+                </div>
+                <div className="flex-1">
+                  <p className="text-muted-foreground text-sm group-hover:text-foreground transition-colors">Plaquette</p>
+                  <p className="text-foreground font-semibold group-hover:text-primary transition-colors">Télécharger notre plaquette</p>
+                </div>
+                <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Download className="w-4 h-4 text-primary" />
+                  </div>
+                </div>
+              </motion.a>
             </div>
           </motion.div>
 

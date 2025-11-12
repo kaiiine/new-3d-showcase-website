@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Rubik, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { CookieConsent } from "@/components/CookieConsent";
+import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 
 
 const rubik = Rubik({
@@ -16,8 +18,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "3D SHOWCASE WEBSITE",
-  description: "For EPF Projets",
+  title: "EPF Projets - Innovation & Excellence",
+  description: "Junior-Entreprise spécialisée dans le développement web, mobile et l'innovation technologique. Experts en création de solutions digitales sur mesure.",
+  icons: {
+    icon: [
+      {
+        url: "/EPF_Projets_Logo.svg",
+        type: "image/svg+xml",
+      }
+    ],
+    shortcut: "/EPF_Projets_Logo.svg",
+    apple: "/EPF_Projets_Logo.svg",
+  },
 };
 
 export const viewport: Viewport = {
@@ -35,7 +47,10 @@ export default function RootLayout({
   return (
     <html lang="fr" suppressHydrationWarning>
       <body className={`${rubik.variable} ${geistMono.variable} antialiased font-rubik`}>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          <CookieConsent />
+        </ThemeProvider>
       </body>
     </html>
   );

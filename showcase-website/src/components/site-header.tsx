@@ -31,11 +31,15 @@ export function SiteHeader() {
   
   const [active, setActive] = useState("");
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolling, setIsScrolling] = useState(false);
 
   const scrollToSection = (targetId: string) => {
     const target = document.querySelector(targetId);
     if (!target) return;
+
+    setIsScrolling(true);
     setActive(targetId);
+    
     const lenis = (window as Window & { __lenis?: LenisInstance }).__lenis;
     setIsOpen(false);
     setTimeout(() => {
@@ -64,6 +68,10 @@ export function SiteHeader() {
           target.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       }
+      
+      setTimeout(() => {
+        setIsScrolling(false);
+      }, 1500);
     }, 250);
   };
 
@@ -73,6 +81,9 @@ export function SiteHeader() {
 
     const observer = new IntersectionObserver(
       (entries) => {
+
+        if (isScrolling) return;
+        
         const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if(visible){
           console.log(visible.target.id)
@@ -97,10 +108,10 @@ export function SiteHeader() {
     return () => {
       sections.forEach((sec) => sec && observer.unobserve(sec));
     };
-  }, [observerItems]);
+  }, [observerItems, isScrolling]);
 
   return (
-    <header className="sticky top-3 md:fixed md:top-0 inset-x-0 z-50">
+    <header className="sticky top-3 md:fixed inset-x-0 z-50">
       <div className="mx-auto md:max-w-10/12 max-h-17 px-4 py-3 flex items-center justify-between my-3 backdrop-blur-md supports-[backdrop-filter]:bg-white/70 dark:supports-[backdrop-filter]:bg-stone-500/30 rounded-2xl border border-slate-200/60 dark:border-white/10 shadow-lg shadow-slate-200/50 dark:shadow-none">
         <div className="flex flex-row justify-center items-center gap-3.5">
           <Image src={"/EPF_Projets_Logo.svg"} alt="EPF Projets" width={50} height={50} className="object-cover transition-transform duration-700 group-hover:scale-110" />
