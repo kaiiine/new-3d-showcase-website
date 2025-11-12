@@ -54,14 +54,7 @@ export function CookieConsent() {
     localStorage.setItem("cookie-consent-date", new Date().toISOString())
     setShowBanner(false)
     setShowSettings(false)
-    
-    // Ici vous pouvez initialiser vos services analytics/marketing selon les préférences
-    if (prefs.analytics) {
-      console.log("Analytics activé")
-    }
-    if (prefs.marketing) {
-      console.log("Marketing activé")
-    }
+    window.dispatchEvent(new Event("cookie-updated"))
   }
 
   return (
