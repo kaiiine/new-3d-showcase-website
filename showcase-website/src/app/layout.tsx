@@ -3,7 +3,7 @@ import { Rubik, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { CookieConsent } from "@/components/CookieConsent";
-import { CookieSettingsButton } from "@/components/CookieSettingsButton";
+import { GoogleAnalytic } from "@/components/GoogleAnalytic";
 
 
 const rubik = Rubik({
@@ -49,6 +49,7 @@ export default function RootLayout({
       <body className={`${rubik.variable} ${geistMono.variable} antialiased font-rubik`}>
         <ThemeProvider>
           {children}
+          <GoogleAnalytic /> 
           <CookieConsent />
         </ThemeProvider>
       </body>

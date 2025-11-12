@@ -44,27 +44,19 @@ export function SiteHeader() {
     setIsOpen(false);
     setTimeout(() => {
       if (lenis?.scrollTo) {
-        // Lenis est actif (desktop)
-        console.log('Using Lenis to scroll');
         lenis.scrollTo(target as HTMLElement);
       } else {
-        console.log('Using native scroll');
         const scrollContainer = document.querySelector('.lenis') as HTMLElement;
         if (scrollContainer) {
           const currentScroll = scrollContainer.scrollTop;
           const targetRect = target.getBoundingClientRect();
           const containerRect = scrollContainer.getBoundingClientRect();
-          const targetPosition = currentScroll + targetRect.top - containerRect.top - 80;
-          
-          console.log('Current scroll:', currentScroll);
-          console.log('Target position:', targetPosition);
-          
+          const targetPosition = currentScroll + targetRect.top - containerRect.top - 80;          
           scrollContainer.scrollTo({
             top: targetPosition,
             behavior: 'smooth'
           });
         } else {
-          console.log('Using scrollIntoView');
           target.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       }
@@ -85,9 +77,6 @@ export function SiteHeader() {
         if (isScrolling) return;
         
         const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if(visible){
-          console.log(visible.target.id)
-        }
         if(visible && visible.target.id === "hero"){
           setActive("")
         }
