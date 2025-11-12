@@ -1,28 +1,80 @@
 "use client"
 
 import type React from "react"
-
-import { motion, useInView } from "framer-motion"
+import { formDataInterface } from "@/types/contact"
+import { formatMessage } from "@/types/contact"
+import { motion, useInView, AnimatePresence } from "framer-motion"
 import { useRef, useState } from "react"
+import { createPortal } from "react-dom"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Mail, Phone, MapPin, Send, Download } from "lucide-react"
+import { Mail, Phone, MapPin, Send, Download, CheckCircle2, XCircle } from "lucide-react"
 
 export default function ContactSection() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
-  const [formData, setFormData] = useState({
+  
+  const [notification, setNotification] = useState<{
+    show: boolean
+    type: 'success' | 'error'
+    message: string
+  }>({ show: true, type: 'success', message: '' })
+  
+  const [formData, setFormData] = useState<formDataInterface>({
     name: "",
     email: "",
+    phone: "No phone yet",
     company: "",
     message: "",
   })
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    console.log("[v0] Form submitted:", formData)
-    // lier l'api pour envoyer le form
+    
+    try {
+      const payload = { data: formatMessage(formData) }
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/send-email`, {
+        method: 'POST',
+        headers: {
+          "Content-Type": 'application/json',
+        },
+        body: JSON.stringify(payload)
+      })
+
+      if(!response.ok){
+        throw new Error(`Erreur Http: ${response.status}`)
+      }
+
+      setNotification({
+        show: true,
+        type: 'success',
+        message: '✨ Message envoyé avec succès ! Nous vous recontacterons bientôt.'
+      })
+  
+      setFormData({
+        name: "",
+        email: "",
+        phone: "No phone yet",
+        company: "",
+        message: "",
+      })
+
+      setTimeout(() => {
+        setNotification(prev => ({ ...prev, show: false }))
+      }, 5000)
+
+    } catch (error) {
+      setNotification({
+        show: true,
+        type: 'error',
+        message: 'Une erreur est survenue. Veuillez réessayer ou nous contacter directement.'
+      })
+ 
+      setTimeout(() => {
+        setNotification(prev => ({ ...prev, show: false }))
+      }, 5000)
+    }
   }
 
   return (
@@ -235,6 +287,85 @@ export default function ContactSection() {
           </motion.div>
         </div>
       </div>
+
+      {/* Notification pour prévenir de si l'envoi a fonctionné */}
+      {typeof window !== 'undefined' && createPortal(
+        <AnimatePresence>
+          {notification.show && (
+            <motion.div
+              initial={{ opacity: 0, y: 50, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 20, scale: 0.95 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              className="fixed bottom-4 left-4 right-4 md:bottom-8 md:left-auto md:right-8 z-50 max-w-md md:mx-0 mx-auto"
+            >
+              <div
+                className={`relative overflow-hidden rounded-3xl backdrop-blur-2xl border-2 shadow-2xl ${
+                  notification.type === 'success'
+                    ? 'bg-gradient-to-br from-[#4F83CC]/95 to-[#4F83CC]/85 border-[#4F83CC]/30 shadow-[#4F83CC]/20'
+                    : 'bg-gradient-to-br from-[#E91E63]/95 to-[#E91E63]/85 border-[#E91E63]/30 shadow-[#E91E63]/20'
+                }`}
+              >
+                <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-3xl" />
+                <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/10 rounded-full blur-2xl" />
+
+                <div className="relative p-6 flex items-start gap-4">
+                  <motion.div
+                    initial={{ scale: 0, rotate: -180 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
+                    className="flex-shrink-0"
+                  >
+                    {notification.type === 'success' ? (
+                      <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center backdrop-blur-sm">
+                        <CheckCircle2 className="w-7 h-7 text-white" />
+                      </div>
+                    ) : (
+                      <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center backdrop-blur-sm">
+                        <XCircle className="w-7 h-7 text-white" />
+                      </div>
+                    )}
+                  </motion.div>
+
+                  <div className="flex-1">
+                    <motion.h4
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.1 }}
+                      className="font-bold text-white text-lg mb-1"
+                    >
+                      {notification.type === 'success' ? 'Message envoyé !' : 'Erreur d\'envoi'}
+                    </motion.h4>
+                    <motion.p
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.2 }}
+                      className="text-white/90 text-sm leading-relaxed"
+                    >
+                      {notification.message}
+                    </motion.p>
+                  </div>
+
+                  <button
+                    onClick={() => setNotification(prev => ({ ...prev, show: false }))}
+                    className="flex-shrink-0 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors backdrop-blur-sm"
+                  >
+                    <XCircle className="w-4 h-4 text-white" />
+                  </button>
+                </div>
+
+                <motion.div
+                  initial={{ scaleX: 1 }}
+                  animate={{ scaleX: 0 }}
+                  transition={{ duration: 5, ease: "linear" }}
+                  className="absolute bottom-0 left-0 right-0 h-1 bg-white/30 origin-left"
+                />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </section>
   )
 }
