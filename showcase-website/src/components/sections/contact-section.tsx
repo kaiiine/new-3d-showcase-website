@@ -19,7 +19,7 @@ export default function ContactSection() {
     show: boolean
     type: 'success' | 'error'
     message: string
-  }>({ show: true, type: 'success', message: '' })
+  }>({ show: false, type: 'success', message: '' })
   
   const [formData, setFormData] = useState<formDataInterface>({
     name: "",
