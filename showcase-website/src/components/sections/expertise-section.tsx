@@ -4,7 +4,6 @@ import { motion, useInView } from "framer-motion"
 import { Database, Cog, TrendingUp, Leaf, Smartphone } from "lucide-react"
 import { useNested } from "@/hooks/useNested"
 import Link from "next/link"
-import { Span } from "next/dist/trace"
 
 const processSteps = [
   {
@@ -117,7 +116,7 @@ export default function ProcessSection() {
                                   rel="noopener noreferrer"
                                   className="font-semibold not-italic bg-gradient-to-r from-[#CD1E72] to-[#4F83CC] bg-clip-text text-transparent hover:opacity-70 transition-opacity underline decoration-[#4F83CC]/30 underline-offset-4"
                                 >
-                                  l'École du Louvre Junior Conseil
+                                  l&apos;École du Louvre Junior Conseil
                                 </a>
                               </span>
                             </>
