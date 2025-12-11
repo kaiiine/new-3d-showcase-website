@@ -1,7 +1,7 @@
 "use client"
 
 import { motion, useInView } from "framer-motion"
-import { useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Handshake, Target, Lightbulb, TrendingUp } from "lucide-react"
 import Image from "next/image"
 
@@ -31,41 +31,55 @@ const benefits = [
 export default function PartnershipSection() {
   const sectionRef = useRef<HTMLDivElement>(null)
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" })
+  const [isMobile, setIsMobile] = useState(false)
+  
+    useEffect(() => {
+      setIsMobile(window.innerWidth < 768)
+    }, [])
 
   return (
-    <section data-snap id="partnership" ref={sectionRef} className="relative md:h-screen overflow-hidden flex items-center" >
+    <section data-snap id="partnership" ref={sectionRef} className="relative lg:h-screen overflow-hidden flex items-center" >
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#4F83CC15_1px,transparent_1px),linear-gradient(to_bottom,#4F83CC15_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
       </div>
-      <div className="absolute inset-0 overflow-hidden">
-        <motion.div
-          className="absolute top-1/4 -left-1/4 w-96 h-96 bg-[#15ACCD]/10 rounded-full blur-3xl"
-          animate={{
-            x: [0, 100, 0],
-            y: [0, 50, 0],
-            scale: [1, 1.2, 1],
-          }}
-          transition={{
-            duration: 20,
-            repeat: Number.POSITIVE_INFINITY,
-            ease: "easeInOut",
-          }}
-        />
-        <motion.div
-          className="absolute bottom-1/4 -right-1/4 w-96 h-96 bg-[#CD1E72]/10 rounded-full blur-3xl"
-          animate={{
-            x: [0, -100, 0],
-            y: [0, -50, 0],
-            scale: [1.2, 1, 1.2],
-          }}
-          transition={{
-            duration: 20,
-            repeat: Number.POSITIVE_INFINITY,
-            ease: "easeInOut",
-            delay: 2,
-          }}
-        />
-      </div>
+      {!isMobile ? (
+        <>
+          <div className="absolute inset-0 overflow-hidden">
+            <motion.div
+              className="absolute top-1/4 -left-1/4 w-96 h-96 bg-[#15ACCD]/10 rounded-full blur-3xl"
+              animate={{
+                x: [0, 100, 0],
+                y: [0, 50, 0],
+                scale: [1, 1.2, 1],
+              }}
+              transition={{
+                duration: 20,
+                repeat: Number.POSITIVE_INFINITY,
+                ease: "easeInOut",
+              }}
+            />
+            <motion.div
+              className="absolute bottom-1/4 -right-1/4 w-96 h-96 bg-[#CD1E72]/10 rounded-full blur-3xl"
+              animate={{
+                x: [0, -100, 0],
+                y: [0, -50, 0],
+                scale: [1.2, 1, 1.2],
+              }}
+              transition={{
+                duration: 20,
+                repeat: Number.POSITIVE_INFINITY,
+                ease: "easeInOut",
+                delay: 2,
+              }}
+            />
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="absolute top-1/4 -left-1/4 w-96 h-96 bg-[#15ACCD]/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-1/4 -right-1/4 w-96 h-96 bg-[#CD1E72]/10 rounded-full blur-3xl" />
+        </>
+      )}
 
       <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24 h-full flex flex-col justify-center pt-24 md:pt-32 pb-16">
         <motion.div

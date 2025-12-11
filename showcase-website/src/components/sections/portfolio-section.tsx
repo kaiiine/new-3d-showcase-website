@@ -2,6 +2,7 @@
 
 import { motion, useInView } from "framer-motion"
 import { useRef, useState } from "react"
+import { useMobile } from "@/hooks/useMobile"
 import { ExternalLink } from "lucide-react"
 import { project } from "@/types/PortfolioType"
 import Image from "next/image"
@@ -11,16 +12,18 @@ export default function PortfolioSection() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+  const viewPort = (useMobile() === false ? 0.35 : 0.18 )
+
 
   return (
     <motion.section 
       id="portfolio"
       data-snap 
       ref={ref} 
-      className="relative md:min-h-screen pt-24 md:pt-32 pb-16 md:pb-20 flex items-center bg-background overflow-hidden"
+      className="relative lg:min-h-screen pt-24 md:pt-32 pb-16 md:pb-20 flex items-center bg-background overflow-hidden"
       initial="initial"
       whileInView="show"
-      viewport={{once:true, amount:0.35}}
+      viewport={{once:true, amount: viewPort}}
     >
 
           <motion.div

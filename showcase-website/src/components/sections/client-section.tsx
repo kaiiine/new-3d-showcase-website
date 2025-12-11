@@ -11,35 +11,35 @@ const testimonials = [
     name: "Hamza",
     role: "Fondateur",
     company: "BMH Color",
-    image: "/edljc.png",
+    image: "/logoPartner/edljc.png",
     text: "Une équipe exceptionnelle qui a su comprendre nos besoins et livrer des résultats au-delà de nos attentes. Leur expertise technique et leur professionnalisme sont remarquables.",
   },
   {
     name: "Thomas Dubois",
     role: "CEO",
     company: "Quantum Dynamics",
-    image: "/edljc.png",
+    image: "/logoPartner/edljc.png",
     text: "EPF Projets nous a accompagnés dans notre transformation digitale avec brio. Leur approche méthodique et leur capacité d'innovation ont été déterminantes pour notre succès.",
   },
   {
     name: "Marie Lefevre",
     role: "Responsable Innovation",
     company: "GreenFlow Energy",
-    image: "/edljc.png",
+    image: "/logoPartner/edljc.png",
     text: "Un partenariat exceptionnel ! L'équipe est réactive, créative et toujours à l'écoute. Nous avons enfin trouvé un prestataire de confiance pour nos projets stratégiques.",
   },
   {
     name: "Alexandre Bernard",
     role: "Directeur des Opérations",
     company: "DataSphere Analytics",
-    image: "/edljc.png",
+    image: "/logoPartner/edljc.png",
     text: "La qualité du travail fourni et le respect des délais sont impressionnants. EPF Projets combine parfaitement expertise technique et compréhension business.",
   },
   {
     name: "Camille Rousseau",
     role: "CTO",
     company: "Nexus Innovation",
-    image: "/edljc.png",
+    image: "/logoPartner/edljc.png",
     text: "Leur approche pluridisciplinaire nous a permis d'aborder nos challenges sous un angle nouveau. Une collaboration enrichissante qui a dépassé toutes nos attentes.",
   },
 ]
@@ -79,6 +79,11 @@ export default function TestimonialsWithClientsSection() {
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" })
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < 768)
+  }, [])
 
   const nextTestimonial = () => {
     setCurrentIndex((prev) => (prev + 1) % testimonials.length)
@@ -101,22 +106,31 @@ export default function TestimonialsWithClientsSection() {
       data-snap
       id="client"
       ref={sectionRef}
-      className="relative min-h-screen overflow-hidden flex items-center justify-center py-24 md:py-32"
+      className="relative min-h-screen overflow-hidden flex items-center justify-center py-24 lg:py-32"
     >
       <div className="absolute inset-0 bg-gradient-to-br from-background via-accent/5 to-background">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />
       </div>
 
-      <motion.div
-        className="absolute top-1/4 left-10 w-72 h-72 bg-[#CD1E72]/10 rounded-full blur-3xl"
-        animate={{ scale: [1, 1.2, 1], x: [0, 50, 0], y: [0, 30, 0] }}
-        transition={{ duration: 15, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="absolute bottom-1/4 right-10 w-72 h-72 bg-[#15ACCD]/10 rounded-full blur-3xl"
-        animate={{ scale: [1.2, 1, 1.2], x: [0, -50, 0], y: [0, -30, 0] }}
-        transition={{ duration: 15, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut", delay: 2 }}
-      />
+      {!isMobile ? (
+        <>
+          <motion.div
+            className="absolute top-1/4 left-10 w-72 h-72 bg-[#CD1E72]/10 rounded-full blur-3xl"
+            animate={{ scale: [1, 1.2, 1], x: [0, 50, 0], y: [0, 30, 0] }}
+            transition={{ duration: 15, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
+          />
+          <motion.div
+            className="absolute bottom-1/4 right-10 w-72 h-72 bg-[#15ACCD]/10 rounded-full blur-3xl"
+            animate={{ scale: [1.2, 1, 1.2], x: [0, -50, 0], y: [0, -30, 0] }}
+            transition={{ duration: 15, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut", delay: 2 }}
+          />
+        </>
+      ) : (
+        <>
+          <div className="absolute top-1/4 left-10 w-72 h-72 bg-[#CD1E72]/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-1/4 right-10 w-72 h-72 bg-[#15ACCD]/10 rounded-full blur-3xl" />
+        </>
+      )}
 
       <div 
         className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24 flex flex-col h-full"

@@ -1,32 +1,84 @@
 "use client"
 
 import type React from "react"
-
-import { motion, useInView } from "framer-motion"
+import { formDataInterface } from "@/types/contact"
+import { formatMessage } from "@/types/contact"
+import { motion, useInView, AnimatePresence } from "framer-motion"
 import { useRef, useState } from "react"
+import { createPortal } from "react-dom"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Mail, Phone, MapPin, Send } from "lucide-react"
+import { Mail, Phone, MapPin, Send, Download, CheckCircle2, XCircle } from "lucide-react"
 
 export default function ContactSection() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
-  const [formData, setFormData] = useState({
+  
+  const [notification, setNotification] = useState<{
+    show: boolean
+    type: 'success' | 'error'
+    message: string
+  }>({ show: false, type: 'success', message: '' })
+  
+  const [formData, setFormData] = useState<formDataInterface>({
     name: "",
     email: "",
+    phone: "No phone yet",
     company: "",
     message: "",
   })
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    console.log("[v0] Form submitted:", formData)
-    // lier l'api pour envoyer le form
+    
+    try {
+      const payload = { data: formatMessage(formData) }
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/send-email`, {
+        method: 'POST',
+        headers: {
+          "Content-Type": 'application/json',
+        },
+        body: JSON.stringify(payload)
+      })
+
+      if(!response.ok){
+        throw new Error(`Erreur Http: ${response.status}`)
+      }
+
+      setNotification({
+        show: true,
+        type: 'success',
+        message: '✨ Message envoyé avec succès ! Nous vous recontacterons bientôt.'
+      })
+  
+      setFormData({
+        name: "",
+        email: "",
+        phone: "No phone yet",
+        company: "",
+        message: "",
+      })
+
+      setTimeout(() => {
+        setNotification(prev => ({ ...prev, show: false }))
+      }, 5000)
+
+    } catch {
+      setNotification({
+        show: true,
+        type: 'error',
+        message: 'Une erreur est survenue. Veuillez réessayer ou nous contacter directement.'
+      })
+ 
+      setTimeout(() => {
+        setNotification(prev => ({ ...prev, show: false }))
+      }, 5000)
+    }
   }
 
   return (
-    <section data-snap id="contact" ref={ref} className="relative py-32 pb-0 overflow-hidden">
+    <section data-snap id="contact" ref={ref} className="relative py-20 pb-0 overflow-hidden">
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#4F83CC15_1px,transparent_1px),linear-gradient(to_bottom,#4F83CC15_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
       </div>
@@ -62,7 +114,7 @@ export default function ContactSection() {
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#F6C90E] rounded-full blur-3xl animate-pulse delay-1000" />
       </div>
 
-      <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24 pb-24">
+      <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24 pb-10">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -109,7 +161,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <p className="text-muted-foreground text-sm">Téléphone</p>
-                  <p className="text-foreground font-semibold">+33 7 82 55 97 23</p>
+                  <p className="text-foreground font-semibold">+886 9 12 04 50 76</p>
                 </div>
               </motion.div>
 
@@ -127,6 +179,32 @@ export default function ContactSection() {
                   <p className="text-foreground font-semibold">55 Av. du Président Wilson, 94230 Cachan</p>
                 </div>
               </motion.div>
+
+              <motion.a
+                href="/plaquette/plaquette2023.pdf"
+                download="EPF_Projets_Plaquette.pdf"
+                initial={{ opacity: 0, y: 20 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.6, delay: 0.5 }}
+                className="group flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-br from-card/60 to-card/40 backdrop-blur-sm border border-border hover:border-primary/50 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-primary/10 cursor-pointer relative overflow-hidden"
+              >
+                {/* Effet de brillance au survol */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out" />
+                
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#4F83CC] via-[#E91E63] to-[#F6C90E] flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300 relative">
+                  <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-[#4F83CC] via-[#E91E63] to-[#F6C90E] opacity-0 group-hover:opacity-100 blur-md transition-opacity duration-300" />
+                  <Download className="w-6 h-6 text-white relative z-10 group-hover:animate-bounce" />
+                </div>
+                <div className="flex-1">
+                  <p className="text-muted-foreground text-sm group-hover:text-foreground transition-colors">Plaquette</p>
+                  <p className="text-foreground font-semibold group-hover:text-primary transition-colors">Télécharger notre plaquette</p>
+                </div>
+                <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Download className="w-4 h-4 text-primary" />
+                  </div>
+                </div>
+              </motion.a>
             </div>
           </motion.div>
 
@@ -209,6 +287,85 @@ export default function ContactSection() {
           </motion.div>
         </div>
       </div>
+
+      {/* Notification pour prévenir de si l'envoi a fonctionné */}
+      {typeof window !== 'undefined' && createPortal(
+        <AnimatePresence>
+          {notification.show && (
+            <motion.div
+              initial={{ opacity: 0, y: 50, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 20, scale: 0.95 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              className="fixed bottom-4 left-4 right-4 md:bottom-8 md:left-auto md:right-8 z-50 max-w-md md:mx-0 mx-auto"
+            >
+              <div
+                className={`relative overflow-hidden rounded-3xl backdrop-blur-2xl border-2 shadow-2xl ${
+                  notification.type === 'success'
+                    ? 'bg-gradient-to-br from-[#4F83CC]/95 to-[#4F83CC]/85 border-[#4F83CC]/30 shadow-[#4F83CC]/20'
+                    : 'bg-gradient-to-br from-[#E91E63]/95 to-[#E91E63]/85 border-[#E91E63]/30 shadow-[#E91E63]/20'
+                }`}
+              >
+                <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-3xl" />
+                <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/10 rounded-full blur-2xl" />
+
+                <div className="relative p-6 flex items-start gap-4">
+                  <motion.div
+                    initial={{ scale: 0, rotate: -180 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
+                    className="flex-shrink-0"
+                  >
+                    {notification.type === 'success' ? (
+                      <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center backdrop-blur-sm">
+                        <CheckCircle2 className="w-7 h-7 text-white" />
+                      </div>
+                    ) : (
+                      <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center backdrop-blur-sm">
+                        <XCircle className="w-7 h-7 text-white" />
+                      </div>
+                    )}
+                  </motion.div>
+
+                  <div className="flex-1">
+                    <motion.h4
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.1 }}
+                      className="font-bold text-white text-lg mb-1"
+                    >
+                      {notification.type === 'success' ? 'Message envoyé !' : 'Erreur d\'envoi'}
+                    </motion.h4>
+                    <motion.p
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.2 }}
+                      className="text-white/90 text-sm leading-relaxed"
+                    >
+                      {notification.message}
+                    </motion.p>
+                  </div>
+
+                  <button
+                    onClick={() => setNotification(prev => ({ ...prev, show: false }))}
+                    className="flex-shrink-0 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors backdrop-blur-sm"
+                  >
+                    <XCircle className="w-4 h-4 text-white" />
+                  </button>
+                </div>
+
+                <motion.div
+                  initial={{ scaleX: 1 }}
+                  animate={{ scaleX: 0 }}
+                  transition={{ duration: 5, ease: "linear" }}
+                  className="absolute bottom-0 left-0 right-0 h-1 bg-white/30 origin-left"
+                />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </section>
   )
 }

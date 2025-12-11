@@ -57,14 +57,14 @@ export default function PortfolioClient({ params }: { params: { slug: string } }
   }
 
   return (
-    <main className="relative h-screen overflow-hidden">
-      <div ref={scrollContainerRef} className="relative h-screen overflow-hidden lenis lenis-smooth">
+    <main className="relative h-screen md:overflow-hidden">
+      <div ref={scrollContainerRef} className="relative h-[100dvh] md:h-screen md:overflow-hidden lenis lenis-smooth">
         <div id="lenis-content" className="min-h-screen bg-background">
       <motion.section
         ref={heroRef}
         data-snap
         style={{ opacity, scale }}
-        className="relative h-screen flex items-center justify-center overflow-hidden"
+        className="relative min-h-screen md:h-screen flex items-center justify-center overflow-hidden"
       >
         <div className="absolute inset-0 z-0">
           <Image src={project.image || "/placeholder.svg"} alt={project.title} fill className="object-cover" priority />
@@ -139,7 +139,7 @@ export default function PortfolioClient({ params }: { params: { slug: string } }
         </div>
       </motion.section>
 
-      <section data-snap className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section data-snap className="relative min-h-screen md:h-screen flex items-center justify-center md:overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-20 left-10 w-96 h-96 bg-[#E91E63] rounded-full blur-3xl" />
           <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#F6C90E] rounded-full blur-3xl" />
@@ -153,7 +153,7 @@ export default function PortfolioClient({ params }: { params: { slug: string } }
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-8">Technologies utilisées</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-8 mt-16 md:mt-0">Technologies utilisées</h2>
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -268,7 +268,7 @@ export default function PortfolioClient({ params }: { params: { slug: string } }
         </div>
       </section>
 
-      <section data-snap className="relative h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-background via-accent/5 to-background">
+      <section data-snap className="relative min-h-screen md:h-screen flex items-center justify-center md:overflow-hidden bg-gradient-to-br from-background via-accent/5 to-background">
         <motion.div
           initial={{ opacity: 0.6 }}
           whileInView={{ 
@@ -287,7 +287,7 @@ export default function PortfolioClient({ params }: { params: { slug: string } }
             transition={{ duration: 0.8 }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Galerie du projet</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 mt-16 md:mt-0">Galerie du projet</h2>
             <p className="text-lg text-muted-foreground mb-8">Découvrez le projet en images</p>
           </motion.div>
 
@@ -319,7 +319,7 @@ export default function PortfolioClient({ params }: { params: { slug: string } }
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="max-w-4xl mx-auto text-center mt-16"
+              className="max-w-4xl mx-auto text-center mt-16 mb-16 md-mb-0"
             >
               <div className="mb-6">
                 <svg className="w-12 h-12 mx-auto text-accent opacity-50" fill="currentColor" viewBox="0 0 24 24">
@@ -340,7 +340,7 @@ export default function PortfolioClient({ params }: { params: { slug: string } }
         </div>
       </section>
 
-      <section data-snap className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section data-snap className="relative min-h-screen md:h-screen flex items-center justify-center md:overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#4F83CC] via-[#E91E63] to-[#F6C90E] opacity-90" />
 
         <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24">
