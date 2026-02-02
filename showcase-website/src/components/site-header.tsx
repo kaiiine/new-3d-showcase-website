@@ -100,16 +100,16 @@ export function SiteHeader() {
   }, [observerItems, isScrolling]);
 
   return (
-    <header className="sticky top-3 md:fixed inset-x-0 z-50">
-      <div className="mx-auto md:max-w-10/12 max-h-17 px-4 py-3 flex items-center justify-between my-3 backdrop-blur-md supports-[backdrop-filter]:bg-white/70 dark:supports-[backdrop-filter]:bg-stone-500/30 rounded-2xl border border-slate-200/60 dark:border-white/10 shadow-lg shadow-slate-200/50 dark:shadow-none">
-        <div className="flex flex-row justify-center items-center gap-3.5">
-          <Image src={"/EPF_Projets_Logo.svg"} alt="EPF Projets" width={50} height={50} className="object-cover transition-transform duration-700 group-hover:scale-110" />
-          <Link href="/" className="font-semibold tracking-tight">EPF Projets</Link>
+    <header className="sticky top-2 md:fixed inset-x-0 z-50">
+      <div className="mx-auto md:max-w-11/12 px-3 md:px-4 py-2 flex items-center max-h-17 justify-between my-2 backdrop-blur-md supports-[backdrop-filter]:bg-white/70 dark:supports-[backdrop-filter]:bg-stone-500/30 rounded-xl border border-slate-200/60 dark:border-white/10 shadow-lg shadow-slate-200/50 dark:shadow-none">
+        <div className="flex flex-row justify-center items-center gap-2.5">
+          <Image src="/EPF_Projets_Logo.svg" alt="EPF Projets" width={42} height={42} className="object-cover transition-transform duration-700 group-hover:scale-110" />
+          <Link href="/" className="font-semibold tracking-tight text-sm md:text-base">EPF Projets</Link>
         </div>
         <LayoutGroup>
-          <nav className="relative hidden lg:flex gap-6 text-sm">
+          <nav className="relative hidden lg:flex gap-4 text-xs xl:text-sm">
             {navItems.map((item) => (
-              <motion.button layout key={item.id} data-id={item.id} className={`relative px-4 py-2 opacity-80 hover:opacity-100 transition-opacity cursor-pointer ${active === item.id ? "scale-110" : ""}`} onClick={() => scrollToSection(item.id)}>
+              <motion.button layout key={item.id} data-id={item.id} className={`relative px-3 py-1.5 opacity-80 hover:opacity-100 transition-opacity cursor-pointer ${active === item.id ? "scale-105" : ""}`} onClick={() => scrollToSection(item.id)}>
                 
               {active === item.id && (
                 <motion.span layoutId="activeLink" className="absolute inset-0 rounded-xl bg-white/5 dark:bg-white/10 border border-[#15ACCD]/40 dark:border-[#15ACCD]/50" animate={{textShadow: active ? "0 0 15px rgba(255,255,255,0.5)" : "0 0 0px rgba(0,0,0,0)"}} transition={{ type: "spring", stiffness: 220, damping: 26, mass: 0.9}}/>
@@ -123,7 +123,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <ModeToggle />
-          <Button asChild className="hidden lg:inline-flex">
+          <Button asChild className="hidden lg:inline-flex text-xs xl:text-sm h-8 px-3">
             <a href="#contact" onClick={(e) => {e.preventDefault(); scrollToSection('#contact')}}>
               Obtenir un devis
             </a>

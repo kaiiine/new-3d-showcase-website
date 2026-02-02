@@ -45,9 +45,9 @@ export default function AboutSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center mb-12 md:mb-16 space-y-3 md:space-y-4"
+          className="text-center mb-10 md:mb-14 space-y-2.5 md:space-y-3.5"
         >
-          <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-6 md:mb-8 bg-gradient-to-br from-foreground via-foreground to-foreground/70 bg-clip-text text-transparent px-4">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold mb-5 md:mb-6 bg-gradient-to-br from-foreground via-foreground to-foreground/70 bg-clip-text text-transparent px-4">
             Faisons connaissance
           </h2>
 
@@ -58,11 +58,11 @@ export default function AboutSection() {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="max-w-4xl mx-auto px-4"
           >
-            <p className="text-base md:text-lg lg:text-xl text-muted-foreground leading-relaxed mb-4 md:mb-6">
+            <p className="text-sm md:text-base lg:text-lg text-muted-foreground leading-relaxed mb-3 md:mb-5">
               Nous sommes <span className="font-bold text-primary">EPF Projets</span>, la Junior-Entreprise de l&apos;EPF
               École d&apos;Ingénieur.e.s à Cachan.
             </p>
-            <p className="text-sm md:text-base lg:text-lg text-muted-foreground/80 leading-relaxed">
+            <p className="text-xs md:text-sm lg:text-base text-muted-foreground/80 leading-relaxed">
               Depuis <span className="font-semibold text-foreground">2006</span>, nous réalisons des missions dans
               divers domaines. Le conseil d&apos;administration, composé d&apos;élèves en master, œuvre avec les membres pour
               votre satisfaction.
@@ -83,32 +83,32 @@ export default function AboutSection() {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-5xl mx-auto"
         >
-          <div className="text-center p-6 rounded-2xl bg-gradient-to-br from-primary/5 to-transparent border border-primary/10 hover:border-primary/30 transition-all duration-300 group">
-            <div className="text-3xl md:text-4xl font-bold text-primary mb-2 group-hover:scale-110 transition-transform duration-300">
+          <div className="text-center p-5 md:p-6 rounded-2xl bg-gradient-to-br from-primary/5 to-transparent border border-primary/10 hover:border-primary/30 transition-all duration-300 group">
+            <div className="text-2xl md:text-3xl lg:text-4xl font-bold text-primary mb-1.5 group-hover:scale-110 transition-transform duration-300">
               18+
             </div>
-            <div className="text-xs md:text-sm text-muted-foreground">Années d&apos;expérience</div>
+            <div className="text-[10px] md:text-xs text-muted-foreground">Années d&apos;expérience</div>
           </div>
 
-          <div className="text-center p-4 md:p-6 rounded-2xl bg-gradient-to-br from-accent/5 to-transparent border border-accent/10 hover:border-accent/30 transition-all duration-300 group">
-            <div className="text-2xl md:text-3xl lg:text-4xl font-bold text-accent mb-2 group-hover:scale-110 transition-transform duration-300">
+          <div className="text-center p-4 md:p-5 rounded-2xl bg-gradient-to-br from-accent/5 to-transparent border border-accent/10 hover:border-accent/30 transition-all duration-300 group">
+            <div className="text-2xl md:text-3xl font-bold text-accent mb-1.5 group-hover:scale-110 transition-transform duration-300">
               50+
             </div>
-            <div className="text-xs md:text-sm text-muted-foreground">Membres actifs</div>
+            <div className="text-[10px] md:text-xs text-muted-foreground">Membres actifs</div>
           </div>
 
-          <div className="text-center p-4 md:p-6 rounded-2xl bg-gradient-to-br from-secondary/5 to-transparent border border-secondary/10 hover:border-secondary/30 transition-all duration-300 group">
-            <div className="text-2xl md:text-3xl lg:text-4xl font-bold text-[#4CAF50] mb-2 group-hover:scale-110 transition-transform duration-300">
+          <div className="text-center p-4 md:p-5 rounded-2xl bg-gradient-to-br from-secondary/5 to-transparent border border-secondary/10 hover:border-secondary/30 transition-all duration-300 group">
+            <div className="text-2xl md:text-3xl font-bold text-[#4CAF50] mb-1.5 group-hover:scale-110 transition-transform duration-300">
               15+
             </div>
-            <div className="text-xs md:text-sm text-muted-foreground">Domaines d&apos;expertise</div>
+            <div className="text-[10px] md:text-xs text-muted-foreground">Domaines d&apos;expertise</div>
           </div>
 
-          <div className="text-center p-4 md:p-6 rounded-2xl bg-gradient-to-br from-primary/5 to-transparent border border-primary/10 hover:border-primary/30 transition-all duration-300 group">
-            <div className="text-2xl md:text-3xl lg:text-4xl font-bold text-primary mb-2 group-hover:scale-110 transition-transform duration-300">
+          <div className="text-center p-4 md:p-5 rounded-2xl bg-gradient-to-br from-primary/5 to-transparent border border-primary/10 hover:border-primary/30 transition-all duration-300 group">
+            <div className="text-2xl md:text-3xl font-bold text-primary mb-1.5 group-hover:scale-110 transition-transform duration-300">
               98%
             </div>
-            <div className="text-xs md:text-sm text-muted-foreground">Taux de satisfaction</div>
+            <div className="text-[10px] md:text-xs text-muted-foreground">Taux de satisfaction</div>
           </div>
         </motion.div>
 
