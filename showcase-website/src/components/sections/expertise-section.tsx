@@ -78,7 +78,7 @@ export default function ProcessSection() {
         <div className="relative">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1 h-full bg-gradient-to-b from-[#4F83CC] via-[#E91E63] to-[#F6C90E] hidden lg:block" />
 
-          <div className="space-y-12 md:space-y-16 lg:space-y-20">
+          <div className="space-y-16 md:space-y-20 lg:space-y-24">
             {processSteps.map((step, index) => {
               const StepCard = ({ className = "" }: { className?: string }) => {
                 const cardRef = useRef<HTMLDivElement>(null)
@@ -92,18 +92,18 @@ export default function ProcessSection() {
                     transition={{ duration: 0.8 }}
                     className={className}
                   >
-                    <div className={`inline-block p-5 md:p-6 lg:p-7 rounded-2xl md:rounded-3xl bg-card/50 backdrop-blur-sm border border-border hover:border-border/80 transition-all duration-300`}>
+                    <div className={`inline-block p-6 md:p-7 lg:p-8 rounded-2xl md:rounded-3xl bg-card/50 backdrop-blur-sm border border-border`}>
                       <div className="space-y-3 md:space-y-4">
-                        <div className={`w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 mx-auto lg:mx-0 rounded-xl md:rounded-2xl bg-gradient-to-br ${step.color} p-0.5`}>
+                        <div className={`w-14 h-14 md:w-16 md:h-16 mx-auto lg:mx-0 rounded-xl md:rounded-2xl bg-gradient-to-br ${step.color} p-0.5`}>
                           <div className="w-full h-full rounded-xl md:rounded-2xl bg-background flex items-center justify-center">
-                            <step.icon className="w-5 h-5 md:w-6 md:h-6 lg:w-8 lg:h-8 text-foreground" />
+                            <step.icon className="w-6 h-6 md:w-8 md:h-8 text-foreground" />
                           </div>
                         </div>
-                        <Link href={{pathname: step.href}} className="text-lg md:text-xl lg:text-2xl font-bold relative inline-block group text-foreground">
+                        <Link href={{pathname: step.href}} className="text-xl md:text-2xl lg:text-3xl font-bold relative inline-block group text-foreground">
                           {step.title}
                           <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r from-[#F6C90E] to-[#E91E63] transition-all duration-500 ease-out group-hover:w-full" />
                         </Link>
-                        <p className="text-xs md:text-sm lg:text-base leading-relaxed max-w-md text-muted-foreground">
+                        <p className="text-sm md:text-base leading-relaxed max-w-md text-muted-foreground">
                           {step.description}
                           {index === 4 && (
                             <>
@@ -136,16 +136,16 @@ export default function ProcessSection() {
                   }`}
                 >
                   <div className="relative flex-shrink-0 lg:hidden">
-                    <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-card backdrop-blur-sm border-2 border-border flex items-center justify-center shadow-lg">
-                      <span className="text-xl md:text-2xl font-bold text-foreground">{index + 1}</span>
+                    <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-card backdrop-blur-sm border-2 border-border flex items-center justify-center shadow-lg">
+                      <span className="text-2xl md:text-3xl font-bold text-foreground">{index + 1}</span>
                     </div>
                   </div>
 
                   <StepCard className="flex-1 text-center lg:text-left" />
 
                   <div className="relative flex-shrink-0 hidden lg:block">
-                    <div className="w-14 h-14 lg:w-16 lg:h-16 xl:w-18 xl:h-18 rounded-full bg-card backdrop-blur-sm border-2 border-border flex items-center justify-center shadow-lg">
-                      <span className="text-xl lg:text-2xl xl:text-3xl font-bold text-foreground">{index + 1}</span>
+                    <div className="w-16 h-16 lg:w-20 lg:h-20 rounded-full bg-card backdrop-blur-sm border-2 border-border flex items-center justify-center shadow-lg">
+                      <span className="text-2xl lg:text-3xl font-bold text-foreground">{index + 1}</span>
                     </div>
                   </div>
 
