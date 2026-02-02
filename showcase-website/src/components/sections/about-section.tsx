@@ -47,7 +47,7 @@ export default function AboutSection() {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-10 md:mb-14 space-y-2.5 md:space-y-3.5"
         >
-          <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold mb-5 md:mb-6 bg-gradient-to-br from-foreground via-foreground to-foreground/70 bg-clip-text text-transparent px-4">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-5 md:mb-6 bg-gradient-to-br from-foreground via-foreground to-foreground/70 bg-clip-text text-transparent px-4">
             Faisons connaissance
           </h2>
 
