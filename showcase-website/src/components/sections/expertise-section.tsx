@@ -67,7 +67,7 @@ export default function ProcessSection() {
               expertise
             </span>
           </h2>
-          <p className="text-sm md:text-base lg:text-lg max-w-2xl mx-auto text-pretty text-muted-foreground">
+          <p className="text-base md:text-lg lg:text-xl max-w-2xl mx-auto text-pretty text-muted-foreground">
             Une pluridisciplinarité au service de vos ambitions.
             <br />
             Ensemble, transformons vos idées en réalisations concrètes
@@ -99,16 +99,16 @@ export default function ProcessSection() {
                             <step.icon className="w-6 h-6 md:w-8 md:h-8 text-foreground" />
                           </div>
                         </div>
-                        <Link href={{pathname: step.href}} className="text-xl md:text-2xl lg:text-3xl font-bold relative inline-block group text-foreground">
+                        <Link href={{pathname: step.href}} className="text-lg md:text-xl lg:text-2xl font-bold relative inline-block group text-foreground">
                           {step.title}
                           <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r from-[#F6C90E] to-[#E91E63] transition-all duration-500 ease-out group-hover:w-full" />
                         </Link>
-                        <p className="text-sm md:text-base leading-relaxed max-w-md text-muted-foreground">
+                        <p className="text-sm md:text-base lg:text-base leading-relaxed max-w-md text-muted-foreground">
                           {step.description}
                           {index === 4 && (
                             <>
                               <span className="block w-32 h-[3px] bg-gradient-to-r from-[#CD1E72] via-[#4F83CC]/70 to-transparent my-5 rounded-full" />
-                              <span className="block text-sm italic">
+                              <span className="block text-base italic">
                                 En partenariat avec{" "}
                                 <a 
                                   href="https://www.ecoledulouvrejuniorconseil.com/" 

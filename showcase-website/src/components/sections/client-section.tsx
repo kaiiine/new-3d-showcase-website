@@ -139,7 +139,7 @@ export default function TestimonialsWithClientsSection() {
             </span>
           </h2>
           
-          <p className="text-sm md:text-base lg:text-lg max-w-2xl mx-auto text-muted-foreground leading-relaxed">
+          <p className="text-base md:text-lg lg:text-xl max-w-2xl mx-auto text-muted-foreground leading-relaxed">
             Des entreprises leaders qui font appel à notre expertise pour leurs projets les plus ambitieux
           </p>
         </motion.div>

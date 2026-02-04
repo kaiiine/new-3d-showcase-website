@@ -84,7 +84,7 @@ export function AnimatedCounter({ value, label, suffix = "", decimals = 0}: Stat
             {displayValue}
             {suffix}
           </div>
-          <div className="text-sm md:text-base lg:text-lg text-muted-foreground font-medium">{label}</div>
+          <div className="text-base md:text-base lg:text-lg text-muted-foreground font-medium">{label}</div>
         </div>
 
         <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-accent/20 to-transparent rounded-bl-full" />

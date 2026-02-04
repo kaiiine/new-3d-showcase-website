@@ -51,7 +51,7 @@ export default function PortfolioSection() {
               réalisations
             </span>
           </h2>
-          <p className="text-sm md:text-base lg:text-lg text-muted-foreground max-w-2xl mx-auto text-pretty">
+          <p className="text-base md:text-lg lg:text-xl text-muted-foreground max-w-2xl mx-auto text-pretty">
             Découvrez quelques projets qui illustrent notre savoir-faire
           </p>
         </motion.div>
@@ -88,7 +88,7 @@ export default function PortfolioSection() {
                   transition={{ duration: 0.3 }}
                   className="space-y-1"
                 >
-                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white text-xs font-medium">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm font-medium">
                     {projects.category}
                   </span>
                 </motion.div>
