@@ -35,6 +35,7 @@ function LogoCard({ client, index }: { client: typeof clients[0]; index: number 
     <motion.div
       initial={{ opacity: 0, scale: 0.8 }}
       whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.05 }}
       whileHover={{ scale: 1.08, y: -8 }}
       className="group relative flex-shrink-0"
@@ -131,7 +132,7 @@ export default function TestimonialsWithClientsSection() {
           transition={{ duration: 1, ease: "easeOut" }}
           className="text-center mb-12 md:mb-16 lg:mb-20 space-y-4 md:space-y-6"
         >
-          <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-balance leading-tight">
+          <h2 className="text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold text-balance leading-tight">
             Ils nous font{" "}
             <span className="bg-gradient-to-r from-[#15ACCD] via-[#CD1E72] to-[#F0CA28] bg-clip-text text-transparent">
               confiance

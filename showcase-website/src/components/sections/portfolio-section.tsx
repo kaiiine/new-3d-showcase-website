@@ -3,7 +3,7 @@
 import { motion, useInView } from "framer-motion"
 import { useRef, useState } from "react"
 import { useMobile } from "@/hooks/useMobile"
-import { ExternalLink } from "lucide-react"
+import { Divide, ExternalLink } from "lucide-react"
 import { project } from "@/types/PortfolioType"
 import Image from "next/image"
 import Link from "next/link"
@@ -25,8 +25,8 @@ export default function PortfolioSection() {
       whileInView="show"
       viewport={{once:true, amount: viewPort}}
     >
-
-          <motion.div
+          {!useMobile() && 
+            (<motion.div
             variants={{
               initial: { y: "0%" },
               show: {
@@ -36,7 +36,8 @@ export default function PortfolioSection() {
             }}
             className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-br from-blue-900 via-purple-900 to-pink-900 opacity-90"
             style={{ willChange: "transform" }}
-          />
+          />)}
+          
       <div className="container relative mx-auto px-4 md:px-6 lg:px-10 max-w-7xl w-full">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -44,7 +45,7 @@ export default function PortfolioSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-10 md:mb-12 lg:mb-14 space-y-3 md:space-y-4"
         >
-          <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-foreground text-balance">
+          <h2 className="text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold text-foreground text-balance">
             Nos{" "}
             <span className="bg-gradient-to-r from-[#4F83CC] to-[#E91E63] bg-clip-text text-transparent">
               réalisations

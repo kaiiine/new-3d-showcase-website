@@ -61,7 +61,7 @@ export default function ProcessSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-14 md:mb-16 lg:mb-20 space-y-3 md:space-y-4"
         >
-          <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-balance">
+          <h2 className="text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold text-balance">
             Notre{" "}
             <span className="bg-gradient-to-r from-[#F6C90E] to-[#E91E63] bg-clip-text text-transparent">
               expertise

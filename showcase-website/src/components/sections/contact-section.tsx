@@ -124,7 +124,7 @@ export default function ContactSection() {
             className="space-y-5 md:space-y-6 lg:space-y-7"
           >
             <div className="space-y-2 md:space-y-3">
-              <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-foreground text-balance">
+              <h2 className="text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold text-foreground text-balance">
                 Parlons de votre{" "}
                 <span className="bg-gradient-to-r from-[#F6C90E] to-[#E91E63] bg-clip-text text-transparent">
                   projet

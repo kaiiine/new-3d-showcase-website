@@ -88,7 +88,7 @@ export default function PartnershipSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-8 md:mb-10 lg:mb-12 space-y-3 md:space-y-4"
         >
-          <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-balance">
+          <h2 className="text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold text-balance">
             Notre partenaire{" "}
             <span className="bg-gradient-to-r from-[#F6C90E] to-[#E91E63] bg-clip-text text-transparent">
               stratégique
