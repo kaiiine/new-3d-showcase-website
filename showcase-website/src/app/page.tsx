@@ -62,8 +62,6 @@ export default function Home() {
           <PartnershipSection/>
           <TestimonialsWithClientsSection />
           <ContactSection/>
-          
-          <Footer/>
         </div>
       </div>
     </main>

@@ -129,14 +129,14 @@ export default function Main() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="text-center space-y-4 px-4"
+              className="text-center space-y-3 px-4"
             >
-              <h1 className="text-6xl sm:text-7xl font-bold tracking-tight leading-tight">
+              <h1 className="text-5xl sm:text-6xl font-bold tracking-tight leading-tight">
                 <span className="block">EPF</span>
                 <span className="block">Projets</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-md mx-auto">
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-md mx-auto">
                 Transformez vos idées en réalité avec expertise et innovation
               </p>
             </motion.div>
@@ -145,11 +145,11 @@ export default function Main() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
-              className="flex flex-col w-full max-w-sm gap-3 px-4"
+              className="flex flex-col w-full max-w-sm gap-2.5 px-4"
             >
-              <Button 
+              <Button  
                 size="lg" 
-                className="rounded-full bg-accent hover:bg-accent/90 text-base px-6 group w-full"
+                className="rounded-full bg-accent hover:bg-accent/90 text-sm px-6 group w-full h-10"
                 onClick={() => scrollToSection('expertise')}
               >
                 Découvrir nos services
@@ -158,7 +158,7 @@ export default function Main() {
               <Button 
                 size="lg" 
                 variant="outline" 
-                className="rounded-full text-base px-6 bg-transparent backdrop-blur-sm w-full"
+                className="rounded-full text-sm px-6 bg-transparent backdrop-blur-sm w-full h-10"
                 onClick={() => scrollToSection('portfolio')}
               >
                 Voir nos réalisations
@@ -169,26 +169,26 @@ export default function Main() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.8 }}
-              className="flex items-center justify-center gap-6 pt-2"
+              className="flex items-center justify-center gap-4 md:gap-6 pt-2"
             >
               <div className="text-center">
-                <div className="text-2xl font-bold text-accent">300+</div>
-                <div className="text-xs text-muted-foreground">Projets</div>
+                <div className="text-xl md:text-2xl font-bold text-accent">300+</div>
+                <div className="text-[10px] md:text-xs text-muted-foreground">Projets</div>
               </div>
-              <div className="w-px h-10 bg-border" />
+              <div className="w-px h-8 md:h-10 bg-border" />
               <div className="text-center">
-                <div className="text-2xl font-bold text-chart-2">9.7/10</div>
-                <div className="text-xs text-muted-foreground">Note</div>
+                <div className="text-xl md:text-2xl font-bold text-chart-2">9.7/10</div>
+                <div className="text-[10px] md:text-xs text-muted-foreground">Note</div>
               </div>
-              <div className="w-px h-10 bg-border" />
+              <div className="w-px h-8 md:h-10 bg-border" />
               <div className="text-center">
-                <div className="text-2xl font-bold text-chart-1">18+</div>
-                <div className="text-xs text-muted-foreground">Ans</div>
+                <div className="text-xl md:text-2xl font-bold text-chart-1">18+</div>
+                <div className="text-[10px] md:text-xs text-muted-foreground">Ans</div>
               </div>
             </motion.div>
           </div>
         ) : (
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-12 items-center pl-20">
             <div
               className="space-y-8"
               style={{
@@ -199,7 +199,7 @@ export default function Main() {
               <motion.h1
                   initial={false}
                   transition={{ duration: 0.9, delay: 0.05, ease: "easeOut" }}
-                  className="text-5xl lg:text-8xl xl:text-9xl font-bold tracking-tight"
+                  className="text-5xl lg:text-7xl xl:text-8xl font-bold tracking-tight"
                 >
                   <span>
                     EPF
@@ -210,7 +210,7 @@ export default function Main() {
                   </span>
                 </motion.h1>
 
-              <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed text-pretty">
+              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed text-pretty">
                 Transformez vos idées en réalité avec une expertise qui allie créativité, innovation et excellence
                 technique. Parce que votre projet mérite le meilleur.
               </p>
@@ -218,36 +218,36 @@ export default function Main() {
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button 
                   size="lg" 
-                  className="rounded-full bg-accent hover:bg-accent/90 text-lg px-8 group"
+                  className="rounded-full bg-accent hover:bg-accent/90 text-sm md:text-base px-6 md:px-8 group h-10 md:h-11"
                   onClick={() => scrollToSection('expertise')}
                 >
                   Découvrir nos services
-                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                 </Button>
                 <Button 
                   size="lg" 
                   variant="outline" 
-                  className="rounded-full text-lg px-8 bg-transparent backdrop-blur-sm border-border hover:bg-accent/10 hover:border-accent hover:text-accent transition-all"
+                  className="rounded-full text-sm md:text-base px-6 md:px-8 bg-transparent backdrop-blur-sm border-border hover:bg-accent/10 hover:border-accent hover:text-accent transition-all h-10 md:h-11"
                   onClick={() => scrollToSection('portfolio')}
                 >
                   Voir nos réalisations
                 </Button>
               </div>
 
-              <div className="flex items-center gap-8 pt-4">
+              <div className="flex items-center gap-6 md:gap-8 pt-3">
                 <div className="group cursor-pointer">
-                  <div className="text-3xl font-bold text-accent group-hover:scale-110 transition-transform">300+</div>
-                  <div className="text-sm text-muted-foreground">Projets réalisés</div>
+                  <div className="text-2xl md:text-3xl font-bold text-accent group-hover:scale-110 transition-transform">300+</div>
+                  <div className="text-xs md:text-sm text-muted-foreground">Projets réalisés</div>
                 </div>
-                <div className="w-px h-12 bg-border" />
+                <div className="w-px h-10 md:h-12 bg-border" />
                 <div className="group cursor-pointer">
-                  <div className="text-3xl font-bold text-chart-2 group-hover:scale-110 transition-transform">9.7/10</div>
-                  <div className="text-sm text-muted-foreground">Note moyenne</div>
+                  <div className="text-2xl md:text-3xl font-bold text-chart-2 group-hover:scale-110 transition-transform">9.7/10</div>
+                  <div className="text-xs md:text-sm text-muted-foreground">Note moyenne</div>
                 </div>
-                <div className="w-px h-12 bg-border" />
+                <div className="w-px h-10 md:h-12 bg-border" />
                 <div className="group cursor-pointer">
-                  <div className="text-3xl font-bold text-chart-1 group-hover:scale-110 transition-transform">18+</div>
-                  <div className="text-sm text-muted-foreground">Années d&apos;expérience</div>
+                  <div className="text-2xl md:text-3xl font-bold text-chart-1 group-hover:scale-110 transition-transform">18+</div>
+                  <div className="text-xs md:text-sm text-muted-foreground">Années d&apos;expérience</div>
                 </div>
               </div>
             </div>
