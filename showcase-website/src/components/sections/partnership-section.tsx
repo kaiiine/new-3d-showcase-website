@@ -95,7 +95,7 @@ export default function PartnershipSection() {
             </span>
           </h2>
           
-          <p className="text-sm md:text-base lg:text-lg max-w-2xl mx-auto text-muted-foreground">
+          <p className="text-base md:text-lg lg:text-xl max-w-2xl mx-auto text-muted-foreground">
             Une alliance fondée sur l&apos;excellence et l&apos;innovation
           </p>
         </motion.div>
@@ -151,7 +151,7 @@ export default function PartnershipSection() {
                     <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-2.5 md:mb-3 bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
                       EDLJC
                     </h3>
-                    <p className="text-xs md:text-sm lg:text-base text-muted-foreground leading-relaxed">
+                    <p className="text-sm md:text-sm lg:text-base text-muted-foreground leading-relaxed">
                       Leader dans son domaine, EDLJC partage notre vision de l&apos;excellence et de l&apos;innovation. 
                       Ensemble, nous développons des solutions qui redéfinissent les standards.
                     </p>
@@ -201,11 +201,11 @@ export default function PartnershipSection() {
                     <benefit.icon className="w-5 h-5 md:w-5.5 md:h-5.5 text-[#15ACCD]" />
                   </div>
                   
-                  <h4 className="text-sm md:text-base font-bold text-foreground group-hover:text-[#15ACCD] transition-colors duration-300">
+                  <h4 className="text-base md:text-base font-bold text-foreground group-hover:text-[#15ACCD] transition-colors duration-300">
                     {benefit.title}
                   </h4>
-                  
-                  <p className="text-xs text-muted-foreground leading-relaxed hidden md:block">
+
+                  <p className="text-sm text-muted-foreground leading-relaxed hidden md:block">
                     {benefit.description}
                   </p>
                 </div>

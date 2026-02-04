@@ -58,11 +58,11 @@ export default function AboutSection() {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="max-w-4xl mx-auto px-4"
           >
-            <p className="text-sm md:text-base lg:text-lg text-muted-foreground leading-relaxed mb-3 md:mb-5">
+            <p className="text-base md:text-lg lg:text-xl text-muted-foreground leading-relaxed mb-3 md:mb-5">
               Nous sommes <span className="font-bold text-primary">EPF Projets</span>, la Junior-Entreprise de l&apos;EPF
               École d&apos;Ingénieur.e.s à Cachan.
             </p>
-            <p className="text-xs md:text-sm lg:text-base text-muted-foreground/80 leading-relaxed">
+            <p className="text-base md:text-base lg:text-lg text-muted-foreground/80 leading-relaxed">
               Depuis <span className="font-semibold text-foreground">2006</span>, nous réalisons des missions dans
               divers domaines. Le conseil d&apos;administration, composé d&apos;élèves en master, œuvre avec les membres pour
               votre satisfaction.

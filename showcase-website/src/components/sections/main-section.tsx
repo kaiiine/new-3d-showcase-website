@@ -136,7 +136,7 @@ export default function Main() {
                 <span className="block">Projets</span>
               </h1>
 
-              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-md mx-auto">
+              <p className="text-base sm:text-base text-muted-foreground leading-relaxed max-w-md mx-auto">
                 Transformez vos idées en réalité avec expertise et innovation
               </p>
             </motion.div>
@@ -149,7 +149,7 @@ export default function Main() {
             >
               <Button  
                 size="lg" 
-                className="rounded-full bg-accent hover:bg-accent/90 text-sm px-6 group w-full h-10"
+                className="rounded-full bg-accent hover:bg-accent/90 text-base px-6 group w-full h-10"
                 onClick={() => scrollToSection('expertise')}
               >
                 Découvrir nos services
@@ -158,7 +158,7 @@ export default function Main() {
               <Button 
                 size="lg" 
                 variant="outline" 
-                className="rounded-full text-sm px-6 bg-transparent backdrop-blur-sm w-full h-10"
+                className="rounded-full text-base px-6 bg-transparent backdrop-blur-sm w-full h-10"
                 onClick={() => scrollToSection('portfolio')}
               >
                 Voir nos réalisations
@@ -173,17 +173,17 @@ export default function Main() {
             >
               <div className="text-center">
                 <div className="text-xl md:text-2xl font-bold text-accent">300+</div>
-                <div className="text-[10px] md:text-xs text-muted-foreground">Projets</div>
+                <div className="text-xs md:text-xs text-muted-foreground">Projets</div>
               </div>
               <div className="w-px h-8 md:h-10 bg-border" />
               <div className="text-center">
                 <div className="text-xl md:text-2xl font-bold text-chart-2">9.7/10</div>
-                <div className="text-[10px] md:text-xs text-muted-foreground">Note</div>
+                <div className="text-xs md:text-xs text-muted-foreground">Note</div>
               </div>
               <div className="w-px h-8 md:h-10 bg-border" />
               <div className="text-center">
                 <div className="text-xl md:text-2xl font-bold text-chart-1">18+</div>
-                <div className="text-[10px] md:text-xs text-muted-foreground">Ans</div>
+                <div className="text-xs md:text-xs text-muted-foreground">Ans</div>
               </div>
             </motion.div>
           </div>
@@ -237,17 +237,17 @@ export default function Main() {
               <div className="flex items-center gap-6 md:gap-8 pt-3">
                 <div className="group cursor-pointer">
                   <div className="text-2xl md:text-3xl font-bold text-accent group-hover:scale-110 transition-transform">300+</div>
-                  <div className="text-xs md:text-sm text-muted-foreground">Projets réalisés</div>
+                  <div className="text-sm md:text-sm text-muted-foreground">Projets réalisés</div>
                 </div>
                 <div className="w-px h-10 md:h-12 bg-border" />
                 <div className="group cursor-pointer">
                   <div className="text-2xl md:text-3xl font-bold text-chart-2 group-hover:scale-110 transition-transform">9.7/10</div>
-                  <div className="text-xs md:text-sm text-muted-foreground">Note moyenne</div>
+                  <div className="text-sm md:text-sm text-muted-foreground">Note moyenne</div>
                 </div>
                 <div className="w-px h-10 md:h-12 bg-border" />
                 <div className="group cursor-pointer">
                   <div className="text-2xl md:text-3xl font-bold text-chart-1 group-hover:scale-110 transition-transform">18+</div>
-                  <div className="text-xs md:text-sm text-muted-foreground">Années d&apos;expérience</div>
+                  <div className="text-sm md:text-sm text-muted-foreground">Années d&apos;expérience</div>
                 </div>
               </div>
             </div>

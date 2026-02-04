@@ -58,7 +58,6 @@ export default function Home() {
           <Main/>
           <AboutSection/>
           <ProcessSection />
-          <PortfolioSection/>
           <PartnershipSection/>
           <TestimonialsWithClientsSection />
           <ContactSection/>

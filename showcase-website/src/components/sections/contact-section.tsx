@@ -130,7 +130,7 @@ export default function ContactSection() {
                   projet
                 </span>
               </h2>
-              <p className="text-sm md:text-base lg:text-lg text-muted-foreground text-pretty">
+              <p className="text-base md:text-lg lg:text-xl text-muted-foreground text-pretty">
                 Prêt à donner vie à vos idées ? Contactez-nous et discutons de votre projet ensemble.
               </p>
             </div>
@@ -197,7 +197,7 @@ export default function ContactSection() {
                   <Download className="w-6 h-6 text-white relative z-10 group-hover:animate-bounce" />
                 </div>
                 <div className="flex-1">
-                  <p className="text-muted-foreground text-sm group-hover:text-foreground transition-colors">Plaquette</p>
+                  <p className="text-muted-foreground text-base group-hover:text-foreground transition-colors">Plaquette</p>
                   <p className="text-foreground font-semibold group-hover:text-primary transition-colors">Télécharger notre plaquette</p>
                 </div>
                 <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
