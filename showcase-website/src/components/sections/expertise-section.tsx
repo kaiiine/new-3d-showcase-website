@@ -78,11 +78,11 @@ export default function ProcessSection() {
         <div className="relative">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1 h-full bg-gradient-to-b from-[#4F83CC] via-[#E91E63] to-[#F6C90E] hidden lg:block" />
 
-          <div className="space-y-16 md:space-y-20 lg:space-y-24">
+          <div className="space-y-8 md:space-y-8 lg:space-y-10">
             {processSteps.map((step, index) => {
               const StepCard = ({ className = "" }: { className?: string }) => {
                 const cardRef = useRef<HTMLDivElement>(null)
-                const cardInView = useInView(cardRef, { once: true, margin: "-100px" })
+                const cardInView = useInView(cardRef, { once: true, margin: "-75px" })
                 
                 return (
                   <motion.div
@@ -111,7 +111,7 @@ export default function ProcessSection() {
                               <span className="block text-sm italic">
                                 En partenariat avec{" "}
                                 <a 
-                                  href="https://www.ecoledulouvre.fr/junior-conseil" 
+                                  href="https://www.ecoledulouvrejuniorconseil.com/" 
                                   target="_blank" 
                                   rel="noopener noreferrer"
                                   className="font-semibold not-italic bg-gradient-to-r from-[#CD1E72] to-[#4F83CC] bg-clip-text text-transparent hover:opacity-70 transition-opacity underline decoration-[#4F83CC]/30 underline-offset-4"

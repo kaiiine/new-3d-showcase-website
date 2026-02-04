@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Mail, Phone, MapPin, Send, Download, CheckCircle2, XCircle } from "lucide-react"
+import Link from "next/link"
 
 export default function ContactSection() {
   const ref = useRef(null)
@@ -78,7 +79,7 @@ export default function ContactSection() {
   }
 
   return (
-    <section data-snap id="contact" ref={ref} className="relative py-20 pb-0 overflow-hidden">
+    <section data-snap id="contact" ref={ref} className="relative lg:h-screen min-h-screen overflow-y-auto pt-20 md:pt-24 lg:pt-28 pb-6 md:pb-8">
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#4F83CC15_1px,transparent_1px),linear-gradient(to_bottom,#4F83CC15_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
       </div>
@@ -114,27 +115,27 @@ export default function ContactSection() {
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#F6C90E] rounded-full blur-3xl animate-pulse delay-1000" />
       </div>
 
-      <div className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24 pb-10">
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
+      <div className="container relative z-10 mx-auto px-4 md:px-6 lg:px-10 flex flex-col justify-center h-full">
+        <div className="grid lg:grid-cols-2 gap-4 md:gap-6 lg:gap-8 items-start">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8 }}
-            className="space-y-12"
+            className="space-y-5 md:space-y-6 lg:space-y-7"
           >
-            <div className="space-y-4">
-              <h2 className="text-5xl md:text-6xl font-bold text-foreground text-balance">
+            <div className="space-y-2 md:space-y-3">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-foreground text-balance">
                 Parlons de votre{" "}
                 <span className="bg-gradient-to-r from-[#F6C90E] to-[#E91E63] bg-clip-text text-transparent">
                   projet
                 </span>
               </h2>
-              <p className="text-xl text-muted-foreground text-pretty">
+              <p className="text-sm md:text-base lg:text-lg text-muted-foreground text-pretty">
                 Prêt à donner vie à vos idées ? Contactez-nous et discutons de votre projet ensemble.
               </p>
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-3 md:space-y-4">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -214,8 +215,8 @@ export default function ContactSection() {
             transition={{ duration: 0.8 }}
             className="relative"
           >
-            <div className="p-8 md:p-10 rounded-3xl bg-card/50 backdrop-blur-md border border-border shadow-2xl">
-              <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="p-4 md:p-5 lg:p-6 rounded-3xl bg-card/50 backdrop-blur-md border border-border shadow-2xl">
+              <form onSubmit={handleSubmit} className="space-y-3 md:space-y-4">
                 <div className="space-y-2">
                   <label htmlFor="name" className="text-foreground font-medium">
                     Nom complet
@@ -286,6 +287,23 @@ export default function ContactSection() {
             </div>
           </motion.div>
         </div>
+
+        {/* Footer intégré */}
+        <motion.footer
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.6 }}
+          className="mt-6 md:mt-8 pt-4 md:pt-5 border-t border-border/50"
+        >
+          <div className="max-w-6xl mx-auto text-center space-y-3 md:space-y-4">
+            <p className="text-sm opacity-60">© 2025 EPF Projets. Tous droits réservés.</p>
+            <div className="flex justify-center gap-4 md:gap-6 text-xs md:text-sm opacity-60">
+              <Link href="/legal" className="hover:text-primary transition-colors hover:opacity-100">
+                Mentions légales
+              </Link>
+            </div>
+          </div>
+        </motion.footer>
       </div>
 
       {/* Notification pour prévenir de si l'envoi a fonctionné */}
