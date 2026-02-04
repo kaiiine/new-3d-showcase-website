@@ -188,7 +188,7 @@ export default function Main() {
             </motion.div>
           </div>
         ) : (
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-12 items-center pl-20">
             <div
               className="space-y-8"
               style={{

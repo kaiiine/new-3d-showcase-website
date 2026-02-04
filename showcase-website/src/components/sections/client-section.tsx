@@ -67,9 +67,9 @@ const clients = [
   { name: "Waltefaugle", logo: "/logoEntreprise/Waltefaugle.png" },
 ]
 
-const RECT_WIDTH = 750
-const RECT_HEIGHT = 500
-const CORNER_RADIUS = 130
+const RECT_WIDTH = 800
+const RECT_HEIGHT = 480
+const CORNER_RADIUS = 125
 const ANIMATION_DURATION = 30
 
 
@@ -106,7 +106,7 @@ export default function TestimonialsWithClientsSection() {
       data-snap
       id="client"
       ref={sectionRef}
-      className="relative min-h-screen overflow-hidden flex items-center justify-center py-24 lg:py-32"
+      className="relative min-h-screen overflow-hidden flex items-center justify-center py-16 md:py-24"
     >
       <div className="absolute inset-0 bg-gradient-to-br from-background via-accent/5 to-background">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />
@@ -133,7 +133,7 @@ export default function TestimonialsWithClientsSection() {
       )}
 
       <div 
-        className="container relative z-10 mx-auto px-6 md:px-12 lg:px-24 flex flex-col h-full"
+        className="container relative z-10 mx-auto px-4 md:px-6 lg:px-10 flex flex-col h-full"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
@@ -141,21 +141,21 @@ export default function TestimonialsWithClientsSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-4 space-y-2"
+          className="text-center mb-4 md:mb-6 space-y-3 md:space-y-4"
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-balance">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-balance">
             Ils nous font{" "}
             <span className="bg-gradient-to-r from-[#F6C90E] to-[#E91E63] bg-clip-text text-transparent">
               confiance
             </span>
           </h2>
           
-          <p className="text-base md:text-lg max-w-2xl mx-auto text-muted-foreground">
+          <p className="text-sm md:text-base lg:text-lg max-w-2xl mx-auto text-muted-foreground">
             Plus de 20 entreprises qui partagent leur expérience
           </p>
         </motion.div>
 
-        <div className="relative max-w-7xl mx-auto flex-1 flex items-center justify-center mt-35">
+        <div className="relative max-w-6xl mx-auto flex-1 flex items-center justify-center mt-4 md:mt-6 lg:mt-8">
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             {clients.map((client, index) => {
               const points = calculateRoundedRectPath(index / clients.length, RECT_WIDTH, RECT_HEIGHT, CORNER_RADIUS)
@@ -172,7 +172,7 @@ export default function TestimonialsWithClientsSection() {
                     transition={{ duration: ANIMATION_DURATION, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
                     className="group -translate-x-1/2 -translate-y-1/2"
                   >
-                    <div className="relative w-14 h-14 md:w-16 md:h-16">
+                    <div className="relative w-12 h-12 md:w-14 md:h-14">
                       <div className="absolute inset-0 bg-gradient-to-r from-[#15ACCD] via-[#CD1E72] to-[#09AD42] rounded-xl opacity-0 group-hover:opacity-100 blur-md transition-opacity duration-300" />
                       <motion.div 
                         className="relative w-full h-full bg-white rounded-xl p-2 shadow-lg border border-border group-hover:border-primary/50 transition-all duration-300"
@@ -207,7 +207,7 @@ export default function TestimonialsWithClientsSection() {
             >
               <div className="absolute -inset-1 bg-gradient-to-r from-[#CD1E72] via-[#15ACCD] to-[#F0CA28] rounded-3xl blur-xl opacity-20" />
 
-              <div className="relative bg-card/95 backdrop-blur-xl border border-border rounded-3xl p-6 md:p-8 overflow-hidden">
+              <div className="relative bg-card/95 backdrop-blur-xl border border-border rounded-2xl md:rounded-3xl p-4 md:p-6 overflow-hidden">
                 <div className="absolute inset-0 bg-[linear-gradient(to_right,#4F83CC03_1px,transparent_1px),linear-gradient(to_bottom,#4F83CC03_1px,transparent_1px)] bg-[size:2rem_2rem]" />
 
                 <motion.div
@@ -226,9 +226,9 @@ export default function TestimonialsWithClientsSection() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -20 }}
                     transition={{ duration: 0.5 }}
-                    className="space-y-4 md:space-y-6"
+                    className="space-y-3 md:space-y-5"
                   >
-                    <p className="text-sm md:text-base mt-10 text-center text-foreground/90 leading-relaxed font-light">
+                    <p className="text-xs md:text-sm lg:text-base mt-8 md:mt-10 text-center text-foreground/90 leading-relaxed font-light">
                       &quot;{testimonials[currentIndex].text}&quot;
                     </p>
 
