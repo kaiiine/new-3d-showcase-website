@@ -94,7 +94,7 @@ export default function TestimonialsWithClientsSection() {
       id="client"
       data-snap
       ref={sectionRef}
-      className="relative lg:h-screen min-h-screen overflow-y-auto py-20 md:py-28"
+      className="relative lg:h-screen min-h-screen overflow-y-auto pt-12 md:pt-12"
     >
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(21,172,205,0.15),transparent)]" />
@@ -130,7 +130,7 @@ export default function TestimonialsWithClientsSection() {
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1, ease: "easeOut" }}
-          className="text-center mb-12 md:mb-16 lg:mb-20 space-y-4 md:space-y-6"
+          className="text-center mb-12 md:mb-14 lg:mb-14 space-y-4 md:space-y-6"
         >
           <h2 className="text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold text-balance leading-tight">
             Ils nous font{" "}

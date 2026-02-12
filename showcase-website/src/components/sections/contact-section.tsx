@@ -79,7 +79,7 @@ export default function ContactSection() {
   }
 
   return (
-    <section data-snap id="contact" ref={ref} className="relative lg:h-screen min-h-screen overflow-y-auto pt-20 md:pt-24 lg:pt-28 pb-6 md:pb-8">
+    <section data-snap id="contact" ref={ref} className="relative lg:h-screen min-h-screen overflow-y-auto pt-20 md:pt-24 xl:pt-28 pb-6 md:pb-8">
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#4F83CC15_1px,transparent_1px),linear-gradient(to_bottom,#4F83CC15_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
       </div>
@@ -142,7 +142,7 @@ export default function ContactSection() {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="flex items-center gap-4 p-4 rounded-2xl bg-card/50 backdrop-blur-sm border border-border"
               >
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#4F83CC] to-[#E91E63] flex items-center justify-center flex-shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#4F83CC] to-[#E91E63] flex items-center justify-center flex-shrink-0">
                   <Mail className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -157,7 +157,7 @@ export default function ContactSection() {
                 transition={{ duration: 0.6, delay: 0.3 }}
                 className="flex items-center gap-4 p-4 rounded-2xl bg-card/50 backdrop-blur-sm border border-border"
               >
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#E91E63] to-[#F6C90E] flex items-center justify-center flex-shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#E91E63] to-[#F6C90E] flex items-center justify-center flex-shrink-0">
                   <Phone className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -172,7 +172,7 @@ export default function ContactSection() {
                 transition={{ duration: 0.6, delay: 0.4 }}
                 className="flex items-center gap-4 p-4 rounded-2xl bg-card/50 backdrop-blur-sm border border-border"
               >
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#F6C90E] to-[#4F83CC] flex items-center justify-center flex-shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#F6C90E] to-[#4F83CC] flex items-center justify-center flex-shrink-0">
                   <MapPin className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -192,7 +192,7 @@ export default function ContactSection() {
                 {/* Effet de brillance au survol */}
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out" />
                 
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#4F83CC] via-[#E91E63] to-[#F6C90E] flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300 relative">
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#4F83CC] via-[#E91E63] to-[#F6C90E] flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300 relative">
                   <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-[#4F83CC] via-[#E91E63] to-[#F6C90E] opacity-0 group-hover:opacity-100 blur-md transition-opacity duration-300" />
                   <Download className="w-6 h-6 text-white relative z-10 group-hover:animate-bounce" />
                 </div>

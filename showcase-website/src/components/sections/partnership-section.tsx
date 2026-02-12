@@ -38,7 +38,7 @@ export default function PartnershipSection() {
     }, [])
 
   return (
-    <section data-snap id="partnership" ref={sectionRef} className="relative lg:h-screen overflow-hidden flex items-center" >
+    <section data-snap id="partnership" ref={sectionRef} className="relative lg:h-screen overflow-hidden flex items-center pt-4" >
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#4F83CC15_1px,transparent_1px),linear-gradient(to_bottom,#4F83CC15_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
       </div>
@@ -86,7 +86,7 @@ export default function PartnershipSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-8 md:mb-10 lg:mb-12 space-y-3 md:space-y-4"
+          className="text-center mb-8 md:mb-8 lg:mb-8 space-y-3 md:space-y-4"
         >
           <h2 className="text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold text-balance">
             Notre partenaire{" "}
@@ -193,7 +193,7 @@ export default function PartnershipSection() {
               transition={{ duration: 0.6, delay: 0.8 + index * 0.1 }}
               className="group"
             >
-              <div className="relative h-full p-3 md:p-4 lg:p-5 rounded-xl bg-card/50 backdrop-blur-sm border border-border hover:border-[#15ACCD]/30 transition-all duration-500 overflow-hidden">
+              <div className="relative h-full p-3 md:p-3 lg:p-3 rounded-xl bg-card/50 backdrop-blur-sm border border-border hover:border-[#15ACCD]/30 transition-all duration-500 overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-br from-[#15ACCD]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 
                 <div className="relative z-10 space-y-1.5 md:space-y-2 text-center">

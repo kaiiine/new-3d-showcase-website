@@ -18,9 +18,9 @@ import TestimonialsWithClientsSection from "@/components/sections/client-section
 export default function Home() {
   const scrollContainerRef = useRef<HTMLDivElement>(null)
   useLenis(scrollContainerRef, {
-    duration: 1.2,       
+    duration: 1.4,       
     wheelThreshold: 100,  
-    idleDelay: 150,
+    idleDelay: 140,
     disableOnMobile: true, 
   });
   
@@ -48,11 +48,11 @@ export default function Home() {
 
 
   return (
-    <main className="relative h-screen lg:overflow-hidden">
+    <main className="relative h-screen  ">
       <Preloader/>
       
       <ScrollProgressBar containerRef={scrollContainerRef} />
-      <div ref={scrollContainerRef} className="relative h-screen overflow-y-auto lg:overflow-hidden lenis lenis-smooth">
+      <div ref={scrollContainerRef} className="relative h-screen overflow-y-auto  lenis lenis-smooth">
         <div id="lenis-content">
           <SiteHeader /> 
           <Main/>

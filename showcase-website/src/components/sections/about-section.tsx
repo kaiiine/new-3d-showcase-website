@@ -5,7 +5,7 @@ import { AnimatedCounter} from "@/components/animatedCounter"
 
 export default function AboutSection() {
   return (
-    <section id="about-us" data-snap className="relative lg:min-h-screen pt-20 lg:pt-32 pb-14 md:pb-18 lg:pb-20 flex items-center overflow-hidden bg-gradient-to-br from-background via-background to-primary/5">
+    <section id="about-us" data-snap className="relative lg:min-h-screen pt-20 lg:pt-22 pb-6 md:pb-18 lg:pb-20 flex items-center  bg-gradient-to-br from-background via-background to-primary/5">
 
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#4F83CC15_1px,transparent_1px),linear-gradient(to_bottom,#4F83CC15_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
@@ -45,7 +45,7 @@ export default function AboutSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center mb-10 md:mb-14 space-y-2.5 md:space-y-3.5"
+          className="text-center mb-10 md:mb-10 space-y-2.5 md:space-y-3.5"
         >
           <h2 className="text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold mb-5 md:mb-6 bg-gradient-to-br from-foreground via-foreground to-foreground/70 bg-clip-text text-transparent px-4">
             Faisons connaissance
@@ -70,7 +70,7 @@ export default function AboutSection() {
           </motion.div>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 lg:gap-7 max-w-6xl mx-auto mb-10 md:mb-14 lg:mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 lg:gap-7 max-w-6xl mx-auto mb-10 md:mb-10 lg:mb-10">
           <AnimatedCounter value={9.7} label="Note moyenne attribuée par nos clients" suffix="/10" decimals={1} />
           <AnimatedCounter value={300} label="Projets réalisés avec succès" suffix="+" />
           <AnimatedCounter value={1000} label="Intervenants potentiels qualifiés" suffix="+" />

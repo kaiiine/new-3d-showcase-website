@@ -99,7 +99,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-2 md:fixed inset-x-0 z-50">
-      <div className="mx-auto md:max-w-9/12 px-3 md:px-4 py-2 flex items-center max-h-17 justify-between my-2 backdrop-blur-md supports-[backdrop-filter]:bg-white/70 dark:supports-[backdrop-filter]:bg-stone-500/30 rounded-xl border border-slate-200/60 dark:border-white/10 shadow-lg shadow-slate-200/50 dark:shadow-none">
+      <div className="mx-auto md:max-w-10/12 px-3 md:px-4 py-2 flex items-center max-h-17 justify-between my-2 backdrop-blur-md supports-[backdrop-filter]:bg-white/70 dark:supports-[backdrop-filter]:bg-stone-500/30 rounded-xl border border-slate-200/60 dark:border-white/10 shadow-lg shadow-slate-200/50 dark:shadow-none">
         <div className="flex flex-row justify-center items-center gap-2.5">
           <Image src="/EPF_Projets_Logo.svg" alt="EPF Projets" width={42} height={42} className="object-cover transition-transform duration-700 group-hover:scale-110" />
           <Link href="/" className="font-semibold tracking-tight text-base md:text-base">EPF Projets</Link>
