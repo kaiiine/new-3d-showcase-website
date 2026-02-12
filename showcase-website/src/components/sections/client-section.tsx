@@ -134,7 +134,7 @@ export default function TestimonialsWithClientsSection() {
         >
           <h2 className="text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold text-balance leading-tight">
             Ils nous font{" "}
-            <span className="bg-gradient-to-r from-[#15ACCD] via-[#CD1E72] to-[#F0CA28] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#4F83CC] to-[#E91E63] bg-clip-text text-transparent">
               confiance
             </span>
           </h2>
