@@ -131,7 +131,7 @@ export default function PartnershipSection() {
                       className="object-contain p-2"
                     />
                     
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#15ACCD]/95 to-[#CD1E72]/95 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#F6C90E]/95 to-[#E91E63]/95 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                       <div className="text-center text-white p-4">
                         <div className="text-sm font-semibold mb-2">Visiter le site</div>
                         <svg className="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
