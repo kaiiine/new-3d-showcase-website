@@ -14,13 +14,6 @@ const processSteps = [
     href: "",
   },
   {
-    icon: Cog,
-    title: "Ingénierie & Systèmes",
-    description: "Nous vous proposons des études sur mesure, adaptées à votre besoin, qu'il s'agisse d'analyse fonctionnelle, de modélisation, de dimensionnement ou encore d'impression 3D.",
-    color: "from-[#15ACCD] to-[#09AD42]",
-    href: "",
-  },
-  {
     icon: TrendingUp,
     title: "Conseil & Entrepreneuriat",
     description: "Grâce à une analyse de vos processus afin d'identifier les pistes d'amélioration, nous vous accompagnons dans vos études de marché, études de faisabilité, business plans, enquêtes de satisfaction ou encore par des visites mystères.",
@@ -29,7 +22,7 @@ const processSteps = [
   },
   {
     icon: Leaf,
-    title: "Ingénierie & RSE",
+    title: "Ingénierie & Eco-conception",
     description: "L'ingénierie éco-responsable vous permet de développer votre entreprise en adéquation avec des enjeux sociaux et environnementaux. Nous réalisons des calculs thermiques, aménagements de site mais aussi de l'accompagnement dans votre stratégie RSE.",
     color: "from-[#09AD42] to-[#16698C]",
     href: "",
@@ -105,7 +98,7 @@ export default function ProcessSection() {
                         </Link>
                         <p className="text-sm md:text-base lg:text-base leading-relaxed max-w-md text-muted-foreground">
                           {step.description}
-                          {index === 4 && (
+                          {index === 3 && (
                             <>
                               <span className="block w-32 h-[3px] bg-gradient-to-r from-[#CD1E72] via-[#4F83CC]/70 to-transparent my-5 rounded-full" />
                               <span className="block text-base italic">
