@@ -182,7 +182,7 @@ export default function Main() {
               </div>
               <div className="w-px h-8 md:h-10 bg-border" />
               <div className="text-center">
-                <div className="text-xl md:text-2xl font-bold text-chart-1">18+</div>
+                <div className="text-xl md:text-2xl font-bold text-chart-1">20+</div>
                 <div className="text-xs md:text-xs text-muted-foreground">Ans</div>
               </div>
             </motion.div>
@@ -246,7 +246,7 @@ export default function Main() {
                 </div>
                 <div className="w-px h-10 md:h-12 bg-border" />
                 <div className="group cursor-pointer">
-                  <div className="text-2xl md:text-3xl font-bold text-chart-1 group-hover:scale-110 transition-transform">18+</div>
+                  <div className="text-2xl md:text-3xl font-bold text-chart-1 group-hover:scale-110 transition-transform">20+</div>
                   <div className="text-sm md:text-sm text-muted-foreground">Années d&apos;expérience</div>
                 </div>
               </div>
