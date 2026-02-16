@@ -47,9 +47,7 @@ export default function PortfolioClient({ params }: { params: { slug: string } }
   const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.8])
 
   useLenis(scrollContainerRef, {
-    duration: 1.2,
-    wheelThreshold: 100,
-    idleDelay: 150,
+    duration: 1.2
   })
 
   if (!project) {
