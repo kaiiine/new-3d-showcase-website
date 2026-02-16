@@ -1,173 +1,183 @@
-// hooks/useLenisSnap.ts
-"use client"
+"use client";
 
-import { MutableRefObject, useEffect, useRef } from "react"
-import Lenis from "@studio-freight/lenis"
+import { MutableRefObject, useEffect, useRef } from "react";
+import Lenis from "@studio-freight/lenis";
 
 type Options = {
-  duration?: number
-  wheelThreshold?: number
-  idleDelay?: number
-  headerOffset?: number
-  cooldownMs?: number
-  disableOnMobile?: boolean
-  mobileQuery?: string
-}
+  duration?: number;
+  headerOffset?: number;
+  cooldownMs?: number;
+  disableOnMobile?: boolean;
+  mobileQuery?: string;
+  nestedSelector?: string;
+  minDeltaToSnapPx?: number;
+};
 
 export function useLenis(
   wrapperRef: MutableRefObject<HTMLElement | null>,
   {
-    duration = 1.4,
-    wheelThreshold = 40,
-    idleDelay = 200,
+    duration = 1.2,
     headerOffset = 0,
-    cooldownMs = 500,
+    cooldownMs = 900,
     disableOnMobile = true,
     mobileQuery = "(pointer: coarse), (max-width: 768px)",
+    nestedSelector = '[data-nested-scroll="true"]',
+    minDeltaToSnapPx = 8,
   }: Options = {}
 ) {
-  const lenisRef = useRef<Lenis | null>(null)
-  const sectionsRef = useRef<HTMLElement[]>([])
-  const stateRef = useRef({
-    snapping: false,
-    gesturing: false,
-    gestureStartIndex: 0,
-    wheelDelta: 0,
-    lastWheelTime: 0,
-    lastSnapTime: 0,
-    idleTimer: null as number | null,
-  })
+  const lenisRef = useRef<Lenis | null>(null);
+  const sectionsRef = useRef<HTMLElement[]>([]);
+  const isSnappingRef = useRef(false);
+  const currentIndexRef = useRef(0);
+
+  const snapTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (typeof window === "undefined") return
+    if (typeof window === "undefined") return;
+    if (disableOnMobile && window.matchMedia(mobileQuery).matches) return;
 
-    if (disableOnMobile && window.matchMedia(mobileQuery).matches) return
+    const wrapper = wrapperRef.current;
+    if (!wrapper) return;
 
-    const wrapper = wrapperRef.current
-    if (!wrapper) return
+    const content = wrapper.querySelector<HTMLElement>("#lenis-content");
+    if (!content) return;
 
-    const content = wrapper.querySelector<HTMLElement>("#lenis-content")
-    if (!content) return
+    const lenis = new Lenis({
+      wrapper,
+      content,
+      duration,
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 1,
+    });
 
-    const lenis = new Lenis({ wrapper, content, duration, smoothWheel: true, wheelMultiplier: 1 })
-    lenisRef.current = lenis
-    ;(window as Window & { __lenis?: Lenis }).__lenis = lenis
+    lenisRef.current = lenis;
+    (window as Window & { __lenis?: Lenis }).__lenis = lenis;
 
-    sectionsRef.current = Array.from(content.querySelectorAll<HTMLElement>("[data-snap]"))
+    sectionsRef.current = Array.from(
+      content.querySelectorAll<HTMLElement>("[data-snap]")
+    );
 
-    const findClosestSection = (scrollY: number) => {
-      return sectionsRef.current.reduce(
-        (closest, section, idx) => {
-          const dist = Math.abs(section.offsetTop - scrollY)
-          return dist < closest.dist ? { idx, dist } : closest
-        },
-        { idx: 0, dist: Infinity }
-      ).idx
-    }
+    const clampIndex = (i: number) =>
+      Math.max(0, Math.min(sectionsRef.current.length - 1, i));
 
-    const snapTo = (targetIdx: number) => {
-      const now = performance.now()
-      if (now - stateRef.current.lastSnapTime < cooldownMs) return
-      
-      stateRef.current.lastSnapTime = now
-      stateRef.current.snapping = true
+    const findClosestIndex = () => {
+      let closest = 0;
+      let minDist = Infinity;
 
-      const idx = Math.max(0, Math.min(sectionsRef.current.length - 1, targetIdx))
-      
-      const lenisInstance = lenisRef.current
-      if (!lenisInstance) return
-
-      lenisInstance.scrollTo(sectionsRef.current[idx], {
-        duration,
-        offset: -headerOffset,
-        easing: (t: number) => 1 - Math.pow(1 - t, 3),
-        lock: true,
-        force: true,
-      })
-
-      setTimeout(() => {
-        stateRef.current.snapping = false
-        stateRef.current.gesturing = false
-        stateRef.current.wheelDelta = 0
-      }, duration * 1000 + 200)
-    }
-
-    const onWheel = (e: WheelEvent) => {
-      if (stateRef.current.snapping || !sectionsRef.current.length) return
-
-      const state = stateRef.current
-      state.lastWheelTime = performance.now()
-
-      if (!state.gesturing) {
-        state.gesturing = true
-        state.gestureStartIndex = findClosestSection(lenis.scroll)
-        state.wheelDelta = 0
-      }
-
-      state.wheelDelta += e.deltaY
-
-      if (state.idleTimer) cancelAnimationFrame(state.idleTimer)
-
-      const checkIdle = () => {
-        const timeSinceWheel = performance.now() - state.lastWheelTime
-        
-        if (timeSinceWheel >= idleDelay) {
-          const direction = Math.sign(state.wheelDelta)
-          const shouldSnap = Math.abs(state.wheelDelta) >= wheelThreshold
-          const targetIdx = shouldSnap 
-            ? state.gestureStartIndex + direction 
-            : findClosestSection(lenis.scroll)
-
-          snapTo(targetIdx)
-        } else {
-          state.idleTimer = requestAnimationFrame(checkIdle)
+      for (let i = 0; i < sectionsRef.current.length; i++) {
+        const section = sectionsRef.current[i];
+        const dist = Math.abs(section.offsetTop - lenis.scroll);
+        if (dist < minDist) {
+          minDist = dist;
+          closest = i;
         }
       }
+      return closest;
+    };
 
-      state.idleTimer = requestAnimationFrame(checkIdle)
-    }
+    const snapTo = (index: number) => {
+      if (isSnappingRef.current) return;
+      if (!sectionsRef.current.length) return;
 
-    wrapper.addEventListener("wheel", onWheel, { passive: true })
+      const clamped = clampIndex(index);
+      const target = sectionsRef.current[clamped];
+      if (!target) return;
 
-    let rafId = 0
-    const raf = (time: number) => {
-      lenis.raf(time)
-      rafId = requestAnimationFrame(raf)
-    }
-    rafId = requestAnimationFrame(raf)
-    let scrollStopTimer: number | null = null
-    
-    lenis.on("scroll", () => {
-      if (!stateRef.current.snapping && !stateRef.current.gesturing) {
-        if (scrollStopTimer) clearTimeout(scrollStopTimer)
-        
-        scrollStopTimer = window.setTimeout(() => {
-          const lenisInstance = lenisRef.current
-          if (!lenisInstance) return
-          
-          const closestIdx = findClosestSection(lenisInstance.scroll)
-          const section = sectionsRef.current[closestIdx]
-          const distance = Math.abs(section.offsetTop - lenisInstance.scroll)
-          if (distance > 50) {
-            snapTo(closestIdx)
-          }
-        }, 100)
+      const dist = Math.abs(target.offsetTop - lenis.scroll);
+      if (dist <= minDeltaToSnapPx) {
+        currentIndexRef.current = clamped;
+        return;
       }
-    })
+
+      isSnappingRef.current = true;
+      currentIndexRef.current = clamped;
+
+      lenis.scrollTo(target, {
+        duration,
+        offset: -headerOffset,
+        easing: (t) => 1 - Math.pow(1 - t, 4),
+        lock: true,
+        force: true,
+      });
+
+      if (snapTimerRef.current) window.clearTimeout(snapTimerRef.current);
+      snapTimerRef.current = window.setTimeout(() => {
+        isSnappingRef.current = false;
+      }, cooldownMs);
+    };
+
+    const isFromNested = (target: EventTarget | null) => {
+      if (!nestedSelector) return false;
+      const el = target as HTMLElement | null;
+      return !!el?.closest?.(nestedSelector);
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (isSnappingRef.current) return;
+
+      if (isFromNested(e.target)) return;
+
+      const direction = Math.sign(e.deltaY);
+      if (direction === 0) return;
+
+      currentIndexRef.current = findClosestIndex();
+      snapTo(currentIndexRef.current + direction);
+    };
+
+    const onNestedEdge = (ev: Event) => {
+      if (isSnappingRef.current) return;
+
+      const e = ev as CustomEvent<{ direction: 1 | -1 }>;
+      const dir = e.detail?.direction;
+      if (dir !== 1 && dir !== -1) return;
+
+      currentIndexRef.current = findClosestIndex();
+      snapTo(currentIndexRef.current + dir);
+    };
+
+    wrapper.addEventListener("wheel", onWheel, { passive: true });
+    window.addEventListener("lenis:nested-edge", onNestedEdge);
+
+    const onLenisScroll = () => {
+      if (!isSnappingRef.current) {
+        currentIndexRef.current = findClosestIndex();
+      }
+    };
+    lenis.on("scroll", onLenisScroll);
+
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
 
     return () => {
-      const currentState = stateRef.current
-      wrapper.removeEventListener("wheel", onWheel)
-      cancelAnimationFrame(rafId)
-      if (currentState.idleTimer) cancelAnimationFrame(currentState.idleTimer)
-      if (scrollStopTimer) clearTimeout(scrollStopTimer)
-      lenis.destroy()
-      if ((window as Window & { __lenis?: Lenis }).__lenis === lenis) {
-        delete (window as Window & { __lenis?: Lenis }).__lenis
-      }
-      lenisRef.current = null
-    }
-  }, [wrapperRef, duration, wheelThreshold, idleDelay, headerOffset, cooldownMs, disableOnMobile, mobileQuery])
+      wrapper.removeEventListener("wheel", onWheel);
+      window.removeEventListener("lenis:nested-edge", onNestedEdge);
 
-  return lenisRef
+      lenis.off?.("scroll", onLenisScroll as any);
+
+      cancelAnimationFrame(rafId);
+      if (snapTimerRef.current) window.clearTimeout(snapTimerRef.current);
+
+      lenis.destroy();
+      lenisRef.current = null;
+
+      const w = window as Window & { __lenis?: Lenis };
+      if (w.__lenis === lenis) delete w.__lenis;
+    };
+  }, [
+    wrapperRef,
+    duration,
+    headerOffset,
+    cooldownMs,
+    disableOnMobile,
+    mobileQuery,
+    nestedSelector,
+    minDeltaToSnapPx,
+  ]);
+
+  return lenisRef;
 }
