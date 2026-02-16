@@ -52,7 +52,7 @@ export default function Home() {
       <Preloader/>
       
       <ScrollProgressBar containerRef={scrollContainerRef} />
-      <div ref={scrollContainerRef} className="relative h-screen overflow-y-auto  lenis lenis-smooth">
+      <div ref={scrollContainerRef} className="relative h-screen overflow-y-auto overflow-x-hidden  lenis lenis-smooth">
         <div id="lenis-content">
           <SiteHeader /> 
           <Main/>

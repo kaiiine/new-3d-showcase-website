@@ -51,7 +51,7 @@ export default function Main() {
   }, [isMobile])
 
   return (
-    <section data-snap id="hero" className="relative h-screen flex items-center justify-center overflow-hidden pt-20">
+    <section data-snap id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
 
       <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/10" />
 

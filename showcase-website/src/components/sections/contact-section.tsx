@@ -127,8 +127,6 @@ export default function ContactSection() {
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#E91E63] rounded-full blur-3xl animate-pulse" />
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#F6C90E] rounded-full blur-3xl animate-pulse delay-1000" />
       </div>
-
-      {/* ✅ zone scrollable sur lg (1080p), section "full screen" uniquement en xl */}
       <div className="relative z-10 h-full lg:max-h-[calc(100vh-5rem)] xl:max-h-none lg:overflow-y-auto xl:overflow-visible">
         <div
           className="
@@ -140,7 +138,7 @@ export default function ContactSection() {
             h-full
           "
         >
-          {/* ✅ Tout ce qui était en lg devient xl, et on crée un lg “moins gros” via gaps/paddings/largeurs */}
+
           <div className="grid xl:grid-cols-2 gap-4 md:gap-6 lg:gap-6 xl:gap-8 items-start">
             <motion.div
               initial={{ opacity: 0, x: -50 }}
@@ -149,7 +147,7 @@ export default function ContactSection() {
               className="space-y-5 md:space-y-6 lg:space-y-6 xl:space-y-7"
             >
               <div className="space-y-2 md:space-y-3">
-                {/* ✅ textes inchangés */}
+
                 <h2 className="text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold text-foreground text-balance">
                   Parlons de votre{" "}
                   <span className="bg-gradient-to-r from-[#F6C90E] to-[#E91E63] bg-clip-text text-transparent">
@@ -161,8 +159,8 @@ export default function ContactSection() {
                 </p>
               </div>
 
-              <div className="space-y-3 md:space-y-4 lg:mt-14">
-                <div className="flex flex-row items-center gap-4 ">
+              <div className="space-y-3 md:space-y-4 lg:mt-20">
+                 <div className="flex flex-col gap-4 md:flex md:flex-row md:gap-4 md:items-center">
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -203,7 +201,7 @@ export default function ContactSection() {
                     </div>
                   </motion.div>
                 </div>
-                <div className="flex flex-row items-center gap-4">
+                <div className="flex flex-col gap-4 md:flex-row md:items-center">
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={isInView ? { opacity: 1, y: 0 } : {}}
