@@ -34,10 +34,10 @@ function LogoCard({ client, index }: { client: typeof clients[0]; index: number 
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.8 }}
-      whileInView={{ opacity: 1, scale: 1 }}
+      whileInView={{ opacity: 1, scale: 0.98 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.05 }}
-      whileHover={{ scale: 1.08, y: -8 }}
+      whileHover={{ scale: 0.99, y: -2 }}
       className="group relative flex-shrink-0"
     >
       <div className="absolute -inset-2 bg-gradient-to-r from-[#15ACCD] via-[#CD1E72] to-[#F0CA28] rounded-3xl opacity-0 group-hover:opacity-60 blur-xl transition-all duration-500" />
@@ -61,7 +61,7 @@ function LogoCard({ client, index }: { client: typeof clients[0]; index: number 
 
 function InfiniteMarquee({ items, direction = "left", speed = 30 }: { items: typeof clients; direction?: "left" | "right"; speed?: number }) {
   return (
-    <div className="relative overflow-hidden w-full">
+    <div className="relative w-full">
       <div className="absolute left-0 top-0 bottom-0 w-32 md:w-48 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
       <div className="absolute right-0 top-0 bottom-0 w-32 md:w-48 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
       
@@ -94,7 +94,7 @@ export default function TestimonialsWithClientsSection() {
       id="client"
       data-snap
       ref={sectionRef}
-      className="relative lg:h-screen min-h-screen overflow-y-auto pt-12 md:pt-12"
+      className="relative min-h-screen  lg:h-screen overflow-hidden pt-12 md:pt-12"
     >
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(21,172,205,0.15),transparent)]" />
@@ -148,7 +148,7 @@ export default function TestimonialsWithClientsSection() {
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 1, delay: 0.3 }}
-          className="space-y-6 md:space-y-8"
+          className="space-y-6 md:space-y-8 overflow-hidden"
         >
           <InfiniteMarquee items={firstRow} direction="left" speed={40} />
           <InfiniteMarquee items={secondRow} direction="right" speed={45} />

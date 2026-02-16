@@ -1,57 +1,106 @@
-"use client"
+"use client";
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef } from "react";
 
 type Options = {
-  disableOnMobile?: boolean
-  mobileQuery?: string
-}
+  disableOnMobile?: boolean;
+  mobileQuery?: string;
+  edgeEpsilonPx?: number;
+  armWindowMs?: number;
+};
 
 export function useNested({
   disableOnMobile = true,
   mobileQuery = "(pointer: coarse), (max-width: 768px)",
+
+  edgeEpsilonPx = 0,   
+  armWindowMs = 900,    
 }: Options = {}) {
-  const sectionRef = useRef<HTMLDivElement>(null)
+  const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (typeof window === "undefined") return
-    if (disableOnMobile && window.matchMedia(mobileQuery).matches) return
+    if (typeof window === "undefined") return;
+    if (disableOnMobile && window.matchMedia(mobileQuery).matches) return;
 
-    const section = sectionRef.current
-    if (!section) return
+    const el = sectionRef.current;
+    if (!el) return;
 
-    const state = { allowParent: false, lastScrollTime: 0, timeout: null as NodeJS.Timeout | null }
+    el.setAttribute("data-nested-scroll", "true");
 
-    const handleWheel = (e: WheelEvent) => {
-      const { scrollTop, scrollHeight, clientHeight } = section
-      const now = Date.now()
+    let armedDir: -1 | 1 | 0 = 0;
+    let armedAt = 0;
 
-      const isAtEdge =
-        (scrollTop <= 2 && e.deltaY < 0) || (scrollHeight - clientHeight - scrollTop <= 2 && e.deltaY > 0)
+    const isAtTop = () => el.scrollTop <= edgeEpsilonPx;
 
-      if (isAtEdge) {
-        if (now - state.lastScrollTime > 100 || state.allowParent) {
-          state.allowParent = true
-          return
-        }
-        e.preventDefault()
+    const isAtBottom = () => {
+      const bottom = Math.ceil(el.scrollTop + el.clientHeight);
+      const height = Math.floor(el.scrollHeight);
+      return bottom >= height - edgeEpsilonPx;
+    };
+
+    const resetArm = () => {
+      armedDir = 0;
+      armedAt = 0;
+    };
+
+    const onScroll = () => {
+      if (!isAtTop() && !isAtBottom()) resetArm();
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      const dir = Math.sign(e.deltaY);
+      if (dir === 0) return;
+
+      const goingUp = dir < 0;
+      const goingDown = dir > 0;
+
+      const atTop = isAtTop();
+      const atBottom = isAtBottom();
+
+      if (!(atTop || atBottom)) {
+        resetArm();
+        e.stopPropagation();
+        return;
       }
 
-      e.stopPropagation()
-      state.lastScrollTime = now
-      state.allowParent = false
+      if ((atTop && goingDown) || (atBottom && goingUp)) {
+        resetArm();
+        e.stopPropagation();
+        return;
+      }
 
-      if (state.timeout) clearTimeout(state.timeout)
-      state.timeout = setTimeout(() => (state.allowParent = false), 200)
-    }
+      e.preventDefault();
+      e.stopPropagation();
 
-    section.addEventListener("wheel", handleWheel, { passive: false })
+      const wantArmDir: -1 | 1 = goingUp ? -1 : 1;
+      const now = performance.now();
+
+      const stillValid = armedDir === wantArmDir && now - armedAt <= armWindowMs;
+
+      if (!stillValid) {
+        armedDir = wantArmDir;
+        armedAt = now;
+        return;
+      }
+
+      resetArm();
+
+      window.dispatchEvent(
+        new CustomEvent("lenis:nested-edge", {
+          detail: { direction: wantArmDir },
+        })
+      );
+    };
+
+    el.addEventListener("wheel", onWheel, { passive: false });
+    el.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
-      section.removeEventListener("wheel", handleWheel)
-      if (state.timeout) clearTimeout(state.timeout)
-    }
-  }, [disableOnMobile, mobileQuery])
+      el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("scroll", onScroll);
+      el.removeAttribute("data-nested-scroll");
+    };
+  }, [disableOnMobile, mobileQuery, edgeEpsilonPx, armWindowMs]);
 
-  return sectionRef
+  return sectionRef;
 }

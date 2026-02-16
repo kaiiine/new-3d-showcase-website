@@ -85,7 +85,7 @@ export default function AboutSection() {
         >
           <div className="text-center p-5 md:p-6 rounded-2xl bg-gradient-to-br from-primary/5 to-transparent border border-primary/10 hover:border-primary/30 transition-all duration-300 group">
             <div className="text-2xl md:text-3xl lg:text-4xl font-bold text-primary mb-1.5 group-hover:scale-110 transition-transform duration-300">
-              18+
+              20+
             </div>
             <div className="text-[10px] md:text-xs text-muted-foreground">Années d&apos;expérience</div>
           </div>
