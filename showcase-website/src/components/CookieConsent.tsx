@@ -179,12 +179,12 @@ export function CookieConsent() {
                           </p>
                         </div>
                         <div
-                          className={`w-12 h-6 rounded-full transition-colors relative ${
+                          className={`w-12 h-6 rounded-full transition-colors relative cursor-pointer ${
                             preferences.analytics ? "bg-primary" : "bg-muted"
                           }`}
                         >
                           <motion.div
-                            className="absolute top-1 w-4 h-4 rounded-full bg-white shadow-lg"
+                            className="absolute top-1 w-4 h-4 rounded-full bg-white shadow-lg cursor-pointer"
                             animate={{ x: preferences.analytics ? 26 : 2 }}
                             transition={{ type: "spring", stiffness: 500, damping: 30 }}
                           />
@@ -215,12 +215,12 @@ export function CookieConsent() {
                           </p>
                         </div>
                         <div
-                          className={`w-12 h-6 rounded-full transition-colors relative ${
+                          className={`w-12 h-6 rounded-full transition-colors relative cursor-pointer ${
                             preferences.marketing ? "bg-primary" : "bg-muted"
                           }`}
                         >
                           <motion.div
-                            className="absolute top-1 w-4 h-4 rounded-full bg-white shadow-lg"
+                            className="absolute top-1 w-4 h-4 rounded-full bg-white shadow-lg cursor-pointer"
                             animate={{ x: preferences.marketing ? 26 : 2 }}
                             transition={{ type: "spring", stiffness: 500, damping: 30 }}
                           />

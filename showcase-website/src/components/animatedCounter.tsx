@@ -47,7 +47,7 @@ export function AnimatedCounter({ value, label, suffix = "", decimals = 0}: Stat
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       className="relative group"
     >
-      <div className="relative overflow-hidden rounded-2xl md:rounded-3xl bg-gradient-to-br from-primary/5 via-accent/5 to-secondary/5 p-6 md:p-8 backdrop-blur-sm border border-primary/10 hover:border-primary/30 transition-all duration-500">
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary/5 via-accent/5 to-secondary/5 p-5 md:p-6 lg:p-7 backdrop-blur-sm border border-primary/10 hover:border-primary/30 transition-all duration-500">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-accent/10 to-secondary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
         {!isMobile && (
@@ -80,11 +80,11 @@ export function AnimatedCounter({ value, label, suffix = "", decimals = 0}: Stat
         )}
 
         <div className="relative z-10">
-          <div className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold bg-gradient-to-br from-primary via-accent to-secondary bg-clip-text text-transparent mb-3 md:mb-4">
+          <div className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold bg-gradient-to-br from-primary via-accent to-secondary bg-clip-text text-transparent mb-2 md:mb-3">
             {displayValue}
             {suffix}
           </div>
-          <div className="text-base md:text-lg lg:text-xl text-muted-foreground font-medium">{label}</div>
+          <div className="text-base md:text-base lg:text-lg text-muted-foreground font-medium">{label}</div>
         </div>
 
         <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-accent/20 to-transparent rounded-bl-full" />

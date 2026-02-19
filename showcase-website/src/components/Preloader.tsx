@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 
 export function Preloader() {
@@ -8,32 +8,41 @@ export function Preloader() {
   const [progress, setProgress] = useState(0)
   const letters = ["E", "P", "F", " ", "P", "r", "o", "j", "e", "t", "s"]
 
+  const DURATION = 1000 
+  const rafId = useRef<number | null>(null)
+
   useEffect(() => {
-    const showPreloader = sessionStorage.getItem('preloader-shown')
-    if (showPreloader) {
-      setIsLoading(false)
-      return
-    }
+    const shown = sessionStorage.getItem("preloader-shown")
+    if (shown) return
+
+    sessionStorage.setItem("preloader-shown", "true")
     setIsLoading(true)
-    sessionStorage.setItem('preloader-shown', 'true')
+    setProgress(0)
 
-    const progressInterval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(progressInterval)
-          return 100
-        }
-        return prev + 2
-      })
-    }, 30)
+    const start = performance.now()
+    let lastUpdate = 0
 
-    const timer = setTimeout(() => {
-      setIsLoading(false)
-    }, 3000)
+    const tick = (now: number) => {
+      const elapsed = now - start
+      const pct = Math.min(100, Math.round((elapsed / DURATION) * 100))
+
+      if (now - lastUpdate > 50) {
+        setProgress(pct)
+        lastUpdate = now
+      }
+
+      if (elapsed < DURATION) {
+        rafId.current = requestAnimationFrame(tick)
+      } else {
+        setProgress(100)
+        setIsLoading(false)
+      }
+    }
+
+    rafId.current = requestAnimationFrame(tick)
 
     return () => {
-      clearTimeout(timer)
-      clearInterval(progressInterval)
+      if (rafId.current) cancelAnimationFrame(rafId.current)
     }
   }, [])
 
@@ -42,15 +51,14 @@ export function Preloader() {
       {isLoading && (
         <motion.div
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.5 }}
-          transition={{ duration: 0.8, ease: "easeInOut" }}
+          exit={{ opacity: 0, scale: 1.2 }}
+          transition={{ duration: 0.45, ease: "easeInOut" }}
           className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden"
-          style={{
-            background: "black"
-          }}
+          style={{ background: "black" }}
         >
+
           <motion.div
-            className="absolute inset-0 opacity-20"
+            className="absolute inset-0 opacity-15"
             animate={{
               background: [
                 "radial-gradient(circle at 20% 50%, #E91E63 0%, transparent 50%)",
@@ -59,7 +67,7 @@ export function Preloader() {
                 "radial-gradient(circle at 20% 50%, #E91E63 0%, transparent 50%)",
               ],
             }}
-            transition={{ duration: 4, repeat: Number.POSITIVE_INFINITY }}
+            transition={{ duration: 2.5, repeat: Number.POSITIVE_INFINITY }}
           />
 
           <div className="relative z-10 flex flex-col items-center gap-8">
@@ -70,8 +78,8 @@ export function Preloader() {
                   initial={{ opacity: 0, rotateX: -90, z: -100 }}
                   animate={{ opacity: 1, rotateX: 0, z: 0 }}
                   transition={{
-                    duration: 0.6,
-                    delay: index * 0.1,
+                    duration: 0.35,
+                    delay: index * 0.04,
                     ease: [0.43, 0.13, 0.23, 0.96],
                   }}
                   className="text-5xl md:text-7xl font-bold text-white/90"
@@ -86,15 +94,16 @@ export function Preloader() {
               <motion.div
                 className="h-full bg-gradient-to-r from-[#E91E63] via-[#3a7bc8] to-[#E91E63]"
                 initial={{ width: "0%" }}
-                animate={{ width: `${progress}%` }}
-                transition={{ duration: 0.3 }}
+                animate={{ width: "100%" }}
+                transition={{ duration: DURATION / 1000, ease: "linear" }}
+                style={{ willChange: "width" }}
               />
             </div>
 
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 1.5 }}
+              transition={{ delay: 0.25 }}
               className="text-white/70 text-sm tracking-wider"
             >
               {progress}%
