@@ -42,9 +42,10 @@ function LogoCard({ client, index }: { client: typeof clients[0]; index: number 
     >
       <div className="absolute -inset-2 bg-gradient-to-r from-[#15ACCD] via-[#CD1E72] to-[#F0CA28] rounded-3xl opacity-0 group-hover:opacity-60 blur-xl transition-all duration-500" />
       
-      <div className="relative w-28 h-28 md:w-36 md:h-36 lg:w-40 lg:h-40 bg-card/80 backdrop-blur-xl rounded-2xl p-3 md:p-5 border border-border/50 group-hover:border-[#15ACCD]/50 transition-all duration-500 shadow-2xl group-hover:shadow-[#15ACCD]/20">
-        <div className="absolute inset-[1px] rounded-2xl bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-        
+      <div
+  className="relative w-28 h-28 md:w-36 md:h-36 lg:w-40 lg:h-40 bg-white/90 dark:bg-zinc-800/60 backdrop-blur-xl rounded-2xl p-3 md:p-5 border border-black/10 dark:border-white/10 group-hover:border-[#15ACCD]/50 transition-all duration-500 shadow-2xl group-hover:shadow-[#15ACCD]/20">
+
+        <div className="absolute inset-[1px] rounded-2xl bg-gradient-to-br from-black/5 dark:from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         <div className="relative w-full h-full flex items-center justify-center">
           <Image
             src={client.logo || "/placeholder.svg"}
@@ -96,11 +97,6 @@ export default function TestimonialsWithClientsSection() {
       ref={sectionRef}
       className="relative lg:h-screen overflow-hidden py-32 md:pb-0 md:pt-12"
     >
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(21,172,205,0.15),transparent)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_80%_80%,rgba(205,30,114,0.1),transparent)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_20%_100%,rgba(240,202,40,0.08),transparent)]" />
-      </div>
 
       <motion.div
         className="absolute top-20 left-[10%] w-96 h-96 bg-[#15ACCD]/10 rounded-full blur-[120px]"
