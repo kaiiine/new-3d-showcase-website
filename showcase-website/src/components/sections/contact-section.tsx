@@ -196,8 +196,8 @@ export default function ContactSection() {
                       <Phone className="w-6 h-6 lg:w-5 lg:h-5 xl:w-6 xl:h-6 text-white" />
                     </div>
                     <div>
-                      <p className="text-muted-foreground text-sm">Téléphone</p>
-                      <p className="text-foreground font-semibold">+886 9 12 04 50 76</p>
+                      <p className="text-muted-foreground text-sm">Réactivité</p>
+                      <p className="text-foreground font-semibold">Réponse sous 24h ouvrées</p>
                     </div>
                   </motion.div>
                 </div>
